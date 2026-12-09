@@ -1,0 +1,54 @@
+project:
+  name: NYC Rental Market Intelligence
+  student_last_name: Parkes
+  citation_style: author-date
+  current_phase: 2
+
+paths:
+  geographic_scope: config/geographic_scope.csv
+  source_registry: config/source_registry.csv
+  raw_scraped: data/raw/scraped
+  raw_supplemental: data/raw/supplemental
+  processed: data/processed
+  figures: outputs/figures
+  tables: outputs/tables
+  findings: outputs/findings
+
+collection:
+  # Phase 2 recorded these rules. Phase 3 does not run until Trey approves them.
+  source: NYBits
+  permission_status: approved_with_conditions
+  parser: html.parser
+  http_client: urllib.request
+  user_agent: "HofstraStudentRentalResearch/1.0 (Trey Parkes; educational project; contact via Hofstra course)"
+  delay_seconds_min: 3
+  delay_seconds_max: 5
+  timeout_seconds: 30
+  stop_on_status: [403, 429]
+  stop_on: [captcha, login_wall]
+  store_fields: [collected_at, source_url]
+  allowed_urls:
+    - https://www.nybits.com/search/manhattan-rentals.html
+    - https://www.nybits.com/search/queens-rentals.html
+    - https://www.nybits.com/search/brooklyn-rentals.html
+    - https://www.nybits.com/search/bronx-rentals.html
+  pagination: "POST the Jump-to-page form with _search_start=20, 40, and so on"
+  forbidden_paths:
+    - /listings
+    - /apartmentlistings
+    - /search/*?*
+    - /ll/
+
+validation:
+  # These bounds flag rows for review. They do not delete rows.
+  monthly_rent_min: 500
+  monthly_rent_max: 25000
+  square_feet_min: 100
+  square_feet_max: 5000
+  bedrooms_min: 0
+  bedrooms_max: 6
+
+geography:
+  lic_borough: Queens
+  lic_market_group: Long Island City
+  long_island_counties: [Nassau, Suffolk]

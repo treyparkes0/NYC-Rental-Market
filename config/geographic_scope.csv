@@ -1,0 +1,82 @@
+market_group,borough,county,neighborhood,geography_level,in_nyc,zip_code,notes,nybits_borough_code
+Manhattan,Manhattan,New York,Financial District,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Tribeca,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,SoHo,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Greenwich Village,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,East Village,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Lower East Side,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Chelsea,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Midtown,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Hell's Kitchen,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Murray Hill,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Upper East Side,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Upper West Side,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Harlem,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,East Harlem,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Washington Heights,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Manhattan,Manhattan,New York,Inwood,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,MN
+Brooklyn,Brooklyn,Kings,Williamsburg,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Greenpoint,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,DUMBO,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Brooklyn Heights,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Downtown Brooklyn,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Park Slope,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Boerum Hill,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Fort Greene,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Bushwick,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Bedford-Stuyvesant,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Crown Heights,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Bay Ridge,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Flatbush,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Sunset Park,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Brooklyn,Brooklyn,Kings,Coney Island,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BK
+Queens,Queens,Queens,Astoria,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Sunnyside,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Woodside,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Jackson Heights,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Elmhurst,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Flushing,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Forest Hills,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Rego Park,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Jamaica,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Bayside,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Ridgewood,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Queens,Queens,Queens,Rockaway,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
+Long Island City,Queens,Queens,Long Island City,neighborhood,true,,Queens neighborhood with its own market_group. Borough stays Queens. ZIP stays blank until validated.,QN
+Bronx,Bronx,Bronx,Riverdale,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Kingsbridge,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Fordham,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Belmont,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Mott Haven,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Parkchester,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Throgs Neck,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Pelham Bay,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Concourse,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Bronx,Bronx,Bronx,Soundview,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
+Staten Island,Staten Island,Richmond,St. George,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
+Staten Island,Staten Island,Richmond,Stapleton,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
+Staten Island,Staten Island,Richmond,New Dorp,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
+Staten Island,Staten Island,Richmond,Great Kills,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
+Staten Island,Staten Island,Richmond,Tottenville,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
+Staten Island,Staten Island,Richmond,Port Richmond,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
+Nassau,,Nassau,Hempstead,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Garden City,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Mineola,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Great Neck,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Manhasset,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Port Washington,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Hicksville,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Levittown,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Massapequa,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Long Beach,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Freeport,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Nassau,,Nassau,Rockville Centre,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,Huntington,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,Babylon,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,Islip,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,Brookhaven,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,Smithtown,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,Riverhead,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,Southampton,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,East Hampton,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Suffolk,,Suffolk,Southold,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,

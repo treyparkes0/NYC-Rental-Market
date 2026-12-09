@@ -1,0 +1,24 @@
+website_name,check_type,requested_url,final_url,http_status,error,user_agent,robots_star_disallow_all,policy_phrase_found,policy_snippet,page_title,terms_link_found,checked_at
+Apartments.com,robots,https://www.apartments.com/robots.txt,https://www.apartments.com/robots.txt,403,HTTP Error 403: Forbidden,Mozilla/5.0,no,no,,,,2026-12-09 00:30:19 UTC
+Apartments.com,terms,https://www.apartments.com/about/terms-of-service,https://www.apartments.com/about/terms-of-service,403,HTTP Error 403: Forbidden,Mozilla/5.0,no,no,,,,2026-12-09 00:30:21 UTC
+Craigslist,robots,https://newyork.craigslist.org/robots.txt,https://newyork.craigslist.org/robots.txt,200,,Mozilla/5.0,no,no,,,,2026-12-09 00:30:24 UTC
+Craigslist,terms,https://www.craigslist.org/about/terms.of.use,https://www.craigslist.org/about/terms.of.use/en,200,,Mozilla/5.0,no,yes,"emailing, searching, or mobile use. You agree not to copy/collect CL content via robots, spiders, scripts, scrapers, crawlers, or any automated or manual equivalent (e.g., by hand). Misl",terms of use -- craigslist,https://www.craigslist.org/about/terms.of.use,2026-12-09 00:30:26 UTC
+FirstMover NYC Open Data,robots,https://www.firstmovernyc.com/robots.txt,https://www.firstmovernyc.com/robots.txt,200,,Mozilla/5.0,no,no,,,,2026-12-09 00:30:28 UTC
+FirstMover NYC Open Data,open_data_page,https://www.firstmovernyc.com/open-data,https://www.firstmovernyc.com/open-data,200,,Mozilla/5.0,no,yes,we collect publicly available rental listings and publish the raw data here for anyone to use. Each row represents a listing as it first appeared on the market. Listings may,Open Data · FirstMover Open Data Project,,2026-12-09 00:30:31 UTC
+TF Cornerstone,robots,https://www.tfcornerstone.com/robots.txt,https://tfc.com/,200,,Mozilla/5.0,no,no,,TF Cornerstone · Luxury Apartments in New York City for Rent,,2026-12-09 00:30:34 UTC
+TF Cornerstone,homepage,https://www.tfcornerstone.com/,https://tfc.com/,200,,Mozilla/5.0,no,no,,TF Cornerstone · Luxury Apartments in New York City for Rent,,2026-12-09 00:30:36 UTC
+Glenwood,robots,https://www.glenwoodnyc.com/robots.txt,https://www.glenwoodnyc.com/robots.txt,200,,Mozilla/5.0,no,no,,,,2026-12-09 00:30:38 UTC
+Glenwood,homepage,https://www.glenwoodnyc.com/,https://www.glenwoodnyc.com/,200,,Mozilla/5.0,no,no,,NYC Luxury Apartments for Rent | Glenwood Management -,https://www.glenwoodnyc.com/legal-disclaimer/,2026-12-09 00:30:41 UTC
+Related Rentals,robots,https://www.relatedrentals.com/robots.txt,https://www.relatedrentals.com/robots.txt,200,,Mozilla/5.0,no,yes,# of your site by web crawlers and spiders run by sites like Yahoo!,,,2026-12-09 00:30:43 UTC
+Related Rentals,terms,https://www.relatedrentals.com/terms-use,https://www.relatedrentals.com/terms-use,200,,Mozilla/5.0,no,no,,Read Our Terms & Conditions of Use | Related Rentals,https://www.relatedrentals.com/privacy-notice,2026-12-09 00:30:46 UTC
+Two Trees,robots,https://www.twotreesny.com/robots.txt,https://www.twotreesny.com/robots.txt,200,,Mozilla/5.0,no,yes,# Training crawlers,,,2026-12-09 00:30:48 UTC
+Two Trees,homepage,https://www.twotreesny.com/,https://www.twotreesny.com/,200,,Mozilla/5.0,no,no,,,,2026-12-09 00:30:50 UTC
+Equity Apartments,robots,https://www.equityapartments.com/robots.txt,https://www.equityapartments.com/robots.txt,200,,Mozilla/5.0,no,no,,,,2026-12-09 00:30:53 UTC
+Equity Apartments,terms,https://www.equityapartments.com/terms,https://www.equityapartments.com/terms,403,HTTP Error 403: Forbidden,Mozilla/5.0,no,no,,,,2026-12-09 00:30:55 UTC
+AvalonBay,robots,https://www.avaloncommunities.com/robots.txt,https://www.avaloncommunities.com/robots.txt,200,,Mozilla/5.0,no,no,,,,2026-12-09 00:30:57 UTC
+AvalonBay,homepage,https://www.avaloncommunities.com/,https://www.avaloncommunities.com/,200,,Mozilla/5.0,no,no,,Apartments for rent | AvalonBay Communities,https://www.avaloncommunities.com/terms-of-use/,2026-12-09 00:31:00 UTC
+StuyTown,robots,https://www.stuytown.com/robots.txt,https://www.stuytown.com/robots.txt,404,HTTP Error 404: Not Found,Mozilla/5.0,no,no,,,,2026-12-09 00:31:02 UTC
+StuyTown,homepage,https://www.stuytown.com/,https://www.stuytown.com/,200,,Mozilla/5.0,no,no,,Stuytown,https://www.beamliving.com/privacy/,2026-12-09 00:31:05 UTC
+Glenwood,terms_link,https://www.glenwoodnyc.com/legal-disclaimer/,https://www.glenwoodnyc.com/privacy-policy/,200,,Mozilla/5.0,no,no,,Privacy Policy | Glenwood Management,,2026-12-09 00:31:08 UTC
+AvalonBay,terms_link,https://www.avaloncommunities.com/terms-of-use/,https://www.avaloncommunities.com/terms-of-use/,403,HTTP Error 403: Forbidden,Mozilla/5.0,no,no,,,,2026-12-09 00:31:11 UTC
+StuyTown,terms_link,https://www.beamliving.com/privacy/,https://www.beamliving.com/privacy,200,,Mozilla/5.0,no,yes,"ft:120px""><span style=""font-family:century-gothic, &#x27;Acumin Pro&#x27;;font-size:18px"">AUTOMATED PROCESSING</span></p>",Privacy policy,,2026-12-09 00:31:14 UTC

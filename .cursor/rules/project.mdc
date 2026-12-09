@@ -1,0 +1,23 @@
+---
+description: Scraping compliance, geography, and phase gates for the NYC rental project
+alwaysApply: true
+---
+
+# NYC Rental Market Intelligence
+
+- Read `AGENTS.md` and `PROJECT_PLAN.md` before changing the project.
+- Stay on the current phase. Phase 2 is recorded and waiting for review. Do not scrape until Trey approves Phase 3.
+- The only scrape is NYBits, status `approved_with_conditions`. The bare status `approved` is not a yes.
+- NYBits requests use `urllib.request` in the Module 6-2 layout, the student User-Agent, and a 3 to 5 second delay.
+- Request only the four borough list pages and the Jump-to-page POST (`_search_start=20`, 40, and so on). Never open an individual listing page.
+- Never request `/listings`, `/apartmentlistings`, `/search/*?*`, or `/ll/`.
+- Stop on HTTP 403, HTTP 429, a CAPTCHA, or a login wall. Do not bypass access controls.
+- Store `collected_at` and `source_url` on every raw row.
+- The scraping notebook must show the URL, headers, delay, HTML parsing, and the loop that builds the raw DataFrame, with markdown for each step.
+- Apartments.com, Craigslist, StreetEasy listings, Zillow listings, Trulia, HotPads, Apartment List, RentHop, Nooklyn, Rockrose, and Eagle Rock are `prohibited`.
+- Avalon is `pending_written_consent`. Do not collect it without written consent.
+- ZORI, the StreetEasy median zip, and FirstMover are supplemental imports, not scrapes.
+- Long Island City uses `market_group` Long Island City and borough Queens. NYBits codes: MN Manhattan, QN Queens, BK Brooklyn, BX Bronx.
+- Nassau and Suffolk are Long Island, not NYC.
+- NYBits has no square feet and no ZIP. Do not invent them. Unknown amenities stay missing.
+- Submission names: `FinalProject_Parkes.zip`, `Report_Parkes.pdf`, `Presentation_Parkes.pdf`.

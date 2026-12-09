@@ -1,0 +1,22 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+*.egg-info/
+.env
+.DS_Store
+Thumbs.db
+
+# Local scrapes can get large. Keep the folder, ignore collected files.
+data/raw/scraped/*
+!data/raw/scraped/.gitkeep
+data/raw/supplemental/*
+!data/raw/supplemental/.gitkeep
+
+# Final uploads are produced in Phase 9.
+submission/*.zip
+submission/*.pdf
