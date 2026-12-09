@@ -8,11 +8,11 @@ Read [PROJECT_PLAN.md](PROJECT_PLAN.md) and [RUBRIC.md](RUBRIC.md) before changi
 
 ## Research objective
 
-Investigate how apartment rental prices, property characteristics, and advertised amenities vary across Manhattan, Brooklyn, Queens, Long Island City, the Bronx, Staten Island, Nassau County, and Suffolk County.
+A young professional who works in Long Island City is choosing where to rent: Long Island City, the rest of Queens, or Nassau/Suffolk.
 
-Primary question: for a young professional who works in Long Island City, which market gives the better value — Long Island City, the rest of Queens, or Nassau/Suffolk?
+The primary scraped comparison is Long Island City versus the rest of Queens, using rent per bedroom, amenity count, and log monthly rent. Manhattan, Brooklyn, and the Bronx are nearby-alternative context from the same NYBits scrape. Staten Island is out of scope because NYBits has no Staten Island page. NYBits does not publish square feet, so rent per square foot is not a scraped field.
 
-The scraped comparison uses rent per bedroom, amenity count, market group, and log monthly rent. NYBits does not publish square feet, so rent per square foot is not a scraped field. Nassau and Suffolk are compared with the Zillow ZORI index, labeled as an import.
+Nassau and Suffolk come from the Zillow ZORI import only. Show them on a separate chart labeled "ZORI index (import), not listing-level," compared with ZORI Queens for the same month. That chart is a directional benchmark, not a tested difference. Long Island has no scraped amenities and no rent per bedroom. StreetEasy neighborhood medians are a second benchmark for Long Island City and Queens. If a permitted Long Island listing source is approved later, revise this section.
 
 ## Academic requirements
 

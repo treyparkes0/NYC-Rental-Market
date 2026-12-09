@@ -17,6 +17,8 @@ alwaysApply: true
 - Apartments.com, Craigslist, StreetEasy listings, Zillow listings, Trulia, HotPads, Apartment List, RentHop, Nooklyn, Rockrose, and Eagle Rock are `prohibited`.
 - Avalon is `pending_written_consent`. Do not collect it without written consent.
 - ZORI, the StreetEasy median zip, and FirstMover are supplemental imports, not scrapes.
+- The scraped comparison is Long Island City versus the rest of Queens. Manhattan, Brooklyn, and the Bronx are context. Staten Island is out of scope.
+- Nassau and Suffolk use a ZORI chart labeled "ZORI index (import), not listing-level," compared with ZORI Queens. StreetEasy medians are a second benchmark for Long Island City and Queens.
 - Long Island City uses `market_group` Long Island City and borough Queens. NYBits codes: MN Manhattan, QN Queens, BK Brooklyn, BX Bronx.
 - Nassau and Suffolk are Long Island, not NYC.
 - NYBits has no square feet and no ZIP. Do not invent them. Unknown amenities stay missing.

@@ -26,25 +26,25 @@ This file is the build plan. The only scrape is NYBits, and only inside the rule
 
 A young professional who works in Long Island City is choosing where to rent: Long Island City, elsewhere in Queens, or Nassau/Suffolk. Which market gives the better value on rent per bedroom and advertised amenities?
 
-The decision-maker is that renter. The decision is which of those three markets to choose. Long Island City stays a Queens submarket. Nassau and Suffolk stay Long Island. The Long Island comparison uses the Zillow ZORI index, not scraped listings, and the report labels that difference.
+The decision-maker is that renter. The primary scraped comparison is Long Island City versus the rest of Queens, on rent per bedroom, amenity count, and log monthly rent. Manhattan, Brooklyn, and the Bronx are nearby alternatives from the same NYBits scrape. Staten Island is out of scope because NYBits has no Staten Island page. Nassau and Suffolk stay on the Zillow ZORI import. If a permitted Long Island listing source is approved later, this section will be revised.
 
 ### Sub-questions
 
 These use the fields NYBits actually publishes. They are estimated only after the sample exists.
 
 1. In the NYBits sample, which market group has the lower median rent per bedroom: Long Island City or the rest of Queens?
-2. Within a market group, do listings with a higher amenity count have higher asking rent?
-3. Does the Long Island City market group differ from the rest of Queens on rent per bedroom?
-4. How does the Nassau and Suffolk ZORI index compare with the scraped Queens and Long Island City asking rents, with the index kept separate from the scraped rows?
+2. Does Long Island City differ from the rest of Queens on amenity count?
+3. Does Long Island City differ from the rest of Queens on log monthly rent?
+4. For the same month, how does the Nassau and Suffolk ZORI index compare with ZORI Queens? This is a directional benchmark. It is not a test against scraped asking rents. StreetEasy neighborhood medians are a second benchmark for Long Island City and Queens.
 
 ### Hypotheses to test only if the sample can carry them
 
-- **H1.** Manhattan's median asking rent is higher than the other scraped boroughs.
-- **H2.** Long Island City's asking rent is higher than the rest of Queens.
-- **H3.** Apartments with more bedrooms have higher total rent. Rent per bedroom is reported on its own and is not assumed to rise with the bedroom count.
-- **H4.** Listings that advertise more amenities have higher asking rents after bedroom count and location are accounted for.
+- **H1.** Long Island City's median rent per bedroom is higher than the rest of Queens.
+- **H2.** Long Island City's amenity count differs from the rest of Queens.
+- **H3.** Long Island City's log monthly rent differs from the rest of Queens after bedroom count is accounted for.
+- **H4.** Within Queens, listings that advertise more amenities have higher asking rents after bedroom count is accounted for.
 
-A thin sample still supports a clear descriptive story. A test the sample cannot carry is left out and explained.
+A thin sample still supports a clear descriptive story. A test the sample cannot carry is left out and explained. Long Island City may be a small slice of the Queens ads, so H1 through H3 can stay descriptive.
 
 ## What the grade rewards
 
@@ -72,18 +72,18 @@ The notebook should look like the course. The pattern comes from the class notes
 
 The collection sequence is:
 
-1. Open the page with `urllib.request.urlopen`. If the server returns 403, retry once with `Request` and a plain User-Agent, the same idea as Assignment 2 and cheat-sheet item 7.
+1. Open the page with `urllib.request.Request` and `urlopen`, using the student User-Agent in `config/settings.yaml`. On HTTP 403, HTTP 429, a CAPTCHA, or a login wall, stop and log the response. Do not retry. Do not change the header. Assignment 2 and cheat-sheet item 7 show a one-time User-Agent retry after a 403. That pattern is a course example only. NYBits does not use it.
 2. Read the HTML and parse it with `BeautifulSoup(html, "html.parser")`.
 3. `find_all` the repeated listing card. Inside each card, `find` the rent, address, beds, and other fields.
 4. If a tag is `None`, store a missing value. Call `get_text()` only after that check. `strip()` the text.
 5. Use regex when rent, beds, or baths are buried in a sentence. Clean `$` and commas, then convert with `try/except ValueError`. Invalid text becomes missing, not zero.
-6. Keep `try/except` for `HTTPError` and `URLError` inside the page loop so one bad page does not stop the rest.
+6. Keep `try/except` for `HTTPError` and `URLError` inside the page loop. A parse error on one page can be logged so the loop can continue. HTTP 403 and HTTP 429 stop the run.
 7. Save raw rows with the `csv` module, header first, then data. Pandas starts after that file exists.
-8. Pause between pages. On 403 or 429, stop and record the response. A User-Agent is the classroom header. It is not a way around a block, a CAPTCHA, or a login wall.
+8. Pause 3 to 5 seconds between pages. On HTTP 403, HTTP 429, a CAPTCHA, or a login wall, stop and log the response. The User-Agent is the student string in `config/settings.yaml`. It is not a way around a block.
 
 Module 6-2 demonstrates this sequence on Craigslist cars. That notebook is the pattern. It is not permission to collect rental listings from Craigslist for this project.
 
-The approved NYBits scrape does not use that 403 retry. It uses `urllib.request` in the Module 6-2 layout, waits 3 to 5 seconds, and stops on HTTP 403, HTTP 429, a CAPTCHA, or a login wall. The notebook still shows the URL, headers, delay, parse, and page loop. The full rules are in [AGENTS.md](AGENTS.md) and `config/settings.yaml`.
+The NYBits scrape uses `urllib.request` in the Module 6-2 layout, waits 3 to 5 seconds, and stops on HTTP 403, HTTP 429, a CAPTCHA, or a login wall. The notebook still shows the URL, headers, delay, parse, and page loop. The full rules are in [AGENTS.md](AGENTS.md) and `config/settings.yaml`.
 
 ## Sources
 
@@ -91,16 +91,18 @@ Recorded December 8, 2026 in `config/source_registry.csv`. The scrape has not st
 
 The scraped dataset is NYBits borough list pages for Manhattan, Queens, Brooklyn, and the Bronx. The review counted about 349 Manhattan, 104 Queens, 32 Brooklyn, and 5 Bronx results. There is no Staten Island page and no Nassau or Suffolk page. Fields are rent, beds, baths, address, neighborhood plus a borough code (MN, QN, BK, BX), manager, a no-fee flag, posting age, and amenity text. There is no square footage and no ZIP. Terms say automated access follows robots.txt. The allowed pages are the four borough lists and the Jump-to-page POST. Disallowed paths stay closed.
 
-Nassau and Suffolk comparisons use two published Zillow files, labeled as imports: the ZORI ZIP CSV and the ZORI county CSV. The StreetEasy free Data Dashboard file `medianAskingRent_All.zip` is a neighborhood benchmark for the scraped medians. FirstMover remains an optional NYC import. None of those files is the required scrape. StreetEasy, Zillow, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, and Eagle Rock listing pages are prohibited.
+Nassau and Suffolk come from two published Zillow files, labeled as imports: the ZORI ZIP CSV and the ZORI county CSV. The Long Island chart is labeled "ZORI index (import), not listing-level." It compares Nassau and Suffolk with ZORI Queens for the same month. That is a directional benchmark. It is not a tested difference, and it has no amenities and no rent per bedroom. The StreetEasy file `medianAskingRent_All.zip` is a second benchmark for Long Island City and Queens. FirstMover remains an optional NYC import. None of those files is the required scrape. StreetEasy, Zillow, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, and Eagle Rock listing pages are prohibited.
 
 Avalon has unit-level rent, beds, baths, square feet, and ZIP for Manhattan, Brooklyn, Long Island City, Nassau, and Suffolk. Terms section 7 require written consent. It stays `pending_written_consent` and is collected only if that consent arrives.
 
 ### Limitations to state in the report
 
 - One listing source.
-- The Bronx sample is small.
-- Staten Island is absent from the scrape.
-- Long Island enters the analysis only through the ZORI index, not through scraped listings.
+- Long Island City may be a small slice of about 104 Queens listings. That count is a December 8, 2026 review note, not a scrape result.
+- The Bronx sample is about 5 listings. That count is the same review note. It is context, not a primary test.
+- Staten Island is out of scope. NYBits has no Staten Island page.
+- Long Island enters only through the ZORI index. There are no listing-level amenities and no rent per bedroom for Nassau or Suffolk.
+- If a permitted Long Island listing source is approved later, this section will be revised.
 
 ## Deliverables
 
@@ -128,13 +130,13 @@ Outside sources, including FirstMover if it is used, are cited author-date with 
 ### Slides
 
 1. Title and Trey Parkes.
-2. Business problem and research questions.
+2. Business problem: a Long Island City worker choosing Long Island City, the rest of Queens, or Nassau/Suffolk.
 3. Data source and the class scraping method.
 4. Cleaning and the analysis actually run.
-5. Rent by geographic market.
-6. Neighborhood value, including Long Island City.
-7. Statistical results and what a renter should do with them.
-8. Limitations.
+5. Scraped comparison: Long Island City versus the rest of Queens on rent per bedroom, amenity count, and log monthly rent.
+6. Nearby context from the same scrape: Manhattan, Brooklyn, and the Bronx. The Bronx sample is small.
+7. A separate chart labeled "ZORI index (import), not listing-level," comparing Nassau and Suffolk with ZORI Queens for the same month. StreetEasy neighborhood medians are the second benchmark for Long Island City and Queens.
+8. Limitations, including a possibly small Long Island City slice and no Staten Island listings.
 
 ## Phase plan
 

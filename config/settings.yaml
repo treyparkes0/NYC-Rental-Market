@@ -20,7 +20,9 @@ collection:
   permission_status: approved_with_conditions
   parser: html.parser
   http_client: urllib.request
+  # Documentation only. The notebooks set these as plain variables and do not read this file.
   user_agent: "HofstraStudentRentalResearch/1.0 (Trey Parkes; educational project; contact via Hofstra course)"
+  pause_seconds: 4
   delay_seconds_min: 3
   delay_seconds_max: 5
   timeout_seconds: 30
