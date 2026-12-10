@@ -23,7 +23,7 @@ Class notes sequence only:
 6. Stop on HTTP 403 / 429
 7. Staten Island Urby: **one re-check only**, then stop
 
-Live script: `outputs/tables/_sqft_feasibility_test.py`
+Live script: `outputs/tables/_sqft_feasibility_check.py`
 
 ## Results
 

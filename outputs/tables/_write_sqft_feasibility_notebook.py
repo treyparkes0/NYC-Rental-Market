@@ -117,7 +117,7 @@ md(
     """
 ## What the live checks already saved
 
-The live run is `outputs/tables/_sqft_feasibility_test.py`. It used:
+The live run is `outputs/tables/_sqft_feasibility_check.py`. It used:
 
 - `urllib.request.Request` + `urlopen`
 - student User-Agent only
@@ -259,7 +259,7 @@ example_url = 'https://hamiltoncoveapts.com/floorplans/'
 # sqfts = re.findall(r'\\b\\d{3,4}\\s*(?:sq\\.?\\s*ft\\.?|sqft|SF)\\b', text, flags=re.I)
 # same_page = bool(rents) and bool(sqfts)
 print('Live results already saved to', CHECKS.name)
-print('Re-run script if needed:', OUT / '_sqft_feasibility_test.py')
+print('Re-run script if needed:', OUT / '_sqft_feasibility_check.py')
 """
 )
 
