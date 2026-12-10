@@ -1,0 +1,4 @@
+comparison,n_first,n_second,median_first,median_second,median_difference,p_value,bonferroni_p,differs
+Manhattan minus Brooklyn,318,33,5350.0,4489.0,861.0,0.00014813870877509346,0.0004444161263252804,True
+Manhattan minus Queens,318,103,5350.0,4226.0,1124.0,2.9811707799680565e-14,8.943512339904169e-14,True
+Brooklyn minus Queens,33,103,4489.0,4226.0,263.0,0.37426715241573016,1.0,False

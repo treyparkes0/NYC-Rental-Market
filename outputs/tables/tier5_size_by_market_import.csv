@@ -1,0 +1,14 @@
+market_group,n,median_sqft,median_rent,median_rent_per_sqft,approx_rows,arabella_rows,source_type,label
+Bayonne,53,865.0,2250.0,2.6153846153846154,0,0,import,Bayonne
+Bronx,66,923.5,3325.0,3.836870026525199,0,0,import,Bronx
+Brooklyn,864,900.0,4000.0,4.796266666666666,0,0,import,Brooklyn
+Fort Lee,11,800.0,2600.0,3.1125299281723864,0,0,import,Fort Lee
+Hoboken,54,995.0,4258.5,4.745928571428571,0,0,import,Hoboken
+Jersey City,74,825.0,2350.0,2.6540849673202613,0,0,import,Jersey City
+Manhattan,1378,750.0,5722.0,7.730279069767442,0,0,import,Manhattan
+North Bergen,38,850.0,2800.0,3.1215510812826253,0,0,import,North Bergen
+Queens,650,813.0,3200.0,3.792339239707661,0,0,import,Queens
+Staten Island,5,950.0,2400.0,2.333333333333333,0,0,import,Staten Island
+Union City,42,761.0,2045.0,2.8083333333333336,0,0,import,Union City
+Weehawken,36,721.5,3622.5,5.3478854024556615,0,0,import,Weehawken
+West New York,80,815.0,3297.5,3.593575433862138,0,0,import,West New York

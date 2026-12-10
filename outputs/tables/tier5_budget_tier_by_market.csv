@@ -1,0 +1,90 @@
+source_type,market_group,affordability_tier,n
+import,Manhattan,Budget-conscious,22
+import,Manhattan,Moderate,295
+import,Manhattan,Mid-range,766
+import,Manhattan,Higher-end,1111
+import,Manhattan,Premium,2645
+import,Brooklyn,Budget-conscious,105
+import,Brooklyn,Moderate,776
+import,Brooklyn,Mid-range,1329
+import,Brooklyn,Higher-end,1360
+import,Brooklyn,Premium,1397
+import,Queens,Budget-conscious,129
+import,Queens,Moderate,592
+import,Queens,Mid-range,614
+import,Queens,Higher-end,481
+import,Queens,Premium,325
+import,Bronx,Budget-conscious,60
+import,Bronx,Moderate,119
+import,Bronx,Mid-range,204
+import,Bronx,Higher-end,64
+import,Bronx,Premium,25
+import,Staten Island,Budget-conscious,4
+import,Staten Island,Moderate,4
+import,Staten Island,Mid-range,9
+import,Staten Island,Higher-end,3
+import,Jersey City,Budget-conscious,27
+import,Jersey City,Moderate,58
+import,Jersey City,Mid-range,11
+import,Jersey City,Higher-end,8
+import,Jersey City,Premium,1
+import,Hoboken,Budget-conscious,1
+import,Hoboken,Moderate,11
+import,Hoboken,Mid-range,29
+import,Hoboken,Higher-end,24
+import,Hoboken,Premium,32
+import,Weehawken,Budget-conscious,5
+import,Weehawken,Moderate,5
+import,Weehawken,Mid-range,11
+import,Weehawken,Higher-end,15
+import,Weehawken,Premium,5
+import,Union City,Budget-conscious,31
+import,Union City,Moderate,21
+import,Union City,Mid-range,18
+import,Union City,Higher-end,2
+import,Union City,Premium,1
+import,West New York,Budget-conscious,23
+import,West New York,Moderate,28
+import,West New York,Mid-range,18
+import,West New York,Higher-end,24
+import,West New York,Premium,19
+import,North Bergen,Budget-conscious,9
+import,North Bergen,Moderate,22
+import,North Bergen,Mid-range,18
+import,North Bergen,Higher-end,7
+import,North Bergen,Premium,7
+import,Bayonne,Budget-conscious,31
+import,Bayonne,Moderate,75
+import,Bayonne,Mid-range,18
+import,Bayonne,Higher-end,6
+import,Fort Lee,Budget-conscious,1
+import,Fort Lee,Moderate,7
+import,Fort Lee,Mid-range,2
+import,Fort Lee,Higher-end,2
+import,Fort Lee,Premium,2
+scrape,Manhattan,Mid-range,8
+scrape,Manhattan,Higher-end,59
+scrape,Manhattan,Premium,257
+scrape,Brooklyn,Moderate,1
+scrape,Brooklyn,Mid-range,5
+scrape,Brooklyn,Higher-end,16
+scrape,Brooklyn,Premium,21
+scrape,Queens,Moderate,3
+scrape,Queens,Mid-range,9
+scrape,Queens,Higher-end,55
+scrape,Queens,Premium,46
+scrape,Bronx,Mid-range,9
+scrape,Bronx,Higher-end,9
+scrape,Bronx,Premium,7
+scrape,Staten Island,Budget-conscious,3
+scrape,Staten Island,Moderate,2
+scrape,Staten Island,Mid-range,1
+scrape,Jersey City,Moderate,2
+scrape,Jersey City,Mid-range,5
+scrape,Jersey City,Higher-end,12
+scrape,Jersey City,Premium,11
+scrape,Hoboken,Higher-end,4
+scrape,Hoboken,Premium,2
+scrape,Weehawken,Mid-range,6
+scrape,Weehawken,Higher-end,12
+scrape,Weehawken,Premium,18

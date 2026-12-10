@@ -23,11 +23,14 @@ cells.append(md("""
 
 Tier 5 starts with a description of the cleaned sample. The question is where a young professional who works in Manhattan finds the strongest mix of rental affordability and apartment value across the five NYC boroughs and nearby New Jersey.
 
-This notebook covers three steps:
+This notebook covers these steps:
 
 1. **5.1** Check the cleaned file, the coverage, and what kind of row each record is.
 2. **5.2** Describe monthly rent with the median as the main number.
 3. **5.3** Compare median rent and rent distributions by place and by bedroom count.
+4. **Budget tiers** Show the mix of monthly-rent tiers by place.
+5. **Rent per bedroom** Compare monthly rent divided by bedroom count for units with at least one bedroom.
+6. **Size sample** Compare square feet and rent per square foot where both were printed for that row.
 
 Statistical tests are a later step. A test waits until this description shows which groups have enough rows, and which rows are floor plans from a single building.
 
@@ -807,9 +810,448 @@ print("Cleaned file was only read. No rows were removed.")
 """))
 
 cells.append(md("""
+## Budget tiers
+
+These tiers are the segments written in the project plan. They describe this sample. They are not an official affordability standard, and the counts are not the total inventory of a city. Studios stay in the tier counts.
+
+| Tier | Monthly rent |
+|---|---|
+| Budget-conscious | Below $2,000 |
+| Moderate | $2,000 to $2,749.99 |
+| Mid-range | $2,750 to $3,499.99 |
+| Higher-end | $3,500 to $4,499.99 |
+| Premium | $4,500 and above |
+
+The cleaned file already stores `affordability_tier`. The next cell checks that label against the rent cutpoints. Scraped rows and imported rows stay separate. A share is the percent of that place's own rows. The count table sits beside the chart so a place with more collected rows is not read as a more affordable mix.
+"""))
+
+cells.append(code("""
+TIER_ORDER = [
+    "Budget-conscious",
+    "Moderate",
+    "Mid-range",
+    "Higher-end",
+    "Premium",
+]
+TIER_COLORS = {
+    "Budget-conscious": "#1a9850",
+    "Moderate": "#91cf60",
+    "Mid-range": "#fee08b",
+    "Higher-end": "#fc8d59",
+    "Premium": "#d73027",
+}
+
+
+def tier_from_rent(rent):
+    if rent < 2000:
+        return "Budget-conscious"
+    if rent < 2750:
+        return "Moderate"
+    if rent < 3500:
+        return "Mid-range"
+    if rent < 4500:
+        return "Higher-end"
+    return "Premium"
+
+
+checked_tier = df["monthly_rent"].map(tier_from_rent)
+print("rows whose stored tier differs from the rent cutpoint", int((checked_tier != df["affordability_tier"]).sum()))
+
+tier_by_source = pd.crosstab(df["source_type"], df["affordability_tier"])
+tier_by_source = tier_by_source.reindex(columns=TIER_ORDER)
+tier_by_source["n"] = tier_by_source.sum(axis=1)
+tier_share_by_source = tier_by_source[TIER_ORDER].div(tier_by_source["n"], axis=0).mul(100).round(1)
+print("tier counts by source_type")
+display(tier_by_source)
+print("tier share of each source (%)")
+display(tier_share_by_source)
+
+tier_counts = (
+    df.groupby(["source_type", "market_group", "affordability_tier"], dropna=False)
+    .size()
+    .reset_index(name="n")
+)
+tier_counts["market_group"] = pd.Categorical(
+    tier_counts["market_group"], MARKET_ORDER, ordered=True
+)
+tier_counts["affordability_tier"] = pd.Categorical(
+    tier_counts["affordability_tier"], TIER_ORDER, ordered=True
+)
+tier_counts = tier_counts.sort_values(["source_type", "market_group", "affordability_tier"])
+tier_counts.to_csv(TABLES / "tier5_budget_tier_by_market.csv", index=False)
+tier_by_source.to_csv(TABLES / "tier5_budget_tier_by_source.csv", index=True)
+
+place_n = tier_counts.groupby(["source_type", "market_group"], observed=True)["n"].sum()
+share_rows = tier_counts.copy()
+share_rows["share_pct"] = share_rows.apply(
+    lambda row: round(100 * row["n"] / place_n.loc[(row["source_type"], row["market_group"])], 1),
+    axis=1,
+)
+wide_counts = share_rows.pivot_table(
+    index=["source_type", "market_group"],
+    columns="affordability_tier",
+    values="n",
+    fill_value=0,
+    observed=False,
+).reindex(columns=TIER_ORDER)
+wide_share = share_rows.pivot_table(
+    index=["source_type", "market_group"],
+    columns="affordability_tier",
+    values="share_pct",
+    fill_value=0,
+    observed=False,
+).reindex(columns=TIER_ORDER)
+print("tier counts by place")
+display(wide_counts.astype(int))
+print("tier share within each place (%)")
+display(wide_share.round(1))
+"""))
+
+cells.append(code("""
+def stacked_tier_share(counts, path):
+    fig, axes = plt.subplots(1, 2, figsize=(13, 7))
+    for ax, source in zip(axes, ["scrape", "import"]):
+        part = counts[counts["source_type"] == source]
+        markets = [m for m in MARKET_ORDER if (part["market_group"] == m).any()]
+        y_pos = list(range(len(markets)))
+        bottoms = [0.0] * len(markets)
+        for tier in TIER_ORDER:
+            heights = []
+            for market in markets:
+                market_rows = part[part["market_group"] == market]
+                total = int(market_rows["n"].sum())
+                tier_rows = market_rows[market_rows["affordability_tier"] == tier]
+                tier_n = int(tier_rows["n"].iloc[0]) if len(tier_rows) else 0
+                heights.append(100 * tier_n / total if total else 0)
+            ax.barh(y_pos, heights, left=bottoms, color=TIER_COLORS[tier], label=tier)
+            bottoms = [bottom + height for bottom, height in zip(bottoms, heights)]
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels(
+            [
+                f"{market}  n={int(part.loc[part['market_group'] == market, 'n'].sum())}"
+                for market in markets
+            ]
+        )
+        ax.invert_yaxis()
+        ax.set_xlim(0, 100)
+        ax.set_xlabel("Share of this place's rows (%)")
+        ax.set_title(source)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, title="Tier", loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.02))
+    fig.suptitle("Budget-tier mix by place", y=1.08)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.savefig(path, dpi=120, bbox_inches="tight")
+    plt.show()
+    plt.close(fig)
+
+
+stacked_tier_share(tier_counts, FIGURES / "tier5_budget_tier_by_market.png")
+
+print("Largest share within each tier, and the place with the most rows in that tier")
+for source in ["scrape", "import"]:
+    print(source)
+    part = share_rows[share_rows["source_type"] == source]
+    for tier in TIER_ORDER:
+        tier_part = part[part["affordability_tier"] == tier]
+        if len(tier_part) == 0:
+            print(f"  {tier}: no rows")
+            continue
+        top_share = tier_part.sort_values(["share_pct", "n"], ascending=False).iloc[0]
+        top_count = tier_part.sort_values(["n", "share_pct"], ascending=False).iloc[0]
+        print(
+            f"  {tier}: highest share {top_share['market_group']} "
+            f"({top_share['share_pct']}% of its rows, n={int(top_share['n'])}); "
+            f"most rows {top_count['market_group']} (n={int(top_count['n'])})"
+        )
+"""))
+
+cells.append(md("""
+## Rent per bedroom
+
+Rent per bedroom is monthly rent divided by the number of bedrooms. The cleaned column `rent_per_bedroom` is already limited to units with at least one bedroom. Studios stay in the monthly-rent tables and the budget tiers. Their rent per bedroom stays blank, because a studio has no bedroom count to divide by.
+
+For a one-bedroom, the ratio equals the monthly rent. For two bedrooms and larger, it is the rent spread across the bedrooms. The median is still the main comparison. Scraped rows and imported rows stay separate. Rows with a missing bedroom, including the 33 Glenwood listings, stay in the file and stay out of this ratio.
+"""))
+
+cells.append(code("""
+one_plus = df[df["bedrooms"].notna() & (df["bedrooms"] >= 1)].copy()
+expected_ratio = one_plus["monthly_rent"] / one_plus["bedrooms"]
+ratio_gap = (one_plus["rent_per_bedroom"] - expected_ratio).abs()
+print("units with at least one bedroom", len(one_plus))
+print("studios with rent per bedroom filled", int(df.loc[df["bedrooms_label"].eq("Studio"), "rent_per_bedroom"].notna().sum()))
+print("rows where the stored ratio differs from rent divided by bedrooms", int((ratio_gap > 0.01).sum()))
+
+by_source_rpb = (
+    one_plus.groupby("source_type", dropna=False)["rent_per_bedroom"]
+    .apply(rent_summary)
+    .unstack()
+    .reset_index()
+)
+by_source_rpb.to_csv(TABLES / "tier5_rent_per_bedroom_by_source.csv", index=False)
+print("rent per bedroom by source_type")
+display(round_money(by_source_rpb))
+
+by_market_rpb = (
+    one_plus.groupby(["source_type", "market_group"], dropna=False)["rent_per_bedroom"]
+    .apply(rent_summary)
+    .unstack()
+    .reset_index()
+)
+by_market_rpb["market_group"] = pd.Categorical(
+    by_market_rpb["market_group"], MARKET_ORDER, ordered=True
+)
+by_market_rpb = by_market_rpb.sort_values(["source_type", "market_group"])
+by_market_rpb.to_csv(TABLES / "tier5_rent_per_bedroom_by_market.csv", index=False)
+print("rent per bedroom by place")
+display(round_money(by_market_rpb))
+"""))
+
+cells.append(code("""
+def bedroom_ratio_group(label):
+    if label in {"1", "2"}:
+        return label
+    return "3+"
+
+
+one_plus["bedroom_ratio_group"] = one_plus["bedrooms_label"].map(bedroom_ratio_group)
+by_bed_rpb = (
+    one_plus.groupby(["source_type", "bedroom_ratio_group"], dropna=False)["rent_per_bedroom"]
+    .apply(rent_summary)
+    .unstack()
+    .reset_index()
+)
+by_bed_rpb["bedroom_ratio_group"] = pd.Categorical(
+    by_bed_rpb["bedroom_ratio_group"], ["1", "2", "3+"], ordered=True
+)
+by_bed_rpb = by_bed_rpb.sort_values(["source_type", "bedroom_ratio_group"])
+by_bed_rpb.to_csv(TABLES / "tier5_rent_per_bedroom_by_bedroom.csv", index=False)
+print("rent per bedroom by bedroom group")
+print("The 1-bedroom row matches monthly rent. The 2-bedroom and 3+ rows divide rent by the bedroom count.")
+display(round_money(by_bed_rpb))
+
+
+def median_ratio_bars(summary, title, path):
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 6.5))
+    colors = {"scrape": "#1f4e79", "import": "#c47b2b"}
+    span = float(summary["median"].max())
+    for ax, source in zip(axes, ["scrape", "import"]):
+        part = summary[summary["source_type"] == source].sort_values("market_group")
+        medians = part["median"].astype(float)
+        names = part["market_group"].astype(str)
+        counts = part["n"].astype(int)
+        ax.barh(names, medians, color=colors[source])
+        ax.set_xlim(0, span * 1.45)
+        ax.invert_yaxis()
+        for y_pos, (median_rent, n_rows) in enumerate(zip(medians, counts)):
+            ax.text(
+                median_rent,
+                y_pos,
+                f"  ${median_rent:,.0f}   n={n_rows}",
+                va="center",
+                fontsize=8,
+            )
+        ax.set_xlabel("Median rent per bedroom ($)")
+        ax.set_title(source)
+    fig.suptitle(title)
+    fig.tight_layout()
+    fig.savefig(path, dpi=120, bbox_inches="tight")
+    plt.show()
+    plt.close(fig)
+
+
+median_ratio_bars(
+    by_market_rpb,
+    "Median rent per bedroom by place, units with at least one bedroom",
+    FIGURES / "tier5_rent_per_bedroom_by_market.png",
+)
+for source in ["scrape", "import"]:
+    part = by_market_rpb[by_market_rpb["source_type"] == source].sort_values("median")
+    print(f"{source}: lowest median rent per bedroom")
+    for row in part.head(5).itertuples(index=False):
+        print(f"  {row.market_group}: ${row.median:,.0f} per bedroom, n={int(row.n)}")
+    print()
+"""))
+
+cells.append(md("""
+## Size sample
+
+The rent charts above use every row with a monthly rent. This section uses the size sample only: rows whose own page printed both the rent and the square feet for that unit or floor plan. Missing square feet stay missing. Studios stay in this section when the page printed a size.
+
+Scraped size rows are floor plans or available units from named buildings. Each bar is one building. A building is not drawn as if it were the whole borough. Imported size rows are a separate panel, summarized by place.
+
+The Arabella floor plans stay in the square-foot chart. They stay out of the rent-per-square-foot chart. The site warns that those rates may be lease installments, so dividing that rent by square feet would not be a monthly rent per square foot.
+
+A star on a building name means at least one of its rows has `square_feet_is_approximate = yes`. Those rows stay in the medians. Four import sizes were flagged as outliers in cleaning, including two sizes above one million square feet. They stay in the file. The median is the summary, so one impossible size does not set the place's result.
+"""))
+
+cells.append(code("""
+size_df = df[df["in_size_sample"]].copy()
+expected_rpsf = size_df["monthly_rent"] / size_df["square_feet"]
+rpsf_gap = (size_df["rent_per_square_foot"] - expected_rpsf).abs()
+print("size-sample rows", len(size_df))
+print("scraped size rows", int((size_df["source_type"] == "scrape").sum()))
+print("imported size rows", int((size_df["source_type"] == "import").sum()))
+print("studios in the size sample", int(size_df["bedrooms_label"].eq("Studio").sum()))
+print("rows where stored rent per square foot differs from rent divided by square feet", int((rpsf_gap > 0.01).sum()))
+print("rows outside the size sample with rent per square foot filled", int(df.loc[~df["in_size_sample"], "rent_per_square_foot"].notna().sum()))
+
+size_df["approx_yes"] = (
+    size_df["square_feet_is_approximate"].fillna("").astype(str).str.lower().eq("yes")
+)
+size_df["arabella_rate_warning"] = size_df["pricing_note"].fillna("").eq(
+    "site_warns_rates_may_be_lease_installments"
+)
+
+
+def size_summary(frame, group_cols):
+    grouped = frame.groupby(group_cols, dropna=False)
+    summary = grouped.agg(
+        n=("listing_id", "size"),
+        median_sqft=("square_feet", "median"),
+        median_rent=("monthly_rent", "median"),
+        median_rent_per_sqft=("rent_per_square_foot", "median"),
+        approx_rows=("approx_yes", "sum"),
+        arabella_rows=("arabella_rate_warning", "sum"),
+    ).reset_index()
+    summary["approx_rows"] = summary["approx_rows"].astype(int)
+    summary["arabella_rows"] = summary["arabella_rows"].astype(int)
+    return summary
+
+
+scrape_buildings = size_summary(
+    size_df[size_df["source_type"] == "scrape"],
+    ["source_name", "market_group"],
+)
+scrape_buildings["source_type"] = "scrape"
+scrape_buildings["label"] = scrape_buildings.apply(
+    lambda row: (
+        f"{row['source_name']} ({row['market_group']})"
+        + ("*" if row["approx_rows"] else "")
+    ),
+    axis=1,
+)
+scrape_buildings.to_csv(TABLES / "tier5_size_by_building.csv", index=False)
+
+import_places = size_summary(
+    size_df[size_df["source_type"] == "import"],
+    ["market_group"],
+)
+import_places["source_type"] = "import"
+import_places["label"] = import_places["market_group"].astype(str)
+import_places.to_csv(TABLES / "tier5_size_by_market_import.csv", index=False)
+
+print("scraped buildings in the size sample")
+display(
+    scrape_buildings[
+        [
+            "source_name",
+            "market_group",
+            "n",
+            "median_sqft",
+            "median_rent",
+            "median_rent_per_sqft",
+            "approx_rows",
+            "arabella_rows",
+        ]
+    ].sort_values("median_rent_per_sqft")
+    .round({"median_sqft": 0, "median_rent": 0, "median_rent_per_sqft": 2})
+)
+print("imported places in the size sample")
+display(
+    import_places[
+        ["market_group", "n", "median_sqft", "median_rent", "median_rent_per_sqft"]
+    ].sort_values("median_rent_per_sqft")
+    .round({"median_sqft": 0, "median_rent": 0, "median_rent_per_sqft": 2})
+)
+print("flagged square-foot outliers, kept")
+display(
+    df.loc[
+        df["outlier_sqft_flag"].eq("yes"),
+        ["source_type", "source_name", "market_group", "monthly_rent", "square_feet", "bedrooms_label"],
+    ]
+)
+"""))
+
+cells.append(code("""
+def ranked_size_bars(summary, value_col, xlabel, title, path, value_format):
+    fig, axes = plt.subplots(1, 2, figsize=(14, 7))
+    colors = {"scrape": "#1f4e79", "import": "#c47b2b"}
+    span = float(summary[value_col].max())
+    for ax, source in zip(axes, ["scrape", "import"]):
+        part = summary[summary["source_type"] == source].sort_values(value_col, ascending=True)
+        values = part[value_col].astype(float)
+        ax.barh(part["label"].astype(str), values, color=colors[source])
+        ax.set_xlim(0, span * 1.55)
+        for y_pos, (value, n_rows) in enumerate(zip(values, part["n"].astype(int))):
+            ax.text(
+                value,
+                y_pos,
+                "  " + value_format.format(value=value) + f"   n={n_rows}",
+                va="center",
+                fontsize=8,
+            )
+        ax.set_xlabel(xlabel)
+        ax.set_title(source)
+    fig.suptitle(title)
+    fig.tight_layout()
+    fig.savefig(path, dpi=120, bbox_inches="tight")
+    plt.show()
+    plt.close(fig)
+
+
+sqft_chart = pd.concat(
+    [
+        scrape_buildings[["source_type", "label", "n", "median_sqft"]],
+        import_places[["source_type", "label", "n", "median_sqft"]],
+    ],
+    ignore_index=True,
+)
+ranked_size_bars(
+    sqft_chart,
+    "median_sqft",
+    "Median square feet",
+    "Median square feet in the size sample",
+    FIGURES / "tier5_median_sqft.png",
+    "{value:,.0f} sq ft",
+)
+
+rpsf_buildings = scrape_buildings[scrape_buildings["arabella_rows"].eq(0)]
+rpsf_chart = pd.concat(
+    [
+        rpsf_buildings[["source_type", "label", "n", "median_rent_per_sqft"]],
+        import_places[["source_type", "label", "n", "median_rent_per_sqft"]],
+    ],
+    ignore_index=True,
+)
+ranked_size_bars(
+    rpsf_chart,
+    "median_rent_per_sqft",
+    "Median rent per square foot ($)",
+    "Median rent per square foot, Arabella excluded from the scraped panel",
+    FIGURES / "tier5_rent_per_sqft.png",
+    "${value:,.2f}",
+)
+
+print("A star means at least one row has approximate square feet.")
+print("Arabella scraped rows, kept out of the rent-per-square-foot chart:")
+display(
+    size_df.loc[
+        size_df["arabella_rate_warning"],
+        ["source_name", "market_group", "bedrooms_label", "monthly_rent", "square_feet", "rent_per_square_foot", "pricing_note"],
+    ]
+)
+print("Lowest median rent per square foot, scraped buildings other than Arabella")
+for row in rpsf_buildings.sort_values("median_rent_per_sqft").head(5).itertuples(index=False):
+    print(f"  {row.label}: ${row.median_rent_per_sqft:,.2f} per sq ft, {row.median_sqft:,.0f} sq ft, n={int(row.n)}")
+print("Lowest median rent per square foot, import")
+for row in import_places.sort_values("median_rent_per_sqft").head(5).itertuples(index=False):
+    print(f"  {row.label}: ${row.median_rent_per_sqft:,.2f} per sq ft, {row.median_sqft:,.0f} sq ft, n={int(row.n)}")
+"""))
+
+cells.append(md("""
 ## Where this notebook stops
 
-Sections 5.1 through 5.3 describe the sample and the rent comparisons. They do not choose a place to look first. That recommendation needs the size-sample value measures and a test only where the row counts and the observation type support one.
+The exploratory notebook now describes monthly rent, budget tiers, rent per bedroom, and the size sample. It does not choose a place to look first. A statistical test is still ahead, and only for groups whose row counts and observation type can support one. The recommendation waits until those results are reviewed.
 
 What the description already shows:
 

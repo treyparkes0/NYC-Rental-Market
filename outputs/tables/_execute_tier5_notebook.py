@@ -15,7 +15,8 @@ import nbformat
 import pandas as pd
 from nbformat.v4 import new_output
 
-NOTEBOOK = Path(__file__).resolve().parents[2] / "notebooks" / "05_exploratory_analysis.ipynb"
+ROOT = Path(__file__).resolve().parents[2]
+NOTEBOOK = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "notebooks" / "05_exploratory_analysis.ipynb"
 current = {"events": []}
 
 

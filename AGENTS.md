@@ -85,7 +85,7 @@ Never invent listings, sample sizes, citations, or statistical results.
 
 Work one tier at a time. Do not start the next tier until Trey reviews the current one.
 
-Current tier: **Tier 5 exploratory analysis, sections 5.1–5.3, in `notebooks/05_exploratory_analysis.ipynb`.** Statistical tests are not started. Keep scrape vs import separate (`source_type`). See `documentation/expansion_collection_report.md`. Keep `notebooks/02_web_scraping.ipynb`. Square feet came from floorplans/available-units HTML and the FirstMover published CSV import. Do not open StreetEasy URLs from FirstMover. Do not hide the scrape, cleaning, or analysis outside the notebooks.
+Current tier: **Tier 5 analysis is in `notebooks/05_exploratory_analysis.ipynb` and `notebooks/06_statistical_analysis.ipynb`.** Waiting for review before the Tier 6 recommendation. Keep scrape vs import separate (`source_type`). See `documentation/expansion_collection_report.md`. Keep `notebooks/02_web_scraping.ipynb`. Square feet came from floorplans/available-units HTML and the FirstMover published CSV import. Do not open StreetEasy URLs from FirstMover. Do not hide the scrape, cleaning, or analysis outside the notebooks.
 
 For each tier, name the files you will change, keep the change small, run the tests, and summarize what is done and what is next.
 
