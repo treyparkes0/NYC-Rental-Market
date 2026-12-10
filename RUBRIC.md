@@ -1,6 +1,6 @@
 # Class rubric
 
-This is the assignment overview for the Hofstra web-scraping final project. It is the grading standard for NYC Rental Market Intelligence.
+This is the assignment overview for the Hofstra web-scraping final project. It is the grading standard for the NYC and New Jersey rental project. The folder name remains NYC Rental Market Intelligence.
 
 The overview does not split "Project Content and Analysis" into smaller point rows. The build plan in [PROJECT_PLAN.md](PROJECT_PLAN.md) follows this text.
 
@@ -72,10 +72,10 @@ Projects that communicate clear, insightful narratives aligned with practical ap
 | Rubric item | Where it will be satisfied |
 |---|---|
 | Individual work | Trey Parkes. The notebook and report describe work you can explain |
-| Python scraping in Jupyter | Phase 3 notebook, using the class `urllib` and BeautifulSoup sequence |
-| Preprocessing | Phase 4 cleaning, with missing values kept separate from false |
-| Analysis | Phase 5, chosen after the sample size and fields are known |
-| Business problem, bonus criterion | A young professional who works in Long Island City is choosing where to rent: Long Island City, the rest of Queens, or Nassau/Suffolk. The scraped test is Long Island City versus the rest of Queens on rent per bedroom, amenity count, and log monthly rent. Manhattan, Brooklyn, and the Bronx are context from the same scrape. Staten Island is out of scope. Nassau and Suffolk appear only on a chart labeled "ZORI index (import), not listing-level," compared with ZORI Queens for the same month. That is a directional benchmark, not a tested difference. StreetEasy medians are a second benchmark for Long Island City and Queens. Rent per square foot is not used because NYBits has no square feet |
+| Python scraping in Jupyter | Tier 3 notebook, using the class `urllib` and BeautifulSoup sequence. The notebook shows the URL, headers, delay, parse, and page loop |
+| Preprocessing | Tier 4 cleaning notebook, with missing values kept separate from false. Missing square feet stay missing |
+| Analysis | Tier 5 notebooks, chosen after the sample size and fields are known. Charts and tests run in the notebooks |
+| Business problem, bonus criterion | A young professional who works in Manhattan is choosing where to rent across the five NYC boroughs and nearby New Jersey. The market sample covers median rent, one-bedrooms, two-bedrooms, budget tiers, and rent per bedroom. Rent per square foot uses only rows whose own HTML page prints rent and square feet. Staten Island stays in the question. On December 9, 2026, `https://www.nybits.com/search/staten_island-rentals.html` returned HTTP 404, so NYBits contributed zero Staten Island rows. Nassau and Suffolk are out of scope |
 | Report | Export `Report_Parkes.pdf`. In the PDF, confirm about 2,500 words, 12-point Times New Roman, and double spacing. The text comes from actual results |
 | Presentation | Export `Presentation_Parkes.pdf`. At most 8 slides. Slide 1 has the project title and the name Trey Parkes |
 | ZIP | `FinalProject_Parkes.zip` includes the notebooks, `src/`, raw scraped CSVs, supplemental files, and the cleaned table |

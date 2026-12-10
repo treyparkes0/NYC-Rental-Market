@@ -1,25 +1,28 @@
 ---
-description: Scraping compliance, geography, and phase gates for the NYC rental project
+description: Scraping compliance, geography, and tier gates for the NYC and New Jersey rental project
 alwaysApply: true
 ---
 
-# NYC Rental Market Intelligence
+# NYC and New Jersey Rental Market Intelligence
 
 - Read `AGENTS.md` and `PROJECT_PLAN.md` before changing the project.
-- Stay on the current phase. Phase 2 is recorded and waiting for review. Do not scrape until Trey approves Phase 3.
-- The only scrape is NYBits, status `approved_with_conditions`. The bare status `approved` is not a yes.
-- NYBits requests use `urllib.request` in the Module 6-2 layout, the student User-Agent, and a 3 to 5 second delay.
-- Request only the four borough list pages and the Jump-to-page POST (`_search_start=20`, 40, and so on). Never open an individual listing page.
+- Stay on the current tier. Tier 4 cleaning is complete in `documentation/tier4_cleaning_report.md`. Do not start Tier 5 analysis until Trey reviews the cleaned counts.
+- Keep `notebooks/02_web_scraping.ipynb` in the project and in the ZIP. It is the original graded NYBits scrape.
+- Square feet may come from floorplans or available-units HTML pages when the same page prints rent and size for that unit or floor plan.
+- The question is a young professional working in Manhattan, comparing the five boroughs and nearby New Jersey. Nassau County and Suffolk County are out.
+- Staten Island stays in the question. On December 9, 2026, https://www.nybits.com/search/staten_island-rentals.html returned HTTP 404, so NYBits contributed zero Staten Island rows.
+- Keep `data/raw/scraped/nybits_listings_raw.csv`. NYBits has no square feet and no ZIP. Do not invent them. Missing square feet stay missing.
+- Studios stay in the market sample. Rent per bedroom is only for units with at least one bedroom. Rent per square foot is calculated only when the same HTML page prints rent and square feet for that unit, including studios. Do not invent sizes.
+- NYBits requests use `urllib.request` in the Module 6-2 layout, the student User-Agent, and a 3 to 5 second delay. Request only the four borough list pages and the Jump-to-page POST (`_search_start=20`, 40, and so on). Never open an individual listing page.
 - Never request `/listings`, `/apartmentlistings`, `/search/*?*`, or `/ll/`.
+- Do not parse JSON inside a script tag. Do not collect a price or size that appears only after JavaScript runs.
+- Do not request The Lisle, The Langdon, The Core, or New Village. Those rows are `out_of_scope` in `config/source_registry.csv`. The Long Island raw file was removed on December 9, 2026.
 - Stop on HTTP 403, HTTP 429, a CAPTCHA, or a login wall. Do not bypass access controls.
 - Store `collected_at` and `source_url` on every raw row.
-- The scraping notebook must show the URL, headers, delay, HTML parsing, and the loop that builds the raw DataFrame, with markdown for each step.
-- Apartments.com, Craigslist, StreetEasy listings, Zillow listings, Trulia, HotPads, Apartment List, RentHop, Nooklyn, Rockrose, and Eagle Rock are `prohibited`.
+- The graded work lives in Jupyter notebooks: scraping, cleaning, charts, and statistics. Markdown explains each step. A grader should not have to open `src/` to follow that work.
+- The scraping notebook must show the URL, headers, delay, HTML parsing, and the loop that builds the raw DataFrame.
+- Apartments.com, Craigslist, StreetEasy listings, Zillow listings, Trulia, HotPads, Apartment List, RentHop, Nooklyn, Rockrose, Eagle Rock, and Equity are `prohibited`.
 - Avalon is `pending_written_consent`. Do not collect it without written consent.
-- ZORI, the StreetEasy median zip, and FirstMover are supplemental imports, not scrapes.
-- The scraped comparison is Long Island City versus the rest of Queens. Manhattan, Brooklyn, and the Bronx are context. Staten Island is out of scope.
-- Nassau and Suffolk use a ZORI chart labeled "ZORI index (import), not listing-level," compared with ZORI Queens. StreetEasy medians are a second benchmark for Long Island City and Queens.
-- Long Island City uses `market_group` Long Island City and borough Queens. NYBits codes: MN Manhattan, QN Queens, BK Brooklyn, BX Bronx.
-- Nassau and Suffolk are Long Island, not NYC.
-- NYBits has no square feet and no ZIP. Do not invent them. Unknown amenities stay missing.
+- A new source is collected only after terms, robots.txt, and Trey's approval. The bare status `approved` is not a yes.
+- Unknown amenities stay missing.
 - Submission names: `FinalProject_Parkes.zip`, `Report_Parkes.pdf`, `Presentation_Parkes.pdf`.

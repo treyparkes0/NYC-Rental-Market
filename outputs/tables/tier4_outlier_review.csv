@@ -1,0 +1,3 @@
+listing_id,source_name,market_group,monthly_rent,square_feet,outlier_rent_flag,outlier_sqft_flag,keep_row,notes
+nybits-131-MN,NYBits,Manhattan,28000.0,,yes,no,yes,
+nybits-313-MN,NYBits,Manhattan,29500.0,,yes,no,yes,

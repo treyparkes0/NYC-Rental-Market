@@ -1,0 +1,13 @@
+source_name,location,market_group,page_kind,test_url,priority,expected_observation_level,notes
+Hamilton Cove,"Weehawken, NJ",Weehawken,floorplans,https://hamiltoncoveapts.com/floorplans/,1,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+Oliver on the Hudson,"Jersey City, NJ",Jersey City,floorplans,https://oliveronthehudson.com/floorplans/,1,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+295J,"Jersey City, NJ",Jersey City,floorplans,https://www.liveat295j.com/floorplans,1,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+Modera Lofts,"Jersey City, NJ",Jersey City,floorplans,https://www.moderalofts.com/jersey-city-nj-apartments/modera-lofts/conventional/,1,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+Cast Iron Lofts,"Jersey City, NJ",Jersey City,floorplans,https://castironlofts.com/floorplans/,1,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+Willoughby,"Brooklyn, NY",Brooklyn,available_units,https://www.willoughbybk.com/floor-plans/,1,individual_unit,"Feasibility shortlist approved Dec 9, 2026. Test only."
+461 Dean,"Brooklyn, NY",Brooklyn,availability,https://461dean.com/availability/,1,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+Hearthstone,"Astoria, Queens, NY",Queens,floorplans,https://hearthstoneastoria.com/floorplans/,2,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+Silver Lake Apartments,"Staten Island, NY",Staten Island,floorplans,https://silverlakeapts.com/floorplans/,2,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+Staten Island Urby,"Staten Island, NY",Staten Island,availability,https://statenislandurby.prospectportal.com/staten-island/staten-island-urby/conventional/,2,floorplan,"Feasibility shortlist approved Dec 9, 2026. Test only."
+685 First Avenue,"Manhattan, NY",Manhattan,availability,https://685first.com/availability,2,individual_unit,"Feasibility shortlist approved Dec 9, 2026. Test only."
+The Juliana,"Hoboken, NJ",Hoboken,floor_plans,https://www.thejulianaapartments.com/floor-plans/,2,individual_unit,"Feasibility shortlist approved Dec 9, 2026. Test only."

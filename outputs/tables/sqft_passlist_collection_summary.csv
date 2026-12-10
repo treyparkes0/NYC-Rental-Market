@@ -1,0 +1,9 @@
+source_name,market_group,rows_saved,with_rent,with_bedrooms_or_studio,with_square_feet,market_and_size_rows,output_file,notes
+Hamilton Cove,Weehawken,19,19,19,19,19,hamilton_cove_floorplans_raw.csv,cards_found=49; skipped_incomplete=30
+Oliver on the Hudson,Jersey City,18,18,18,18,18,oliver_on_the_hudson_floorplans_raw.csv,cards_found=37; skipped_incomplete=19
+Cast Iron Lofts,Jersey City,11,11,11,11,11,cast_iron_lofts_floorplans_raw.csv,cards_found=52; skipped_incomplete=41
+Willoughby,Brooklyn,8,8,8,8,8,willoughby_floor_plans_raw.csv,cards_found=8; skipped_incomplete=0
+461 Dean,Brooklyn,2,2,2,2,2,461_dean_availability_raw.csv,cards_found=9; skipped_incomplete=7
+Hearthstone,Queens,10,10,10,10,10,hearthstone_floorplans_raw.csv,cards_found=10; skipped_incomplete=0
+Silver Lake Apartments,Staten Island,6,6,6,6,6,silver_lake_floorplans_raw.csv,cards_found=6; skipped_incomplete=0
+The Juliana,Hoboken,6,6,6,6,6,the_juliana_floor_plans_raw.csv,cards_found=6; skipped_incomplete=0

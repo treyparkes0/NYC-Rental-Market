@@ -1,8 +1,8 @@
-# NYC Rental Market Intelligence
+# NYC and New Jersey Rental Market Intelligence
 
-Individual Hofstra project for Trey Parkes. A young professional who works in Long Island City is choosing where to rent: Long Island City, elsewhere in Queens, or Nassau/Suffolk. The scraped comparison uses rent per bedroom and advertised amenities. Nassau and Suffolk are compared with the Zillow ZORI index.
+Individual Hofstra project for Trey Parkes. A young professional who works in Manhattan is choosing where to rent: one of the five NYC boroughs, or a nearby New Jersey place. The market sample uses rent and rent per bedroom. Rent per square foot is calculated only when the same HTML page prints the rent and the square feet. Nassau and Suffolk are out of scope.
 
-This folder is **Phase 2, recorded and waiting for review**. It does not collect listings. The grading standard is [RUBRIC.md](RUBRIC.md). The build order is [PROJECT_PLAN.md](PROJECT_PLAN.md).
+The plan was reset on December 9, 2026. **Tier 3 is waiting for collection approval.** See [documentation/tier3_collection_report.md](documentation/tier3_collection_report.md). The original scrape notebook `notebooks/02_web_scraping.ipynb` stays in the project. The grading standard is [RUBRIC.md](RUBRIC.md). The build order is [PROJECT_PLAN.md](PROJECT_PLAN.md).
 
 Working due date: Tuesday, December 15, 2026. The deadline hour is still needed. Late work in the rubric is 4% per hour.
 
@@ -42,10 +42,10 @@ Open the notebooks in Jupyter after the install. The five notebooks are placehol
 | `.env.example` | Example User-Agent and delay. Copy to `.env` only if you want those settings locally |
 | `.cursor/rules/project.mdc` | Short always-on reminder of the same project rules |
 | `config/settings.yaml` | Paths, request delay, and rent/size bounds used later as flags, not as automatic deletions |
-| `config/geographic_scope.csv` | Starter list of neighborhoods and Long Island places. ZIP codes are blank on purpose |
-| `config/source_registry.csv` | NYBits is `approved_with_conditions`. Other listing sites are prohibited or pending. ZORI, StreetEasy medians, and FirstMover are imports |
-| `src/` | Python modules so the notebooks do not have to repeat the same functions |
-| `notebooks/` | One notebook per stage. Scraping, cleaning, and analysis code come in later phases |
+| `config/geographic_scope.csv` | Five boroughs and nine New Jersey candidate cities. ZIP codes are blank on purpose |
+| `config/source_registry.csv` | NYBits stays `approved_with_conditions`. Closed listing sites stay prohibited. Nassau and Suffolk sources are `out_of_scope` |
+| `src/` | Shared lookups used by the tests. The scrape, cleaning, and analysis stay in the notebooks |
+| `notebooks/` | The graded work. Keep `02_web_scraping.ipynb`. Additional HTML collection is `03_additional_html_collection.ipynb` |
 | `data/raw/scraped/` | Future raw scrape files |
 | `data/raw/supplemental/` | Future published files, such as FirstMover, labeled as imports |
 | `data/processed/` | Future cleaned table |
@@ -56,31 +56,30 @@ Open the notebooks in Jupyter after the install. The five notebooks are placehol
 
 ## Geography in the reference file
 
-- Long Island City is one row: borough Queens, county Queens, market group Long Island City.
-- Other Queens neighborhoods use market group Queens.
-- Nassau and Suffolk have an empty borough, `in_nyc` set to false, and their own market groups.
-- ZIP codes are blank. A public ZIP file will be matched later. The file does not guess a ZIP from a neighborhood name.
+- The five boroughs are in scope. Staten Island may have zero collected rows. Long Island City is a Queens neighborhood.
+- Nine New Jersey candidate cities are in the file. They use the Times Square straight-line screen in the project plan. They are not collected yet.
+- ZIP codes stay blank until a page or a reviewed file provides them.
+- NYBits codes `MN`, `QN`, `BK`, and `BX` map to Manhattan, Queens, Brooklyn, and the Bronx.
 
-`src/cleaning/normalize_locations.py` applies the same market-group rule in code. `classify_market("Queens", "Long Island City", "Queens")` returns `Long Island City`. NYBits codes `MN`, `QN`, `BK`, and `BX` map to Manhattan, Queens, Brooklyn, and the Bronx. An unknown place returns `None`.
+`src/cleaning/normalize_locations.py` maps Long Island City to Queens. Nassau and Suffolk return no market group.
 
 ## Sources
 
-Recorded December 8, 2026. Listing pages have not been collected.
+Recorded December 8, 2026, then narrowed on December 9, 2026.
 
-1. NYBits is the scrape, status `approved_with_conditions`. Only the four borough list pages and the page-jump POST are allowed.
-2. StreetEasy, Zillow, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, and Eagle Rock listing pages are `prohibited`.
+1. NYBits list pages for Manhattan, Queens, Brooklyn, and the Bronx stay. The raw file is `data/raw/scraped/nybits_listings_raw.csv`. Do not overwrite it.
+2. StreetEasy, Zillow listings, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, Eagle Rock, and Equity stay `prohibited`.
 3. Avalon is `pending_written_consent`.
-4. ZORI ZIP, ZORI county, the StreetEasy median zip, and FirstMover are supplemental imports.
-5. Sites whose terms were never cleared stay `pending_review` and are not collected.
+4. The Lisle, The Langdon, The Core, New Village, and the Nassau or Suffolk placeholder are `out_of_scope`. The Long Island raw file was removed on December 9, 2026.
+5. A new source waits for terms, robots.txt, and Trey's approval. Sites still marked `pending_review` are not collected.
 
-## What is not in this phase
+## What this tier does not do
 
-- No pages are requested.
+- No new pages are requested.
 - No listings are invented.
-- Cleaning, metrics, charts, the report, and the slides are stubs that raise an error if called early.
-- The statistical tests stay undecided until the NYBits sample exists.
-- The scrape does not run until Phase 3 is approved.
+- Cleaning, charts, the report, and the slides wait until their own tiers.
+- The statistical tests stay undecided until the sample is known.
 
 ## Next step
 
-Review the Phase 2 record. Phase 3, the NYBits scrape, starts only after that approval.
+Review [documentation/tier3_collection_report.md](documentation/tier3_collection_report.md). Tier 4 cleaning starts only after that collection is approved.

@@ -1,0 +1,9 @@
+source_name,location,market_group,test_url,observation_level_guess,rent_type_hint,square_feet_is_approximate,estimated_usefulness,recommendation
+Hamilton Cove,"Weehawken, NJ",Weehawken,https://hamiltoncoveapts.com/floorplans/,floorplan,total_monthly_leasing_price,yes,high,Approve for later collection after Trey review
+Oliver on the Hudson,"Jersey City, NJ",Jersey City,https://oliveronthehudson.com/floorplans/,floorplan,base_rent,yes,high,Approve for later collection after Trey review
+Cast Iron Lofts,"Jersey City, NJ",Jersey City,https://castironlofts.com/floorplans/,floorplan,base_rent,yes,high,Approve for later collection after Trey review
+Willoughby,"Brooklyn, NY",Brooklyn,https://www.willoughbybk.com/floor-plans/,individual_unit,total_monthly_leasing_price,no,high,Approve for later collection after Trey review
+461 Dean,"Brooklyn, NY",Brooklyn,https://461dean.com/availability/,floorplan,total_monthly_leasing_price,yes,high,Approve for later collection after Trey review
+Hearthstone,"Astoria, Queens, NY",Queens,https://hearthstoneastoria.com/floorplans/,floorplan,total_monthly_leasing_price,yes,medium,Approve for later collection after Trey review
+Silver Lake Apartments,"Staten Island, NY",Staten Island,https://silverlakeapts.com/floorplans/,floorplan,listed_rent,yes,medium,Approve for later collection after Trey review
+The Juliana,"Hoboken, NJ",Hoboken,https://www.thejulianaapartments.com/floor-plans/,individual_unit,total_monthly_leasing_price,no,medium,Approve for later collection after Trey review

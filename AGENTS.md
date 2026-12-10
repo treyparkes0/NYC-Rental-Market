@@ -1,4 +1,4 @@
-# NYC Rental Market Intelligence
+# NYC and New Jersey Rental Market Intelligence
 
 ## Master project instructions
 
@@ -8,15 +8,19 @@ Read [PROJECT_PLAN.md](PROJECT_PLAN.md) and [RUBRIC.md](RUBRIC.md) before changi
 
 ## Research objective
 
-A young professional who works in Long Island City is choosing where to rent: Long Island City, the rest of Queens, or Nassau/Suffolk.
+A young professional who works in Manhattan is choosing where to rent: one of the five NYC boroughs, or a nearby New Jersey place.
 
-The primary scraped comparison is Long Island City versus the rest of Queens, using rent per bedroom, amenity count, and log monthly rent. Manhattan, Brooklyn, and the Bronx are nearby-alternative context from the same NYBits scrape. Staten Island is out of scope because NYBits has no Staten Island page. NYBits does not publish square feet, so rent per square foot is not a scraped field.
+The market sample includes studios. It answers median rent, studios, one-bedrooms, two-bedrooms, budget tiers, and rent per bedroom for units with at least one bedroom. The existing NYBits file is part of that sample. It has no square feet. Rent per square foot is calculated only on the size sample: rows whose own HTML page prints both the rent and the square feet for that unit, including studios. Missing square feet stay missing. Do not invent sizes.
 
-Nassau and Suffolk come from the Zillow ZORI import only. Show them on a separate chart labeled "ZORI index (import), not listing-level," compared with ZORI Queens for the same month. That chart is a directional benchmark, not a tested difference. Long Island has no scraped amenities and no rent per bedroom. StreetEasy neighborhood medians are a second benchmark for Long Island City and Queens. If a permitted Long Island listing source is approved later, revise this section.
+Staten Island stays in the question. On December 9, 2026, `https://www.nybits.com/search/staten_island-rentals.html` returned HTTP 404, so NYBits contributed zero Staten Island rows. Nassau County and Suffolk County are out of scope.
+
+The full question, distance rule, budget tiers, and tier gates are in [PROJECT_PLAN.md](PROJECT_PLAN.md).
 
 ## Academic requirements
 
 - Demonstrate Python scraping in a Jupyter notebook.
+- Keep the original scrape notebook `notebooks/02_web_scraping.ipynb` in the project and in `FinalProject_Parkes.zip`. It is the graded NYBits scrape evidence.
+- Do the cleaning, the charts, and the statistics in Jupyter notebooks too. A grader should be able to follow that work without opening `src/`.
 - Collect data from at least one permitted website.
 - Clean the data and run a real analysis. Choose the statistical tests after the sample is known.
 - Write an approximately 2,500-word report.
@@ -27,9 +31,11 @@ Nassau and Suffolk come from the Zillow ZORI import only. Show them on a separat
 
 ## Scraping method
 
-Follow the class notes. The sequence is `urllib.request`, `BeautifulSoup` with `html.parser`, `find_all` on repeated cards, a `None` check before `get_text()`, regex for messy text, `try/except` inside the page loop, and `csv` for the raw file.
+Follow the class notes in `OneDrive/Python Notes`. The sequence is `urllib.request`, `BeautifulSoup` with `html.parser`, `find_all` on repeated cards, a `None` check before `get_text()`, regex for messy text, `try/except` inside the page loop, and `csv` for the raw file.
 
-Helpers in `src/` may handle retries, delays, and parsing utilities. The scraping notebook must still show the work. A grader should understand the scrape without opening `src/`. The notebook has to show the requests, including the URL, headers, and delay, the HTML parsing, and the loop that builds the raw DataFrame. Markdown cells explain each of those steps.
+`lxml` is a more forgiving HTML parser from the notes. It does not run JavaScript. Do not parse JSON inside a `<script>` tag. Do not collect a price or a size that appears only after JavaScript runs.
+
+The notebook shows the requests, including the URL, headers, and delay, the HTML parsing, and the loop that builds the raw DataFrame. Markdown cells explain each of those steps. The same standard applies to the cleaning notebook and the analysis notebooks. `src/` may hold a shared lookup for the tests. Do not hide the scrape, the cleaning, or the analysis there.
 
 Before implementing a scraper:
 
@@ -37,55 +43,58 @@ Before implementing a scraper:
 2. Review its terms of service.
 3. Review robots.txt.
 4. Record the result in `config/source_registry.csv`.
-5. Collect only the source marked `approved_with_conditions`, and only inside the rules below. The bare status `approved` is not used. `source_is_approved()` still returns false for `approved_with_conditions` until Phase 3 implements the conditions.
+5. Collect only a source Trey has approved for this plan.
 
 Stop on HTTP 403, HTTP 429, a CAPTCHA, or a login wall. Do not bypass authentication, rate limits, or anti-bot protections. Do not retry a 403 with a second header.
 
-Apartments.com, Craigslist, StreetEasy listing pages, Zillow listing pages, Trulia, HotPads, Apartment List, RentHop, Nooklyn, Rockrose, and Eagle Rock are `prohibited`. The class Craigslist car example is a coding pattern, not permission to scrape rentals.
+Apartments.com, Craigslist, StreetEasy listing pages, Zillow listing pages, Trulia, HotPads, Apartment List, RentHop, Nooklyn, Rockrose, Eagle Rock, and Equity are `prohibited`. The class Craigslist car example is a coding pattern, not permission to scrape rentals. Avalon stays `pending_written_consent` and is not collected unless written consent arrives.
 
-### NYBits collection rules
+### NYBits
 
-NYBits is the only scrape, status `approved_with_conditions`. Phase 3 does not start until Trey approves this record.
+The raw file `data/raw/scraped/nybits_listings_raw.csv` stays. Do not overwrite it.
 
-- Use `urllib.request`, the same way as Module 6-2: `Request`, then `urlopen`, then `BeautifulSoup(html.read(),'html.parser')`.
-- User-Agent: `HofstraStudentRentalResearch/1.0 (Trey Parkes; educational project; contact via Hofstra course)`.
-- Wait 3 to 5 seconds between requests.
-- Request only these borough list pages:
-  - `https://www.nybits.com/search/manhattan-rentals.html`
-  - `https://www.nybits.com/search/queens-rentals.html`
-  - `https://www.nybits.com/search/brooklyn-rentals.html`
-  - `https://www.nybits.com/search/bronx-rentals.html`
-- Later pages use the Jump-to-page POST form with `_search_start=20`, then 40, and so on. The pages are static HTML with 20 results per page.
-- Never open an individual listing page.
-- Never request a robots.txt disallow path: `/listings`, `/apartmentlistings`, `/search/*?*`, `/ll/`.
-- Stop on HTTP 403, HTTP 429, a CAPTCHA, or a login wall.
-- Store `collected_at` and `source_url` on every raw row.
-- The notebook still shows the URL, headers, delay, HTML parsing, and the loop that builds the raw DataFrame.
+Any new NYBits request uses `urllib.request` in the Module 6-2 layout, the student User-Agent, and a 3 to 5 second delay. Request only these borough list pages:
 
-A downloaded CSV is supplemental. Do not describe an import as a scrape. FirstMover, the two Zillow ZORI files, and the StreetEasy median-asking-rent zip are imports. StreetEasy listing pages stay prohibited. Avalon stays `pending_written_consent` and is not collected unless written consent arrives.
+- `https://www.nybits.com/search/manhattan-rentals.html`
+- `https://www.nybits.com/search/queens-rentals.html`
+- `https://www.nybits.com/search/brooklyn-rentals.html`
+- `https://www.nybits.com/search/bronx-rentals.html`
+
+Later pages use the Jump-to-page POST with `_search_start=20`, then 40, and so on. Never open an individual listing page. Never request `/listings`, `/apartmentlistings`, `/search/*?*`, or `/ll/`. Store `collected_at` and `source_url` on every raw row.
+
+The Staten Island URL already returned HTTP 404. Do not describe Staten Island rents as collected from NYBits.
+
+### Nassau and Suffolk
+
+Do not request The Lisle, The Langdon, The Core, or New Village at Patchogue. `data/raw/scraped/long_island_buildings_raw.csv` was removed on December 9, 2026. It is not an analysis input.
+
+A downloaded CSV is an import, not a scrape. The ZORI files are not part of this question.
 
 Never invent listings, sample sizes, citations, or statistical results.
 
 ## Geography
 
-- Long Island City belongs to Queens and has its own `market_group`.
-- Nassau and Suffolk are Long Island, not NYC.
+- The five boroughs are in scope. Staten Island may have zero rows.
+- Nearby New Jersey uses the Times Square straight-line screen in [PROJECT_PLAN.md](PROJECT_PLAN.md). Commute time is not a measured result.
+- Nassau and Suffolk are out.
 - If the location is uncertain, leave the neighborhood blank.
 - Keep the original location text from the source.
+- NYBits has no square feet and no ZIP. Do not invent them.
 
 ## Development rules
 
-Work one phase at a time. Do not start the next phase until Trey reviews the current one.
+Work one tier at a time. Do not start the next tier until Trey reviews the current one.
 
-Current phase: **Phase 2 recorded, waiting for review.** NYBits is `approved_with_conditions`. Do not scrape until Trey approves this record and Phase 3 starts.
+Current tier: **Tier 4 cleaning complete. Waiting for review before Tier 5.** See `documentation/tier4_cleaning_report.md`. Keep `notebooks/02_web_scraping.ipynb`. Do not start Tier 5 analysis until Trey reviews the cleaned counts. Square feet came from floorplans and available-units HTML pages. Do not hide the scrape, cleaning, or analysis outside the notebooks.
 
-For each phase, name the files you will change, keep the change small, run the tests, and summarize what is done and what is next.
+For each tier, name the files you will change, keep the change small, run the tests, and summarize what is done and what is next.
 
 ## Data integrity
 
-- Preserve raw data.
+- Preserve the NYBits raw file.
 - Separate raw and cleaned datasets.
 - Track source and collection time.
 - Preserve missing values.
 - Do not treat an unknown amenity as absent.
+- Do not fill square feet from another listing unless the address, unit number, and bedroom count all match.
 - Flag outliers. Do not drop them automatically.

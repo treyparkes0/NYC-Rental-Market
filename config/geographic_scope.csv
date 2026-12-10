@@ -42,7 +42,7 @@ Queens,Queens,Queens,Jamaica,neighborhood,true,,Starter reference name. ZIP stay
 Queens,Queens,Queens,Bayside,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
 Queens,Queens,Queens,Ridgewood,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
 Queens,Queens,Queens,Rockaway,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,QN
-Long Island City,Queens,Queens,Long Island City,neighborhood,true,,Queens neighborhood with its own market_group. Borough stays Queens. ZIP stays blank until validated.,QN
+Queens,Queens,Queens,Long Island City,neighborhood,true,,Queens neighborhood. Market group is Queens. ZIP stays blank until a page or a reviewed file provides it.,QN
 Bronx,Bronx,Bronx,Riverdale,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
 Bronx,Bronx,Bronx,Kingsbridge,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
 Bronx,Bronx,Bronx,Fordham,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,BX
@@ -59,24 +59,12 @@ Staten Island,Staten Island,Richmond,New Dorp,neighborhood,true,,Starter referen
 Staten Island,Staten Island,Richmond,Great Kills,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
 Staten Island,Staten Island,Richmond,Tottenville,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
 Staten Island,Staten Island,Richmond,Port Richmond,neighborhood,true,,Starter reference name. ZIP stays blank until a public ZIP file is matched.,
-Nassau,,Nassau,Hempstead,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Garden City,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Mineola,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Great Neck,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Manhasset,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Port Washington,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Hicksville,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Levittown,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Massapequa,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Long Beach,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Freeport,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Nassau,,Nassau,Rockville Centre,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,Huntington,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,Babylon,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,Islip,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,Brookhaven,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,Smithtown,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,Riverhead,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,Southampton,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,East Hampton,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
-Suffolk,,Suffolk,Southold,town_or_village,false,,Long Island place. Not an NYC borough. ZIP stays blank until validated.,
+Jersey City,,Hudson,Jersey City,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,
+Hoboken,,Hudson,Hoboken,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,
+Weehawken,,Hudson,Weehawken,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,
+Union City,,Hudson,Union City,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,
+West New York,,Hudson,West New York,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,
+North Bergen,,Hudson,North Bergen,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,
+Bayonne,,Hudson,Bayonne,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,
+Fort Lee,,Bergen,Fort Lee,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,
+Newark,,Essex,Newark,municipality,false,,Candidate inside the Times Square straight-line screen. Not collected. ZIP stays blank.,

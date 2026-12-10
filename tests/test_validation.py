@@ -1,4 +1,4 @@
-"""Geography and Phase 2 source-registry checks."""
+"""Geography and source-registry checks."""
 
 import csv
 from pathlib import Path
@@ -13,18 +13,23 @@ EXPECTED_MARKETS = {
     "Manhattan",
     "Brooklyn",
     "Queens",
-    "Long Island City",
     "Bronx",
     "Staten Island",
-    "Nassau",
-    "Suffolk",
+    "Jersey City",
+    "Hoboken",
+    "Weehawken",
+    "Union City",
+    "West New York",
+    "North Bergen",
+    "Bayonne",
+    "Fort Lee",
+    "Newark",
 }
 
 NYC_MARKETS = {
     "Manhattan",
     "Brooklyn",
     "Queens",
-    "Long Island City",
     "Bronx",
     "Staten Island",
 }
@@ -43,24 +48,29 @@ def test_geographic_file_covers_every_market():
 
 def test_long_island_city_stays_in_queens():
     lic_rows = [
-        row for row in _rows(GEO_PATH) if row["market_group"] == "Long Island City"
+        row for row in _rows(GEO_PATH) if row["neighborhood"] == "Long Island City"
     ]
     assert len(lic_rows) == 1
     lic = lic_rows[0]
+    assert lic["market_group"] == "Queens"
     assert lic["borough"] == "Queens"
     assert lic["county"] == "Queens"
-    assert lic["neighborhood"] == "Long Island City"
     assert lic["in_nyc"] == "true"
 
 
-def test_nassau_and_suffolk_are_outside_nyc():
+def test_new_jersey_candidates_are_outside_nyc():
+    nj_markets = EXPECTED_MARKETS - NYC_MARKETS
+    seen = set()
     for row in _rows(GEO_PATH):
-        if row["market_group"] in {"Nassau", "Suffolk"}:
+        assert row["market_group"] not in {"Nassau", "Suffolk", "Long Island City"}
+        if row["market_group"] in nj_markets:
+            seen.add(row["market_group"])
             assert row["in_nyc"] == "false"
             assert row["borough"] == ""
-            assert row["county"] == row["market_group"]
+            assert row["zip_code"] == ""
         if row["market_group"] in NYC_MARKETS:
             assert row["in_nyc"] == "true"
+    assert seen == nj_markets
 
 
 def test_zip_codes_are_blank_or_five_digits():
@@ -70,29 +80,86 @@ def test_zip_codes_are_blank_or_five_digits():
 
 
 def test_classify_market_rules():
-    assert classify_market("Queens", "Long Island City", "Queens") == "Long Island City"
-    assert classify_market("Queens", "LIC", "Queens") == "Long Island City"
+    assert classify_market("Queens", "Long Island City", "Queens") == "Queens"
+    assert classify_market("Queens", "LIC", "Queens") == "Queens"
     assert classify_market("Queens", "Astoria", "Queens") == "Queens"
-    assert classify_market("", "Garden City", "Nassau") == "Nassau"
-    assert classify_market("", "Huntington", "Suffolk") == "Suffolk"
+    assert classify_market("", "Jersey City", "Hudson") == "Jersey City"
+    assert classify_market("", "Garden City", "Nassau") is None
+    assert classify_market("", "Huntington", "Suffolk") is None
     assert classify_market("", "Somewhere Unknown", "") is None
 
 
-PENDING_STATUSES = {"pending_review", "pending_written_consent"}
+PENDING_STATUSES = {
+    "pending_review",
+    "pending_written_consent",
+    "requires_trey_approval",
+    "blocked",
+    "feasibility_pass_awaiting_collection_approval",
+}
 
 
-def test_nybits_is_the_only_approved_source():
+OUT_OF_SCOPE = {
+    "The Lisle": "out_of_scope",
+    "The Langdon": "out_of_scope",
+    "The Core": "out_of_scope",
+    "New Village at Patchogue": "out_of_scope",
+    "Nassau or Suffolk property manager": "out_of_scope",
+}
+
+PROHIBITED_SITES = [
+    "StreetEasy",
+    "Apartments.com",
+    "Craigslist",
+    "Zillow",
+    "Trulia",
+    "HotPads",
+    "Apartment List",
+    "RentHop",
+    "Nooklyn",
+    "Rockrose",
+    "Eagle Rock",
+    "Equity Apartments",
+]
+
+
+APPROVED_SOURCES = {
+    "NYBits",
+    "Hoboken Point",
+    "Harbor 1500",
+    "The Roxy",
+    "Glenwood",
+    "Hamilton Cove",
+    "Oliver on the Hudson",
+    "Cast Iron Lofts",
+    "Willoughby",
+    "461 Dean",
+    "Hearthstone",
+    "Silver Lake Apartments",
+    "The Juliana",
+}
+
+
+def test_approved_sources_match_tier1_decision():
     rows = _rows(REGISTRY_PATH)
-    approved = [
-        row for row in rows if row["permission_status"] == "approved_with_conditions"
-    ]
-    assert [row["website_name"] for row in approved] == ["NYBits"]
+    approved = {
+        row["website_name"]
+        for row in rows
+        if row["permission_status"] == "approved_with_conditions"
+    }
+    assert approved == APPROVED_SOURCES
     assert "approved" not in {row["permission_status"] for row in rows}
+    by_name = {row["website_name"]: row["permission_status"] for row in rows}
+    for name in OUT_OF_SCOPE:
+        assert by_name[name] == OUT_OF_SCOPE[name]
+    for name in PROHIBITED_SITES:
+        assert by_name[name] == "prohibited"
     for row in rows:
         if row["role"] == "supplemental":
             assert row["permission_status"] == "supplemental"
             continue
-        if row["website_name"] == "NYBits":
+        if row["website_name"] in APPROVED_SOURCES:
+            continue
+        if row["website_name"] in OUT_OF_SCOPE:
             continue
         status = row["permission_status"]
         assert status == "prohibited" or status in PENDING_STATUSES
@@ -105,7 +172,7 @@ def test_nybits_borough_codes():
     assert borough_from_nybits_code("BX") == "Bronx"
     assert borough_from_nybits_code("SI") is None
     assert classify_market("QN", "Astoria", "Queens") == "Queens"
-    assert classify_market("QN", "Long Island City", "Queens") == "Long Island City"
+    assert classify_market("QN", "Long Island City", "Queens") == "Queens"
     assert classify_market("MN", "", "New York") == "Manhattan"
     assert classify_market("BK", "Williamsburg", "Kings") == "Brooklyn"
     assert classify_market("BX", "", "Bronx") == "Bronx"

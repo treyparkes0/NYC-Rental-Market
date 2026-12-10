@@ -1,0 +1,34 @@
+metric,value,notes
+rows_total,565,All stacked raw rows after mapping
+rows_with_rent,565,Market-sample candidates
+rows_kept,565,keep_row=yes when monthly_rent parsed
+market_sample_rows,565,Rent present
+size_sample_rows,98,Same-page rent and square feet
+studios,113,Studios stay in market sample
+rent_ranges_midpoint,31,Range rents stored as midpoint
+sqft_ranges_midpoint,17,Range sizes stored as midpoint
+outlier_rent_flags,2,Outside 500-25000; kept
+outlier_sqft_flags,0,Outside 100-5000; kept
+duplicate_flags,9,Exact key duplicates; kept and flagged
+missing_market_group,0,Priced rows with no market group
+source::461 Dean,2,Rows by source
+source::Cast Iron Lofts,11,Rows by source
+source::Glenwood,66,Rows by source
+source::Hamilton Cove,19,Rows by source
+source::Harbor 1500,9,Rows by source
+source::Hearthstone,10,Rows by source
+source::Hoboken Point,8,Rows by source
+source::NYBits,401,Rows by source
+source::Oliver on the Hudson,18,Rows by source
+source::Silver Lake Apartments,6,Rows by source
+source::The Juliana,6,Rows by source
+source::The Roxy,1,Rows by source
+source::Willoughby,8,Rows by source
+market::Bronx,13,Market-sample rows by market_group
+market::Brooklyn,43,Market-sample rows by market_group
+market::Hoboken,6,Market-sample rows by market_group
+market::Jersey City,30,Market-sample rows by market_group
+market::Manhattan,318,Market-sample rows by market_group
+market::Queens,113,Market-sample rows by market_group
+market::Staten Island,6,Market-sample rows by market_group
+market::Weehawken,36,Market-sample rows by market_group

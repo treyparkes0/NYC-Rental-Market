@@ -1,0 +1,5 @@
+source_name,rows_saved,with_rent,with_bedrooms_or_studio,with_square_feet,market_and_size_rows,output_file,notes
+Hoboken Point,8,8,8,8,8,hoboken_point_floorplans_raw.csv,cards_found=30; skipped_no_rent=22
+Harbor 1500,9,9,9,9,9,harbor_1500_floorplans_raw.csv,cards_found=33; skipped_no_rent=24
+The Roxy,1,1,1,1,1,the_roxy_available_units_raw.csv,cards_found=1; skipped_no_rent=0
+Glenwood,66,66,33,0,0,glenwood_search_raw.csv,cards_found=69; skipped_no_rent=0

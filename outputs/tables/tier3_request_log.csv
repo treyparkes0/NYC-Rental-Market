@@ -1,0 +1,5 @@
+source_name,url,final_url,status,error,blocked_page,stop_reason,cards_found,rows_saved,skipped_no_rent,rows_with_square_feet,requested_at
+Hoboken Point,https://hobokenpoint.com/floorplans/,https://hobokenpoint.com/floorplans/,200,,no,,30,8,22,8,2026-12-09 21:24:46
+Harbor 1500,https://harbor1500.com/floorplans/,https://harbor1500.com/floorplans/,200,,no,,33,9,24,9,2026-12-09 21:24:51
+The Roxy,https://www.the-roxy.com/available-units,https://www.the-roxy.com/available-units,200,,no,,1,1,0,1,2026-12-09 21:24:56
+Glenwood,https://www.glenwoodnyc.com/search-result/,https://www.glenwoodnyc.com/search-result/,200,,no,,69,66,0,0,2026-12-09 21:25:00

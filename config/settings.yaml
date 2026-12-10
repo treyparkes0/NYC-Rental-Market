@@ -2,7 +2,7 @@ project:
   name: NYC Rental Market Intelligence
   student_last_name: Parkes
   citation_style: author-date
-  current_phase: 2
+  current_phase: tier_4_cleaning_complete_awaiting_review
 
 paths:
   geographic_scope: config/geographic_scope.csv
@@ -15,12 +15,11 @@ paths:
   findings: outputs/findings
 
 collection:
-  # Phase 2 recorded these rules. Phase 3 does not run until Trey approves them.
+  # Documentation only. The scraping notebook sets the same values as plain variables and does not read this file.
   source: NYBits
   permission_status: approved_with_conditions
   parser: html.parser
   http_client: urllib.request
-  # Documentation only. The notebooks set these as plain variables and do not read this file.
   user_agent: "HofstraStudentRentalResearch/1.0 (Trey Parkes; educational project; contact via Hofstra course)"
   pause_seconds: 4
   delay_seconds_min: 3
@@ -34,12 +33,28 @@ collection:
     - https://www.nybits.com/search/queens-rentals.html
     - https://www.nybits.com/search/brooklyn-rentals.html
     - https://www.nybits.com/search/bronx-rentals.html
+    - https://hobokenpoint.com/floorplans/
+    - https://harbor1500.com/floorplans/
+    - https://www.the-roxy.com/available-units
+    - https://www.glenwoodnyc.com/search-result/
+    - https://hamiltoncoveapts.com/floorplans/
+    - https://oliveronthehudson.com/floorplans/
+    - https://castironlofts.com/floorplans/
+    - https://www.willoughbybk.com/floor-plans/
+    - https://461dean.com/availability/
+    - https://hearthstoneastoria.com/floorplans/
+    - https://silverlakeapts.com/floorplans/
+    - https://www.thejulianaapartments.com/floor-plans/
   pagination: "POST the Jump-to-page form with _search_start=20, 40, and so on"
   forbidden_paths:
     - /listings
     - /apartmentlistings
     - /search/*?*
     - /ll/
+  square_feet_pages:
+    - floorplans
+    - available_units
+  square_feet_rule: "Collect square feet from any approved HTML page that prints rent and size together for the same unit or floor plan. Floorplans and available-units pages count. Do not invent sizes."
 
 validation:
   # These bounds flag rows for review. They do not delete rows.
@@ -51,6 +66,9 @@ validation:
   bedrooms_max: 6
 
 geography:
+  reference_point: Times Square
+  reference_latitude: 40.7580
+  reference_longitude: -73.9855
+  distance_screen_miles: 20
   lic_borough: Queens
-  lic_market_group: Long Island City
-  long_island_counties: [Nassau, Suffolk]
+  lic_market_group: Queens
