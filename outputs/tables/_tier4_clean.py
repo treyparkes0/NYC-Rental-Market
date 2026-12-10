@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
 
 from src.cleaning.normalize_locations import borough_from_nybits_code, classify_market
 RAW_DIR = ROOT / "data" / "raw" / "scraped"
+SUPP_DIR = ROOT / "data" / "raw" / "supplemental"
 OUT_PROCESSED = ROOT / "data" / "processed" / "listings_cleaned.csv"
 OUT_QUALITY = ROOT / "outputs" / "tables" / "tier4_data_quality.csv"
 OUT_OUTLIERS = ROOT / "outputs" / "tables" / "tier4_outlier_review.csv"
@@ -43,6 +44,8 @@ HTML_FILES = [
     "hearthstone_floorplans_raw.csv",
     "silver_lake_floorplans_raw.csv",
     "the_juliana_floor_plans_raw.csv",
+    "the_biltmore_floorplans_raw.csv",
+    "the_arabella_floor_plans_raw.csv",
 ]
 
 CLEAN_COLS = [
@@ -77,6 +80,8 @@ CLEAN_COLS = [
     "collected_at",
     "market_group",
     "sample_role",
+    "source_type",
+    "pricing_note",
     "in_market_sample",
     "in_size_sample",
     "observation_level",
@@ -192,16 +197,27 @@ def affordability_tier(rent):
 
 def resolve_market(borough, neighborhood, city, market_group, state):
     if isinstance(market_group, str) and market_group.strip():
-        return market_group.strip()
+        # FirstMover uses borough="New Jersey"; prefer city/neighborhood mapping.
+        if market_group.strip() not in {"New Jersey", "NJ"}:
+            return market_group.strip()
+    borough_key = (borough or "").strip()
+    # NYC borough names from FirstMover / HTML
+    if borough_key in {"Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"}:
+        return borough_key
     # Try neighborhood, then city as the place name for NJ helpers.
     for place in (neighborhood, city, borough):
-        mg = classify_market(borough or "", place or "", "")
+        mg = classify_market(
+            "" if borough_key in {"New Jersey", "NJ"} else (borough or ""),
+            place or "",
+            "",
+        )
         if mg:
             return mg
-    if state == "NJ" and isinstance(city, str) and city.strip():
-        mg = classify_market("", city.strip(), "")
-        if mg:
-            return mg
+    if (state or "").upper() == "NJ":
+        for place in (neighborhood, city):
+            mg = classify_market("", place or "", "")
+            if mg:
+                return mg
     return ""
 
 
@@ -253,6 +269,8 @@ def load_nybits():
                 "sample_role": "market",
                 "observation_level": "listing",
                 "rent_type": "listed_rent",
+                "source_type": "scrape",
+                "pricing_note": "",
                 "notes": "",
             }
         )
@@ -323,7 +341,132 @@ def load_html_file(filename):
                 "sample_role": sample_role,
                 "observation_level": r.get("observation_level") or "",
                 "rent_type": r.get("rent_type") or "",
+                "source_type": r.get("source_type") or "scrape",
+                "pricing_note": r.get("pricing_note") or "",
                 "notes": "",
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def load_firstmover():
+    """Map published FirstMover CSV. Import only. Do not request StreetEasy URLs."""
+    path = SUPP_DIR / "firstmover_nyc_2026_11_raw.csv"
+    if not path.exists():
+        return pd.DataFrame()
+    raw = pd.read_csv(path)
+    rows = []
+    allowed_boro = {
+        "Manhattan",
+        "Brooklyn",
+        "Queens",
+        "Bronx",
+        "Staten Island",
+        "New Jersey",
+    }
+    for i, r in raw.iterrows():
+        borough_raw = str(r.get("borough") or "").strip()
+        if borough_raw not in allowed_boro:
+            continue
+        neighborhood = str(r.get("neighborhood") or "").strip()
+        state = str(r.get("state") or "").strip()
+        market = resolve_market(
+            borough_raw,
+            neighborhood,
+            neighborhood,
+            borough_raw,
+            state,
+        )
+        # Drop unmatched NJ places outside the project screen list.
+        if borough_raw == "New Jersey" and not market:
+            continue
+        price = r.get("price")
+        try:
+            rent = float(price) if pd.notna(price) else None
+        except (TypeError, ValueError):
+            rent = None
+        if rent is None:
+            continue
+        beds_raw = r.get("bedrooms")
+        try:
+            beds_num = float(beds_raw) if pd.notna(beds_raw) else None
+        except (TypeError, ValueError):
+            beds_num = None
+        if beds_num == 0:
+            beds_label = "Studio"
+            beds = 0.0
+            prop_type = "studio"
+        elif beds_num is None:
+            beds_label = ""
+            beds = None
+            prop_type = "apartment"
+        else:
+            beds = beds_num
+            beds_label = str(int(beds_num)) if float(beds_num).is_integer() else str(beds_num)
+            prop_type = "apartment"
+        baths = None
+        try:
+            if pd.notna(r.get("bathrooms")):
+                baths = float(r.get("bathrooms"))
+        except (TypeError, ValueError):
+            baths = None
+        sqft = None
+        try:
+            if pd.notna(r.get("sqft")):
+                sq_val = float(r.get("sqft"))
+                if sq_val >= SQFT_MIN:
+                    sqft = sq_val
+        except (TypeError, ValueError):
+            sqft = None
+        # Store the published CSV reference URL only as provenance text; never request it.
+        streeteasy_ref = r.get("url") if pd.notna(r.get("url")) else ""
+        notes = "import_do_not_request_streeteasy_url"
+        if streeteasy_ref:
+            notes += "; provenance_url_present"
+        zip_code = ""
+        if pd.notna(r.get("zip_code")):
+            z = str(r.get("zip_code")).split(".")[0]
+            if z.isdigit() and len(z) == 5:
+                zip_code = z
+        nyc_borough = borough_raw if borough_raw != "New Jersey" else ""
+        rows.append(
+            {
+                "listing_id": f"firstmover-{r.get('id') or i+1}",
+                "source_name": "FirstMover NYC Open Data",
+                "listing_url": "https://www.firstmovernyc.com/open-data",
+                "page_kind": "published_csv_import",
+                "property_name": "",
+                "unit_identifier": "" if pd.isna(r.get("unit")) else str(r.get("unit")),
+                "address": "" if pd.isna(r.get("street")) else str(r.get("street")),
+                "borough": nyc_borough,
+                "neighborhood": neighborhood,
+                "city": neighborhood if borough_raw == "New Jersey" else "",
+                "state": state or ("NJ" if borough_raw == "New Jersey" else "NY"),
+                "zip_code": zip_code,
+                "monthly_rent_raw": str(price),
+                "monthly_rent": rent,
+                "rent_is_range": "no",
+                "bedrooms_raw": "" if beds_raw is None or (isinstance(beds_raw, float) and math.isnan(beds_raw)) else str(beds_raw),
+                "bedrooms": beds,
+                "bedrooms_label": beds_label,
+                "bathrooms": baths,
+                "square_feet_raw": "" if sqft is None else str(int(sqft) if float(sqft).is_integer() else sqft),
+                "square_feet": sqft,
+                "sqft_is_range": "no",
+                "square_feet_is_approximate": "",
+                "property_type": prop_type,
+                "availability_date": "" if pd.isna(r.get("available_date")) else str(r.get("available_date")),
+                "amenities": "",
+                "amenity_count": None,
+                "listing_description": "",
+                "collected_at": "" if pd.isna(r.get("created_at_utc")) else str(r.get("created_at_utc")),
+                "market_group": market,
+                "sample_role": "market_and_size" if sqft is not None else "market",
+                "observation_level": "listing",
+                "rent_type": "listed_rent",
+                "source_type": "import",
+                "pricing_note": "",
+                "notes": notes,
             }
         )
     return pd.DataFrame(rows)
@@ -469,6 +612,37 @@ def quality_table(df):
             "notes": "Priced rows with no market group",
         }
     )
+    if "source_type" in df.columns:
+        scrape_n = int((df["source_type"] == "scrape").sum())
+        import_n = int((df["source_type"] == "import").sum())
+        rows.append(
+            {
+                "metric": "source_type_scrape",
+                "value": scrape_n,
+                "notes": "HTML scrape rows",
+            }
+        )
+        rows.append(
+            {
+                "metric": "source_type_import",
+                "value": import_n,
+                "notes": "Published CSV import rows",
+            }
+        )
+        rows.append(
+            {
+                "metric": "size_sample_scrape",
+                "value": int(((df["source_type"] == "scrape") & df["in_size_sample"]).sum()),
+                "notes": "Size sample from scrapes only",
+            }
+        )
+        rows.append(
+            {
+                "metric": "size_sample_import",
+                "value": int(((df["source_type"] == "import") & df["in_size_sample"]).sum()),
+                "notes": "Size sample from FirstMover import",
+            }
+        )
     for source, n in df.groupby("source_name").size().items():
         rows.append({"metric": f"source::{source}", "value": int(n), "notes": "Rows by source"})
     for market, n in df.loc[df["in_market_sample"]].groupby("market_group").size().items():
@@ -488,6 +662,9 @@ def main():
         part = load_html_file(name)
         if len(part):
             frames.append(part)
+    firstmover = load_firstmover()
+    if len(firstmover):
+        frames.append(firstmover)
     df = pd.concat(frames, ignore_index=True)
     df = add_derived(df)
     for col in CLEAN_COLS:

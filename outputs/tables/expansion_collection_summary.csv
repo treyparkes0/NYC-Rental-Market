@@ -1,0 +1,4 @@
+source_name,market_group,rows_saved,with_rent,with_square_feet,market_and_size_rows,source_type,output_file,notes
+FirstMover NYC Open Data,NYC+NJ import,14243,14243,4052,4052,import,firstmover_nyc_2026_11_raw.csv,Published CSV import. Do not open StreetEasy URLs in file.
+The Biltmore,Manhattan,6,6,6,6,scrape,the_biltmore_floorplans_raw.csv,cards_found=6; skipped=0
+The Arabella,Bronx,12,12,12,12,scrape,the_arabella_floor_plans_raw.csv,cards_found=16; skipped=0; installment note flagged

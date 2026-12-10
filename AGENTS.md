@@ -85,7 +85,7 @@ Never invent listings, sample sizes, citations, or statistical results.
 
 Work one tier at a time. Do not start the next tier until Trey reviews the current one.
 
-Current tier: **Tier 4 cleaning complete. Waiting for review before Tier 5.** See `documentation/tier4_cleaning_report.md`. Keep `notebooks/02_web_scraping.ipynb`. Do not start Tier 5 analysis until Trey reviews the cleaned counts. Square feet came from floorplans and available-units HTML pages. Do not hide the scrape, cleaning, or analysis outside the notebooks.
+Current tier: **Expansion collected; cleaned table updated. Waiting before Tier 5 charts.** See `documentation/expansion_collection_report.md` and `documentation/tier4_cleaning_report.md`. Keep scrape vs import separate (`source_type`). Keep `notebooks/02_web_scraping.ipynb`. Square feet came from floorplans/available-units HTML and the FirstMover published CSV import. Do not open StreetEasy URLs from FirstMover. Do not hide the scrape, cleaning, or analysis outside the notebooks.
 
 For each tier, name the files you will change, keep the change small, run the tests, and summarize what is done and what is next.
 

@@ -1,0 +1,4 @@
+source_name,url,final_url,status,error,blocked_page,stop_reason,cards_found,rows_saved,skipped_incomplete,rows_with_square_feet,source_type,requested_at
+FirstMover NYC Open Data,https://raw.githubusercontent.com/benfwalla/firstmover-open-data-project/main/public/data/2026-11.csv,https://raw.githubusercontent.com/benfwalla/firstmover-open-data-project/main/public/data/2026-11.csv,200,,no,,14243,14243,,4052,import,2026-12-09 22:17:02
+The Biltmore,https://thebiltmoreny.com/floorplans/,https://thebiltmoreny.com/floorplans/,200,,no,,6,6,0,6,scrape,2026-12-09 22:17:07
+The Arabella,https://www.arabellabx.com/floor-plans/,https://www.arabellabx.com/floor-plans/,200,,no,,16,12,0,12,scrape,2026-12-09 22:17:12

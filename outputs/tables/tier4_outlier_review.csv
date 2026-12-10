@@ -1,3 +1,7 @@
 listing_id,source_name,market_group,monthly_rent,square_feet,outlier_rent_flag,outlier_sqft_flag,keep_row,notes
 nybits-131-MN,NYBits,Manhattan,28000.0,,yes,no,yes,
 nybits-313-MN,NYBits,Manhattan,29500.0,,yes,no,yes,
+firstmover-5195442,FirstMover NYC Open Data,Manhattan,9500.0,1339000.0,no,yes,yes,import_do_not_request_streeteasy_url; provenance_url_present
+firstmover-5198465,FirstMover NYC Open Data,Brooklyn,7500.0,15003012.0,no,yes,yes,import_do_not_request_streeteasy_url; provenance_url_present
+firstmover-5198497,FirstMover NYC Open Data,Queens,4000.0,5392.0,no,yes,yes,import_do_not_request_streeteasy_url; provenance_url_present
+firstmover-5205388,FirstMover NYC Open Data,Manhattan,8250.0,12000.0,no,yes,yes,import_do_not_request_streeteasy_url; provenance_url_present

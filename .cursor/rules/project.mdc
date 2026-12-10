@@ -6,7 +6,7 @@ alwaysApply: true
 # NYC and New Jersey Rental Market Intelligence
 
 - Read `AGENTS.md` and `PROJECT_PLAN.md` before changing the project.
-- Stay on the current tier. Tier 4 cleaning is complete in `documentation/tier4_cleaning_report.md`. Do not start Tier 5 analysis until Trey reviews the cleaned counts.
+- Stay on the current tier. Expansion collection is in `documentation/expansion_collection_report.md`. Cleaned table includes scrape and import rows (`source_type`). Do not start Tier 5 until Trey is ready. Keep scrape vs import separate in analysis. Do not open StreetEasy URLs from FirstMover.
 - Keep `notebooks/02_web_scraping.ipynb` in the project and in the ZIP. It is the original graded NYBits scrape.
 - Square feet may come from floorplans or available-units HTML pages when the same page prints rent and size for that unit or floor plan.
 - The question is a young professional working in Manhattan, comparing the five boroughs and nearby New Jersey. Nassau County and Suffolk County are out.

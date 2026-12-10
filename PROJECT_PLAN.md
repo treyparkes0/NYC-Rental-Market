@@ -8,7 +8,7 @@
 **Citation:** author-date.
 **Grading standard:** [RUBRIC.md](RUBRIC.md)
 **Class notes:** `OneDrive/Python Notes`
-**Status:** Tier 4 cleaning finished on December 9, 2026. Report: [documentation/tier4_cleaning_report.md](documentation/tier4_cleaning_report.md). Cleaned table: `data/processed/listings_cleaned.csv` (**565** market rows, **98** size-sample rows). Waiting for review before Tier 5 analysis. Original notebook `notebooks/02_web_scraping.ipynb` stays. NYBits raw file untouched.
+**Status:** Expansion collected Dec 9, 2026 (FirstMover import + Biltmore + Arabella scrapes). Cleaned table updated with `source_type`: **583 scrape** / **13,074 import** rows; size sample **116 scrape** / **3,351 import**. Report: [documentation/expansion_collection_report.md](documentation/expansion_collection_report.md). Waiting before Tier 5 analysis. Keep scrape vs import separate in charts. Original notebook `notebooks/02_web_scraping.ipynb` stays. NYBits raw file untouched.
 
 This file replaces the Long Island City, Queens, Nassau, and Suffolk plan. Agent instructions are in [AGENTS.md](AGENTS.md).
 
@@ -31,7 +31,7 @@ This file replaces the Long Island City, Queens, Nassau, and Suffolk plan. Agent
 | JavaScript and JSON | Prices and sizes that appear only in JavaScript, or only inside a `<script>` tag, stay uncollected |
 | Closed sites | StreetEasy, Zillow listings, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, Eagle Rock, and Equity stay prohibited. Do not request them again |
 | Approved sources after Tier 1 | NYBits kept. Hoboken Point, Harbor 1500, The Roxy, and Glenwood approved on December 9, 2026. Pass-list size sources also approved December 9, 2026: Hamilton Cove, Oliver on the Hudson, Cast Iron Lofts, Willoughby, 461 Dean, Hearthstone, Silver Lake Apartments, The Juliana |
-| Current tier | Tier 4 cleaning complete. Waiting for review before Tier 5 analysis |
+| Current tier | Expansion collected and cleaned. Waiting before Tier 5 analysis. Keep scrape vs import separate |
 
 ## Research question
 

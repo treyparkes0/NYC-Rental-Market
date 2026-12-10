@@ -136,6 +136,8 @@ APPROVED_SOURCES = {
     "Hearthstone",
     "Silver Lake Apartments",
     "The Juliana",
+    "The Biltmore",
+    "The Arabella",
 }
 
 
