@@ -1,0 +1,22 @@
+source_type,market_group,market_sample,studio,one_bedroom,two_bedroom,size_sample,floor_plan_rows,individual_unit_rows,listing_rows
+import,Manhattan,4839,1164,2009,1225,1378,0,0,4839
+import,Brooklyn,4967,668,1659,1803,864,0,0,4967
+import,Queens,2141,309,833,712,650,0,0,2141
+import,Bronx,472,65,170,188,66,0,0,472
+import,Staten Island,20,2,6,7,5,0,0,20
+import,Jersey City,105,7,22,44,74,0,0,105
+import,Hoboken,97,7,45,38,54,0,0,97
+import,Weehawken,41,7,22,11,36,0,0,41
+import,Union City,73,7,31,19,42,0,0,73
+import,West New York,112,7,50,41,80,0,0,112
+import,North Bergen,63,6,26,20,38,0,0,63
+import,Bayonne,130,6,34,61,53,0,0,130
+import,Fort Lee,14,1,6,4,11,0,0,14
+scrape,Manhattan,324,66,159,55,6,6,0,318
+scrape,Brooklyn,43,13,22,4,10,2,8,33
+scrape,Queens,113,22,46,33,10,10,0,103
+scrape,Bronx,25,0,7,9,12,12,0,13
+scrape,Staten Island,6,2,1,2,6,6,0,0
+scrape,Jersey City,30,3,8,14,30,29,1,0
+scrape,Hoboken,6,0,4,2,6,0,6,0
+scrape,Weehawken,36,8,17,10,36,36,0,0

@@ -1,0 +1,23 @@
+field,source_type,rows,missing,missing_pct,note
+monthly_rent,import,13074,0,0.0,Required for the market sample. Every cleaned row has a rent.
+monthly_rent,scrape,583,0,0.0,Required for the market sample. Every cleaned row has a rent.
+bedrooms,import,13074,0,0.0,Glenwood rows with no bedroom text stay missing. They remain in overall rent.
+bedrooms,scrape,583,33,5.7,Glenwood rows with no bedroom text stay missing. They remain in overall rent.
+bathrooms,import,13074,0,0.0,A printed 0 stays 0. It is not recoded as missing.
+bathrooms,scrape,583,0,0.0,A printed 0 stays 0. It is not recoded as missing.
+square_feet,import,13074,9723,74.4,Missing square feet stay missing. The size sample is the rows that have a size.
+square_feet,scrape,583,467,80.1,Missing square feet stay missing. The size sample is the rows that have a size.
+borough,import,13074,635,4.9,Blank on New Jersey rows. The municipality is in market_group.
+borough,scrape,583,72,12.3,Blank on New Jersey rows. The municipality is in market_group.
+neighborhood,import,13074,0,0.0,Blank when the page did not print a neighborhood.
+neighborhood,scrape,583,94,16.1,Blank when the page did not print a neighborhood.
+city,import,13074,12439,95.1,Often blank on NYC rows. The borough is the place name there.
+city,scrape,583,401,68.8,Often blank on NYC rows. The borough is the place name there.
+state,import,13074,0,0.0,NY or NJ.
+state,scrape,583,0,0.0,NY or NJ.
+zip_code,import,13074,635,4.9,Blank when the page did not print a ZIP. NYBits list pages have none.
+zip_code,scrape,583,582,99.8,Blank when the page did not print a ZIP. NYBits list pages have none.
+market_group,import,13074,0,0.0,Place used for the comparisons. Borough or New Jersey municipality.
+market_group,scrape,583,0,0.0,Place used for the comparisons. Borough or New Jersey municipality.
+amenities,import,13074,13074,100.0,Blank means unknown. It does not mean the building has no amenities.
+amenities,scrape,583,182,31.2,Blank means unknown. It does not mean the building has no amenities.

@@ -1,0 +1,10 @@
+analysis,import,scrape
+All cleaned rows,13074,583
+Market sample: monthly rent,13074,583
+Size sample: rent and square feet,3351,116
+Studio rent,2256,114
+One-bedroom rent,4913,264
+Two-bedroom rent,4173,129
+Rent per bedroom (1 or more bedrooms),10818,436
+Duplicate flag kept,20,17
+Rent outlier flag kept,0,2
