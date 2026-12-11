@@ -1,8 +1,8 @@
 field,source_type,rows,missing,missing_pct,note
 monthly_rent,import,13836,0,0.0,Required for the market sample. Every cleaned row has a rent.
 monthly_rent,scrape,520,0,0.0,Required for the market sample. Every cleaned row has a rent.
-bedrooms,import,13836,0,0.0,Glenwood rows with no bedroom text stay missing and are out of the main model.
-bedrooms,scrape,520,0,0.0,Glenwood rows with no bedroom text stay missing and are out of the main model.
+bedrooms,import,13836,0,0.0,Glenwood rows that have no bedroom text stay missing and are out of the main model.
+bedrooms,scrape,520,0,0.0,Glenwood rows that have no bedroom text stay missing and are out of the main model.
 bathrooms,import,13836,0,0.0,A printed 0 stays 0. It is not recoded as missing.
 bathrooms,scrape,520,0,0.0,A printed 0 stays 0. It is not recoded as missing.
 square_feet,import,13836,9908,71.6,Missing square feet stay missing. The size sample is the rows that have a size.
