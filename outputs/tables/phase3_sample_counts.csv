@@ -1,0 +1,9 @@
+metric,value
+rows_total,14436
+columns,54
+in_main_model_yes,14356
+in_main_model_no,80
+full_file_import,13836
+full_file_scrape,600
+analysis_import,13836
+analysis_scrape,520
