@@ -70,14 +70,17 @@ Recorded December 8, 2026, then narrowed on December 9, 2026.
 `evidence_status` in `config/source_registry.csv` is `recorded` when the terms and robots check was written down, and `missing` when that evidence was not recorded. Oliver on the Hudson, Cast Iron Lofts, Willoughby, 461 Dean, Hearthstone, Silver Lake Apartments, and The Juliana are also marked `missing`.
 
 1. NYBits list pages for Manhattan, Queens, Brooklyn, and the Bronx stay. The raw file is `data/raw/scraped/nybits_listings_raw.csv`. Do not overwrite it.
-2. StreetEasy, Zillow listings, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, Eagle Rock, and Equity stay `prohibited`.
-3. Avalon is `pending_written_consent`.
-4. The Lisle, The Langdon, The Core, New Village, and the Nassau or Suffolk placeholder are `out_of_scope`. The Long Island raw file was removed on December 9, 2026.
-5. A new source waits for terms, robots.txt, and Trey's approval. Sites still marked `pending_review` are not collected.
+2. The NYBits New Jersey list page, `https://www.nybits.com/search/new_jersey-rentals.html`, was approved on December 10, 2026. The raw file is `data/raw/scraped/nybits_nj_raw.csv`. Robots.txt for that day is `documentation/nybits_robots_2026-12-10.txt`. The page has no query string, so `/search/*?*` does not apply. Later pages that only exist as a query string or a Jump-to-page POST were not requested.
+3. StreetEasy, Zillow listings, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, Eagle Rock, and Equity stay `prohibited`.
+4. StreetEasy median asking rent for All, Studio, OneBd, and TwoBd is a November 2026 benchmark in `data/external/streeteasy_median_asking_rent_2026_11.csv`. It is not added to the listing file. FirstMover listings originate from StreetEasy, so this file is not an independent check of FirstMover.
+5. HUD FY2026 Fair Market Rents for the New York, Jersey City, Newark, and Bergen-Passaic metros are in `data/external/hud_fy2026_fmr_four_metros.csv`. They are 40th-percentile gross rents, and gross rent includes utilities. They are not added to the listing file.
+6. Avalon is `pending_written_consent`.
+7. The Lisle, The Langdon, The Core, New Village, and the Nassau or Suffolk placeholder are `out_of_scope`. The Long Island raw file was removed on December 9, 2026.
+8. A new source waits for terms, robots.txt, and Trey's approval. Sites still marked `pending_review` are not collected.
 
 ## What this tier does not do
 
-- No new pages are requested.
+- The December 10 New Jersey list page is the added scrape. Other new pages still wait for approval.
 - No listings are invented.
 - Cleaning, charts, the report, and the slides wait until their own tiers.
 - The statistical tests stay undecided until the sample is known.

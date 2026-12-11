@@ -138,6 +138,7 @@ APPROVED_SOURCES = {
     "The Juliana",
     "The Biltmore",
     "The Arabella",
+    "NYBits New Jersey",
 }
 
 

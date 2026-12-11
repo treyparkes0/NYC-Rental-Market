@@ -1,0 +1,587 @@
+area_name,borough,area_type,bedroom_band,month,median_asking_rent
+Astoria,Queens,neighborhood,All,2026-11,3400.0
+Auburndale,Queens,neighborhood,All,2026-11,2650.0
+Bath Beach,Brooklyn,neighborhood,All,2026-11,2095.0
+Battery Park City,Manhattan,neighborhood,All,2026-11,5365.0
+Bay Ridge,Brooklyn,neighborhood,All,2026-11,2650.0
+Baychester,Bronx,neighborhood,All,2026-11,3300.0
+Bayside,Queens,neighborhood,All,2026-11,3000.0
+Bedford Park,Bronx,neighborhood,All,2026-11,1933.0
+Bedford-Stuyvesant,Brooklyn,neighborhood,All,2026-11,3599.0
+Bellerose,Queens,neighborhood,All,2026-11,2900.0
+Belmont,Bronx,neighborhood,All,2026-11,2600.0
+Bensonhurst,Brooklyn,neighborhood,All,2026-11,2450.0
+Bergen Beach,Brooklyn,neighborhood,All,2026-11,3150.0
+Boerum Hill,Brooklyn,neighborhood,All,2026-11,4700.0
+Borough Park,Brooklyn,neighborhood,All,2026-11,2500.0
+Briarwood,Queens,neighborhood,All,2026-11,2200.0
+Brighton Beach,Brooklyn,neighborhood,All,2026-11,2795.0
+Bronx,Bronx,borough,All,2026-11,3060.0
+Bronxwood,Bronx,neighborhood,All,2026-11,2050.0
+Brooklyn,Brooklyn,borough,All,2026-11,3799.0
+Brooklyn Heights,Brooklyn,neighborhood,All,2026-11,4940.0
+Brookville,Queens,neighborhood,All,2026-11,3450.0
+Brownsville,Brooklyn,neighborhood,All,2026-11,2500.0
+Bushwick,Brooklyn,neighborhood,All,2026-11,3600.0
+Canarsie,Brooklyn,neighborhood,All,2026-11,2700.0
+Carroll Gardens,Brooklyn,neighborhood,All,2026-11,5700.0
+Castle Hill,Bronx,neighborhood,All,2026-11,1850.0
+Central Harlem,Manhattan,neighborhood,All,2026-11,3300.0
+Central Park South,Manhattan,neighborhood,All,2026-11,12000.0
+Chelsea,Manhattan,neighborhood,All,2026-11,5927.0
+Chinatown,Manhattan,neighborhood,All,2026-11,4300.0
+Civic Center,Manhattan,neighborhood,All,2026-11,5000.0
+Clearview,Queens,neighborhood,All,2026-11,2650.0
+Clinton Hill,Brooklyn,neighborhood,All,2026-11,4295.0
+Cobble Hill,Brooklyn,neighborhood,All,2026-11,5317.0
+College Point,Queens,neighborhood,All,2026-11,2800.0
+Columbia St Waterfront District,Brooklyn,neighborhood,All,2026-11,4195.0
+Concourse,Bronx,neighborhood,All,2026-11,3158.0
+Coney Island,Brooklyn,neighborhood,All,2026-11,3375.0
+Corona,Queens,neighborhood,All,2026-11,2650.0
+Country Club,Bronx,neighborhood,All,2026-11,2295.0
+Crotona Park East,Bronx,neighborhood,All,2026-11,2500.0
+Crown Heights,Brooklyn,neighborhood,All,2026-11,3750.0
+DUMBO,Brooklyn,neighborhood,All,2026-11,5750.0
+Ditmas Park,Brooklyn,neighborhood,All,2026-11,2850.0
+Douglaston,Queens,neighborhood,All,2026-11,3200.0
+Downtown Brooklyn,Brooklyn,neighborhood,All,2026-11,4989.0
+Dyker Heights,Brooklyn,neighborhood,All,2026-11,3400.0
+East Elmhurst,Queens,neighborhood,All,2026-11,2698.0
+East Flatbush,Brooklyn,neighborhood,All,2026-11,3000.0
+East Harlem,Manhattan,neighborhood,All,2026-11,3200.0
+East New York,Brooklyn,neighborhood,All,2026-11,3250.0
+East Tremont,Bronx,neighborhood,All,2026-11,2000.0
+East Village,Manhattan,neighborhood,All,2026-11,5333.0
+Edenwald,Bronx,neighborhood,All,2026-11,2200.0
+Elmhurst,Queens,neighborhood,All,2026-11,2350.0
+Financial District,Manhattan,neighborhood,All,2026-11,5000.0
+Flatbush,Brooklyn,neighborhood,All,2026-11,3000.0
+Flatiron,Manhattan,neighborhood,All,2026-11,6700.0
+Flatlands,Brooklyn,neighborhood,All,2026-11,2800.0
+Flushing,Queens,neighborhood,All,2026-11,2850.0
+Fordham,Bronx,neighborhood,All,2026-11,1925.0
+Forest Hills,Queens,neighborhood,All,2026-11,3100.0
+Fort Greene,Brooklyn,neighborhood,All,2026-11,4466.0
+Fresh Meadows,Queens,neighborhood,All,2026-11,2400.0
+Glen Oaks,Queens,neighborhood,All,2026-11,2962.0
+Glendale,Queens,neighborhood,All,2026-11,3000.0
+Gowanus,Brooklyn,neighborhood,All,2026-11,4600.0
+Gramercy Park,Manhattan,neighborhood,All,2026-11,5900.0
+Gravesend,Brooklyn,neighborhood,All,2026-11,2850.0
+Greenpoint,Brooklyn,neighborhood,All,2026-11,4810.0
+Greenwich Village,Manhattan,neighborhood,All,2026-11,6200.0
+Greenwood,Brooklyn,neighborhood,All,2026-11,3200.0
+Hamilton Heights,Manhattan,neighborhood,All,2026-11,3200.0
+Highbridge,Bronx,neighborhood,All,2026-11,2800.0
+Hollis,Queens,neighborhood,All,2026-11,2129.0
+Howard Beach,Queens,neighborhood,All,2026-11,2100.0
+Hunts Point,Bronx,neighborhood,All,2026-11,2200.0
+Inwood,Manhattan,neighborhood,All,2026-11,2700.0
+Jackson Heights,Queens,neighborhood,All,2026-11,2495.0
+Jamaica,Queens,neighborhood,All,2026-11,2860.0
+Jamaica Estates,Queens,neighborhood,All,2026-11,2500.0
+Jamaica Hills,Queens,neighborhood,All,2026-11,2300.0
+Kensington,Brooklyn,neighborhood,All,2026-11,2950.0
+Kew Gardens,Queens,neighborhood,All,2026-11,2595.0
+Kew Gardens Hills,Queens,neighborhood,All,2026-11,2500.0
+Kingsbridge,Bronx,neighborhood,All,2026-11,2650.0
+Laurelton,Queens,neighborhood,All,2026-11,2500.0
+Little Italy,Manhattan,neighborhood,All,2026-11,6995.0
+Little Neck,Queens,neighborhood,All,2026-11,3000.0
+Long Island City,Queens,neighborhood,All,2026-11,4670.0
+Longwood,Bronx,neighborhood,All,2026-11,1995.0
+Lower East Side,Manhattan,neighborhood,All,2026-11,4950.0
+Manhattan,Manhattan,borough,All,2026-11,4995.0
+Manhattan Beach,Brooklyn,neighborhood,All,2026-11,3000.0
+Marble Hill,Manhattan,neighborhood,All,2026-11,3295.0
+Marine Park,Brooklyn,neighborhood,All,2026-11,2100.0
+Maspeth,Queens,neighborhood,All,2026-11,2950.0
+Melrose,Bronx,neighborhood,All,2026-11,2895.0
+Middle Village,Queens,neighborhood,All,2026-11,2180.0
+Midtown,Manhattan,neighborhood,All,2026-11,6000.0
+Midtown East,Manhattan,neighborhood,All,2026-11,4900.0
+Midtown South,Manhattan,neighborhood,All,2026-11,5395.0
+Midtown West,Manhattan,neighborhood,All,2026-11,5000.0
+Midwood,Brooklyn,neighborhood,All,2026-11,2690.0
+Morningside Heights,Manhattan,neighborhood,All,2026-11,4250.0
+Morris Heights,Bronx,neighborhood,All,2026-11,2550.0
+Morris Park,Bronx,neighborhood,All,2026-11,2099.0
+Morrisania,Bronx,neighborhood,All,2026-11,3373.0
+Mott Haven,Bronx,neighborhood,All,2026-11,3199.0
+Nolita,Manhattan,neighborhood,All,2026-11,5495.0
+North Corona,Queens,neighborhood,All,2026-11,2650.0
+Norwood,Bronx,neighborhood,All,2026-11,1985.0
+Oakland Gardens,Queens,neighborhood,All,2026-11,2750.0
+Old Mill Basin,Brooklyn,neighborhood,All,2026-11,2800.0
+Ozone Park,Queens,neighborhood,All,2026-11,1875.0
+Park Slope,Brooklyn,neighborhood,All,2026-11,4750.0
+Parkchester,Bronx,neighborhood,All,2026-11,2750.0
+Pelham Bay,Bronx,neighborhood,All,2026-11,3000.0
+Pelham Gardens,Bronx,neighborhood,All,2026-11,2700.0
+Pelham Parkway,Bronx,neighborhood,All,2026-11,2000.0
+Pomonok,Queens,neighborhood,All,2026-11,3750.0
+Prospect Heights,Brooklyn,neighborhood,All,2026-11,4575.0
+Prospect Lefferts Gardens,Brooklyn,neighborhood,All,2026-11,3150.0
+Prospect Park South,Brooklyn,neighborhood,All,2026-11,2995.0
+Queens,Queens,borough,All,2026-11,3294.0
+Queens Village,Queens,neighborhood,All,2026-11,2250.0
+Red Hook,Brooklyn,neighborhood,All,2026-11,4800.0
+Rego Park,Queens,neighborhood,All,2026-11,3000.0
+Richmond Hill,Queens,neighborhood,All,2026-11,2200.0
+Ridgewood,Queens,neighborhood,All,2026-11,3500.0
+Riverdale,Bronx,neighborhood,All,2026-11,3300.0
+Rockaway All,Queens,neighborhood,All,2026-11,3135.0
+Roosevelt Island,Manhattan,neighborhood,All,2026-11,4200.0
+Rosedale,Queens,neighborhood,All,2026-11,3600.0
+Schuylerville,Bronx,neighborhood,All,2026-11,1800.0
+Seagate,Brooklyn,neighborhood,All,2026-11,3000.0
+Sheepshead Bay,Brooklyn,neighborhood,All,2026-11,2700.0
+Soho,Manhattan,neighborhood,All,2026-11,7995.0
+Soundview,Bronx,neighborhood,All,2026-11,3100.0
+South Jamaica,Queens,neighborhood,All,2026-11,2950.0
+South Ozone Park,Queens,neighborhood,All,2026-11,3750.0
+South Richmond Hill,Queens,neighborhood,All,2026-11,3185.0
+Springfield Gardens,Queens,neighborhood,All,2026-11,2800.0
+St. Albans,Queens,neighborhood,All,2026-11,5000.0
+Staten Island,Staten Island,borough,All,2026-11,2899.0
+Stuyvesant Town/PCV,Manhattan,neighborhood,All,2026-11,5863.0
+Sunnyside,Queens,neighborhood,All,2026-11,2800.0
+Sunset Park,Brooklyn,neighborhood,All,2026-11,2650.0
+Throgs Neck,Bronx,neighborhood,All,2026-11,2650.0
+Tremont,Bronx,neighborhood,All,2026-11,1650.0
+Tribeca,Manhattan,neighborhood,All,2026-11,10499.0
+University Heights,Bronx,neighborhood,All,2026-11,2200.0
+Upper East Side,Manhattan,neighborhood,All,2026-11,4995.0
+Upper West Side,Manhattan,neighborhood,All,2026-11,5195.0
+Wakefield,Bronx,neighborhood,All,2026-11,2600.0
+Washington Heights,Manhattan,neighborhood,All,2026-11,2950.0
+West Harlem,Manhattan,neighborhood,All,2026-11,3595.0
+West Village,Manhattan,neighborhood,All,2026-11,5995.0
+Westchester Village,Bronx,neighborhood,All,2026-11,6000.0
+Whitestone,Queens,neighborhood,All,2026-11,3100.0
+Williamsbridge,Bronx,neighborhood,All,2026-11,3500.0
+Williamsburg,Brooklyn,neighborhood,All,2026-11,4995.0
+Windsor Terrace,Brooklyn,neighborhood,All,2026-11,4500.0
+Woodhaven,Queens,neighborhood,All,2026-11,2225.0
+Woodlawn,Bronx,neighborhood,All,2026-11,1998.0
+Woodside,Queens,neighborhood,All,2026-11,3250.0
+Woodstock,Bronx,neighborhood,All,2026-11,2850.0
+Astoria,Queens,neighborhood,Studio,2026-11,2600.0
+Bath Beach,Brooklyn,neighborhood,Studio,2026-11,1795.0
+Battery Park City,Manhattan,neighborhood,Studio,2026-11,4325.0
+Bay Ridge,Brooklyn,neighborhood,Studio,2026-11,1900.0
+Bayside,Queens,neighborhood,Studio,2026-11,2350.0
+Bedford Park,Bronx,neighborhood,Studio,2026-11,1600.0
+Bedford-Stuyvesant,Brooklyn,neighborhood,Studio,2026-11,2665.0
+Boerum Hill,Brooklyn,neighborhood,Studio,2026-11,3150.0
+Borough Park,Brooklyn,neighborhood,Studio,2026-11,1900.0
+Briarwood,Queens,neighborhood,Studio,2026-11,1950.0
+Brighton Beach,Brooklyn,neighborhood,Studio,2026-11,2000.0
+Bronx,Bronx,borough,Studio,2026-11,2406.0
+Bronxwood,Bronx,neighborhood,Studio,2026-11,1700.0
+Brooklyn,Brooklyn,borough,Studio,2026-11,3227.0
+Brooklyn Heights,Brooklyn,neighborhood,Studio,2026-11,3200.0
+Brownsville,Brooklyn,neighborhood,Studio,2026-11,1600.0
+Bushwick,Brooklyn,neighborhood,Studio,2026-11,2913.0
+Canarsie,Brooklyn,neighborhood,Studio,2026-11,1850.0
+Carroll Gardens,Brooklyn,neighborhood,Studio,2026-11,2700.0
+Central Harlem,Manhattan,neighborhood,Studio,2026-11,2545.0
+Central Park South,Manhattan,neighborhood,Studio,2026-11,5600.0
+Chelsea,Manhattan,neighborhood,Studio,2026-11,4450.0
+Chinatown,Manhattan,neighborhood,Studio,2026-11,2550.0
+Clinton Hill,Brooklyn,neighborhood,Studio,2026-11,3050.0
+Cobble Hill,Brooklyn,neighborhood,Studio,2026-11,3650.0
+Columbia St Waterfront District,Brooklyn,neighborhood,Studio,2026-11,2015.0
+Concourse,Bronx,neighborhood,Studio,2026-11,1575.0
+Coney Island,Brooklyn,neighborhood,Studio,2026-11,3395.0
+Corona,Queens,neighborhood,Studio,2026-11,1963.0
+Country Club,Bronx,neighborhood,Studio,2026-11,1550.0
+Crown Heights,Brooklyn,neighborhood,Studio,2026-11,3100.0
+DUMBO,Brooklyn,neighborhood,Studio,2026-11,3796.0
+Ditmas Park,Brooklyn,neighborhood,Studio,2026-11,1800.0
+Douglaston,Queens,neighborhood,Studio,2026-11,3200.0
+Downtown Brooklyn,Brooklyn,neighborhood,Studio,2026-11,3661.0
+East Elmhurst,Queens,neighborhood,Studio,2026-11,1600.0
+East Flatbush,Brooklyn,neighborhood,Studio,2026-11,2456.0
+East Harlem,Manhattan,neighborhood,Studio,2026-11,2600.0
+East New York,Brooklyn,neighborhood,Studio,2026-11,3050.0
+East Tremont,Bronx,neighborhood,Studio,2026-11,1897.0
+East Village,Manhattan,neighborhood,Studio,2026-11,3400.0
+Elmhurst,Queens,neighborhood,Studio,2026-11,2000.0
+Financial District,Manhattan,neighborhood,Studio,2026-11,4250.0
+Flatbush,Brooklyn,neighborhood,Studio,2026-11,2687.0
+Flatiron,Manhattan,neighborhood,Studio,2026-11,4558.0
+Flatlands,Brooklyn,neighborhood,Studio,2026-11,1350.0
+Flushing,Queens,neighborhood,Studio,2026-11,1975.0
+Fordham,Bronx,neighborhood,Studio,2026-11,1550.0
+Forest Hills,Queens,neighborhood,Studio,2026-11,2200.0
+Fort Greene,Brooklyn,neighborhood,Studio,2026-11,3557.0
+Fresh Meadows,Queens,neighborhood,Studio,2026-11,2095.0
+Gowanus,Brooklyn,neighborhood,Studio,2026-11,3495.0
+Gramercy Park,Manhattan,neighborhood,Studio,2026-11,3650.0
+Gravesend,Brooklyn,neighborhood,Studio,2026-11,3220.0
+Greenpoint,Brooklyn,neighborhood,Studio,2026-11,3720.0
+Greenwich Village,Manhattan,neighborhood,Studio,2026-11,4195.0
+Greenwood,Brooklyn,neighborhood,Studio,2026-11,2900.0
+Hamilton Heights,Manhattan,neighborhood,Studio,2026-11,2500.0
+Inwood,Manhattan,neighborhood,Studio,2026-11,2699.0
+Jackson Heights,Queens,neighborhood,Studio,2026-11,2000.0
+Jamaica,Queens,neighborhood,Studio,2026-11,2395.0
+Jamaica Estates,Queens,neighborhood,Studio,2026-11,2000.0
+Jamaica Hills,Queens,neighborhood,Studio,2026-11,1800.0
+Kensington,Brooklyn,neighborhood,Studio,2026-11,2300.0
+Kew Gardens,Queens,neighborhood,Studio,2026-11,2150.0
+Kew Gardens Hills,Queens,neighborhood,Studio,2026-11,2199.0
+Kingsbridge,Bronx,neighborhood,Studio,2026-11,2100.0
+Laurelton,Queens,neighborhood,Studio,2026-11,1390.0
+Little Italy,Manhattan,neighborhood,Studio,2026-11,3250.0
+Long Island City,Queens,neighborhood,Studio,2026-11,3755.0
+Lower East Side,Manhattan,neighborhood,Studio,2026-11,3995.0
+Manhattan,Manhattan,borough,Studio,2026-11,3800.0
+Maspeth,Queens,neighborhood,Studio,2026-11,1995.0
+Middle Village,Queens,neighborhood,Studio,2026-11,1800.0
+Midtown,Manhattan,neighborhood,Studio,2026-11,4100.0
+Midtown East,Manhattan,neighborhood,Studio,2026-11,3650.0
+Midtown South,Manhattan,neighborhood,Studio,2026-11,4175.0
+Midtown West,Manhattan,neighborhood,Studio,2026-11,3895.0
+Midwood,Brooklyn,neighborhood,Studio,2026-11,2200.0
+Morningside Heights,Manhattan,neighborhood,Studio,2026-11,3195.0
+Morris Heights,Bronx,neighborhood,Studio,2026-11,2493.0
+Mott Haven,Bronx,neighborhood,Studio,2026-11,2746.0
+Nolita,Manhattan,neighborhood,Studio,2026-11,4500.0
+North Corona,Queens,neighborhood,Studio,2026-11,2350.0
+Old Mill Basin,Brooklyn,neighborhood,Studio,2026-11,2200.0
+Ozone Park,Queens,neighborhood,Studio,2026-11,1850.0
+Park Slope,Brooklyn,neighborhood,Studio,2026-11,3550.0
+Parkchester,Bronx,neighborhood,Studio,2026-11,1750.0
+Pelham Bay,Bronx,neighborhood,Studio,2026-11,3000.0
+Pelham Parkway,Bronx,neighborhood,Studio,2026-11,1500.0
+Prospect Heights,Brooklyn,neighborhood,Studio,2026-11,3875.0
+Prospect Lefferts Gardens,Brooklyn,neighborhood,Studio,2026-11,2275.0
+Prospect Park South,Brooklyn,neighborhood,Studio,2026-11,2431.0
+Queens,Queens,borough,Studio,2026-11,2400.0
+Queens Village,Queens,neighborhood,Studio,2026-11,1878.0
+Red Hook,Brooklyn,neighborhood,Studio,2026-11,4000.0
+Rego Park,Queens,neighborhood,Studio,2026-11,2200.0
+Richmond Hill,Queens,neighborhood,Studio,2026-11,1900.0
+Ridgewood,Queens,neighborhood,Studio,2026-11,2600.0
+Riverdale,Bronx,neighborhood,Studio,2026-11,2000.0
+Rockaway All,Queens,neighborhood,Studio,2026-11,2900.0
+Roosevelt Island,Manhattan,neighborhood,Studio,2026-11,3625.0
+Sheepshead Bay,Brooklyn,neighborhood,Studio,2026-11,2100.0
+Soho,Manhattan,neighborhood,Studio,2026-11,3900.0
+Staten Island,Staten Island,borough,Studio,2026-11,2835.0
+Sunnyside,Queens,neighborhood,Studio,2026-11,2300.0
+Sunset Park,Brooklyn,neighborhood,Studio,2026-11,2300.0
+Tremont,Bronx,neighborhood,Studio,2026-11,1650.0
+Tribeca,Manhattan,neighborhood,Studio,2026-11,5500.0
+University Heights,Bronx,neighborhood,Studio,2026-11,2200.0
+Upper East Side,Manhattan,neighborhood,Studio,2026-11,3150.0
+Upper West Side,Manhattan,neighborhood,Studio,2026-11,3450.0
+Washington Heights,Manhattan,neighborhood,Studio,2026-11,2350.0
+West Harlem,Manhattan,neighborhood,Studio,2026-11,3195.0
+West Village,Manhattan,neighborhood,Studio,2026-11,4575.0
+Westchester Village,Bronx,neighborhood,Studio,2026-11,6000.0
+Williamsburg,Brooklyn,neighborhood,Studio,2026-11,3800.0
+Windsor Terrace,Brooklyn,neighborhood,Studio,2026-11,3250.0
+Woodhaven,Queens,neighborhood,Studio,2026-11,1850.0
+Woodside,Queens,neighborhood,Studio,2026-11,2200.0
+Astoria,Queens,neighborhood,OneBd,2026-11,2954.0
+Auburndale,Queens,neighborhood,OneBd,2026-11,1995.0
+Bath Beach,Brooklyn,neighborhood,OneBd,2026-11,2095.0
+Battery Park City,Manhattan,neighborhood,OneBd,2026-11,5285.0
+Bay Ridge,Brooklyn,neighborhood,OneBd,2026-11,2300.0
+Bayside,Queens,neighborhood,OneBd,2026-11,2800.0
+Bedford Park,Bronx,neighborhood,OneBd,2026-11,1933.0
+Bedford-Stuyvesant,Brooklyn,neighborhood,OneBd,2026-11,3200.0
+Bellerose,Queens,neighborhood,OneBd,2026-11,2298.0
+Belmont,Bronx,neighborhood,OneBd,2026-11,2100.0
+Bensonhurst,Brooklyn,neighborhood,OneBd,2026-11,2200.0
+Bergen Beach,Brooklyn,neighborhood,OneBd,2026-11,2250.0
+Boerum Hill,Brooklyn,neighborhood,OneBd,2026-11,4250.0
+Borough Park,Brooklyn,neighborhood,OneBd,2026-11,2300.0
+Briarwood,Queens,neighborhood,OneBd,2026-11,2190.0
+Brighton Beach,Brooklyn,neighborhood,OneBd,2026-11,2495.0
+Bronx,Bronx,borough,OneBd,2026-11,2865.0
+Bronxwood,Bronx,neighborhood,OneBd,2026-11,1850.0
+Brooklyn,Brooklyn,borough,OneBd,2026-11,3500.0
+Brooklyn Heights,Brooklyn,neighborhood,OneBd,2026-11,4500.0
+Brownsville,Brooklyn,neighborhood,OneBd,2026-11,2000.0
+Bushwick,Brooklyn,neighborhood,OneBd,2026-11,3200.0
+Canarsie,Brooklyn,neighborhood,OneBd,2026-11,2150.0
+Carroll Gardens,Brooklyn,neighborhood,OneBd,2026-11,4350.0
+Castle Hill,Bronx,neighborhood,OneBd,2026-11,1850.0
+Central Harlem,Manhattan,neighborhood,OneBd,2026-11,3150.0
+Central Park South,Manhattan,neighborhood,OneBd,2026-11,8750.0
+Chelsea,Manhattan,neighborhood,OneBd,2026-11,6069.0
+Chinatown,Manhattan,neighborhood,OneBd,2026-11,3850.0
+Civic Center,Manhattan,neighborhood,OneBd,2026-11,5000.0
+Clearview,Queens,neighborhood,OneBd,2026-11,2650.0
+Clinton Hill,Brooklyn,neighborhood,OneBd,2026-11,4068.0
+Cobble Hill,Brooklyn,neighborhood,OneBd,2026-11,4300.0
+College Point,Queens,neighborhood,OneBd,2026-11,2050.0
+Columbia St Waterfront District,Brooklyn,neighborhood,OneBd,2026-11,3166.0
+Concourse,Bronx,neighborhood,OneBd,2026-11,2995.0
+Coney Island,Brooklyn,neighborhood,OneBd,2026-11,3140.0
+Corona,Queens,neighborhood,OneBd,2026-11,2650.0
+Country Club,Bronx,neighborhood,OneBd,2026-11,2295.0
+Crotona Park East,Bronx,neighborhood,OneBd,2026-11,1900.0
+Crown Heights,Brooklyn,neighborhood,OneBd,2026-11,3495.0
+DUMBO,Brooklyn,neighborhood,OneBd,2026-11,5178.0
+Ditmas Park,Brooklyn,neighborhood,OneBd,2026-11,2650.0
+Douglaston,Queens,neighborhood,OneBd,2026-11,3500.0
+Downtown Brooklyn,Brooklyn,neighborhood,OneBd,2026-11,4750.0
+Dyker Heights,Brooklyn,neighborhood,OneBd,2026-11,1719.0
+East Elmhurst,Queens,neighborhood,OneBd,2026-11,2300.0
+East Flatbush,Brooklyn,neighborhood,OneBd,2026-11,2750.0
+East Harlem,Manhattan,neighborhood,OneBd,2026-11,2950.0
+East New York,Brooklyn,neighborhood,OneBd,2026-11,2829.0
+East Tremont,Bronx,neighborhood,OneBd,2026-11,2000.0
+East Village,Manhattan,neighborhood,OneBd,2026-11,4095.0
+Elmhurst,Queens,neighborhood,OneBd,2026-11,2350.0
+Financial District,Manhattan,neighborhood,OneBd,2026-11,5500.0
+Flatbush,Brooklyn,neighborhood,OneBd,2026-11,2995.0
+Flatiron,Manhattan,neighborhood,OneBd,2026-11,6495.0
+Flushing,Queens,neighborhood,OneBd,2026-11,2400.0
+Fordham,Bronx,neighborhood,OneBd,2026-11,1895.0
+Forest Hills,Queens,neighborhood,OneBd,2026-11,2700.0
+Fort Greene,Brooklyn,neighborhood,OneBd,2026-11,4435.0
+Fresh Meadows,Queens,neighborhood,OneBd,2026-11,2250.0
+Glen Oaks,Queens,neighborhood,OneBd,2026-11,2854.0
+Glendale,Queens,neighborhood,OneBd,2026-11,2650.0
+Gowanus,Brooklyn,neighborhood,OneBd,2026-11,4350.0
+Gramercy Park,Manhattan,neighborhood,OneBd,2026-11,5950.0
+Gravesend,Brooklyn,neighborhood,OneBd,2026-11,2200.0
+Greenpoint,Brooklyn,neighborhood,OneBd,2026-11,4695.0
+Greenwich Village,Manhattan,neighborhood,OneBd,2026-11,6000.0
+Greenwood,Brooklyn,neighborhood,OneBd,2026-11,3575.0
+Hamilton Heights,Manhattan,neighborhood,OneBd,2026-11,2650.0
+Highbridge,Bronx,neighborhood,OneBd,2026-11,1913.0
+Hollis,Queens,neighborhood,OneBd,2026-11,2129.0
+Howard Beach,Queens,neighborhood,OneBd,2026-11,2100.0
+Hunts Point,Bronx,neighborhood,OneBd,2026-11,2502.0
+Inwood,Manhattan,neighborhood,OneBd,2026-11,2450.0
+Jackson Heights,Queens,neighborhood,OneBd,2026-11,2400.0
+Jamaica,Queens,neighborhood,OneBd,2026-11,2650.0
+Jamaica Estates,Queens,neighborhood,OneBd,2026-11,2350.0
+Jamaica Hills,Queens,neighborhood,OneBd,2026-11,2100.0
+Kensington,Brooklyn,neighborhood,OneBd,2026-11,2400.0
+Kew Gardens,Queens,neighborhood,OneBd,2026-11,2500.0
+Kew Gardens Hills,Queens,neighborhood,OneBd,2026-11,2350.0
+Kingsbridge,Bronx,neighborhood,OneBd,2026-11,2350.0
+Little Italy,Manhattan,neighborhood,OneBd,2026-11,3950.0
+Long Island City,Queens,neighborhood,OneBd,2026-11,4343.0
+Lower East Side,Manhattan,neighborhood,OneBd,2026-11,4495.0
+Manhattan,Manhattan,borough,OneBd,2026-11,4975.0
+Manhattan Beach,Brooklyn,neighborhood,OneBd,2026-11,1999.0
+Marble Hill,Manhattan,neighborhood,OneBd,2026-11,3225.0
+Marine Park,Brooklyn,neighborhood,OneBd,2026-11,2100.0
+Maspeth,Queens,neighborhood,OneBd,2026-11,2395.0
+Middle Village,Queens,neighborhood,OneBd,2026-11,2200.0
+Midtown,Manhattan,neighborhood,OneBd,2026-11,5450.0
+Midtown East,Manhattan,neighborhood,OneBd,2026-11,4995.0
+Midtown South,Manhattan,neighborhood,OneBd,2026-11,5495.0
+Midtown West,Manhattan,neighborhood,OneBd,2026-11,4925.0
+Midwood,Brooklyn,neighborhood,OneBd,2026-11,2250.0
+Morningside Heights,Manhattan,neighborhood,OneBd,2026-11,3897.0
+Morris Heights,Bronx,neighborhood,OneBd,2026-11,2000.0
+Morris Park,Bronx,neighborhood,OneBd,2026-11,2099.0
+Mott Haven,Bronx,neighborhood,OneBd,2026-11,3025.0
+Nolita,Manhattan,neighborhood,OneBd,2026-11,4995.0
+North Corona,Queens,neighborhood,OneBd,2026-11,2400.0
+Norwood,Bronx,neighborhood,OneBd,2026-11,1800.0
+Oakland Gardens,Queens,neighborhood,OneBd,2026-11,2399.0
+Park Slope,Brooklyn,neighborhood,OneBd,2026-11,4100.0
+Parkchester,Bronx,neighborhood,OneBd,2026-11,2500.0
+Pelham Bay,Bronx,neighborhood,OneBd,2026-11,1975.0
+Pelham Parkway,Bronx,neighborhood,OneBd,2026-11,2200.0
+Prospect Heights,Brooklyn,neighborhood,OneBd,2026-11,4675.0
+Prospect Lefferts Gardens,Brooklyn,neighborhood,OneBd,2026-11,2950.0
+Prospect Park South,Brooklyn,neighborhood,OneBd,2026-11,2700.0
+Queens,Queens,borough,OneBd,2026-11,2814.0
+Queens Village,Queens,neighborhood,OneBd,2026-11,2195.0
+Red Hook,Brooklyn,neighborhood,OneBd,2026-11,2500.0
+Rego Park,Queens,neighborhood,OneBd,2026-11,2600.0
+Richmond Hill,Queens,neighborhood,OneBd,2026-11,2100.0
+Ridgewood,Queens,neighborhood,OneBd,2026-11,2750.0
+Riverdale,Bronx,neighborhood,OneBd,2026-11,2800.0
+Rockaway All,Queens,neighborhood,OneBd,2026-11,1950.0
+Roosevelt Island,Manhattan,neighborhood,OneBd,2026-11,4195.0
+Schuylerville,Bronx,neighborhood,OneBd,2026-11,1800.0
+Sheepshead Bay,Brooklyn,neighborhood,OneBd,2026-11,2600.0
+Soho,Manhattan,neighborhood,OneBd,2026-11,4995.0
+Soundview,Bronx,neighborhood,OneBd,2026-11,2596.0
+South Jamaica,Queens,neighborhood,OneBd,2026-11,1800.0
+South Richmond Hill,Queens,neighborhood,OneBd,2026-11,1950.0
+Staten Island,Staten Island,borough,OneBd,2026-11,1800.0
+Stuyvesant Town/PCV,Manhattan,neighborhood,OneBd,2026-11,5469.0
+Sunnyside,Queens,neighborhood,OneBd,2026-11,2700.0
+Sunset Park,Brooklyn,neighborhood,OneBd,2026-11,2300.0
+Throgs Neck,Bronx,neighborhood,OneBd,2026-11,2200.0
+Tremont,Bronx,neighborhood,OneBd,2026-11,1987.0
+Tribeca,Manhattan,neighborhood,OneBd,2026-11,7040.0
+University Heights,Bronx,neighborhood,OneBd,2026-11,1940.0
+Upper East Side,Manhattan,neighborhood,OneBd,2026-11,4500.0
+Upper West Side,Manhattan,neighborhood,OneBd,2026-11,5100.0
+Wakefield,Bronx,neighborhood,OneBd,2026-11,1795.0
+Washington Heights,Manhattan,neighborhood,OneBd,2026-11,2600.0
+West Harlem,Manhattan,neighborhood,OneBd,2026-11,3595.0
+West Village,Manhattan,neighborhood,OneBd,2026-11,5850.0
+Whitestone,Queens,neighborhood,OneBd,2026-11,2250.0
+Williamsbridge,Bronx,neighborhood,OneBd,2026-11,2295.0
+Williamsburg,Brooklyn,neighborhood,OneBd,2026-11,4720.0
+Windsor Terrace,Brooklyn,neighborhood,OneBd,2026-11,3495.0
+Woodhaven,Queens,neighborhood,OneBd,2026-11,2150.0
+Woodlawn,Bronx,neighborhood,OneBd,2026-11,1998.0
+Woodside,Queens,neighborhood,OneBd,2026-11,2750.0
+Woodstock,Bronx,neighborhood,OneBd,2026-11,2450.0
+Astoria,Queens,neighborhood,TwoBd,2026-11,3750.0
+Auburndale,Queens,neighborhood,TwoBd,2026-11,2650.0
+Bath Beach,Brooklyn,neighborhood,TwoBd,2026-11,2675.0
+Battery Park City,Manhattan,neighborhood,TwoBd,2026-11,7515.0
+Bay Ridge,Brooklyn,neighborhood,TwoBd,2026-11,2900.0
+Bayside,Queens,neighborhood,TwoBd,2026-11,3000.0
+Bedford Park,Bronx,neighborhood,TwoBd,2026-11,2495.0
+Bedford-Stuyvesant,Brooklyn,neighborhood,TwoBd,2026-11,3638.0
+Belmont,Bronx,neighborhood,TwoBd,2026-11,2600.0
+Bensonhurst,Brooklyn,neighborhood,TwoBd,2026-11,2600.0
+Boerum Hill,Brooklyn,neighborhood,TwoBd,2026-11,5600.0
+Borough Park,Brooklyn,neighborhood,TwoBd,2026-11,2550.0
+Briarwood,Queens,neighborhood,TwoBd,2026-11,2700.0
+Brighton Beach,Brooklyn,neighborhood,TwoBd,2026-11,3199.0
+Bronx,Bronx,borough,TwoBd,2026-11,3229.0
+Bronxwood,Bronx,neighborhood,TwoBd,2026-11,2800.0
+Brooklyn,Brooklyn,borough,TwoBd,2026-11,4095.0
+Brooklyn Heights,Brooklyn,neighborhood,TwoBd,2026-11,6760.0
+Brookville,Queens,neighborhood,TwoBd,2026-11,2900.0
+Brownsville,Brooklyn,neighborhood,TwoBd,2026-11,2500.0
+Bushwick,Brooklyn,neighborhood,TwoBd,2026-11,3600.0
+Canarsie,Brooklyn,neighborhood,TwoBd,2026-11,2700.0
+Carroll Gardens,Brooklyn,neighborhood,TwoBd,2026-11,5700.0
+Castle Hill,Bronx,neighborhood,TwoBd,2026-11,2285.0
+Central Harlem,Manhattan,neighborhood,TwoBd,2026-11,3750.0
+Central Park South,Manhattan,neighborhood,TwoBd,2026-11,15000.0
+Chelsea,Manhattan,neighborhood,TwoBd,2026-11,8842.0
+Chinatown,Manhattan,neighborhood,TwoBd,2026-11,6000.0
+Clinton Hill,Brooklyn,neighborhood,TwoBd,2026-11,4800.0
+Cobble Hill,Brooklyn,neighborhood,TwoBd,2026-11,5500.0
+College Point,Queens,neighborhood,TwoBd,2026-11,2900.0
+Columbia St Waterfront District,Brooklyn,neighborhood,TwoBd,2026-11,4500.0
+Concourse,Bronx,neighborhood,TwoBd,2026-11,3300.0
+Coney Island,Brooklyn,neighborhood,TwoBd,2026-11,3950.0
+Corona,Queens,neighborhood,TwoBd,2026-11,2650.0
+Country Club,Bronx,neighborhood,TwoBd,2026-11,2950.0
+Crotona Park East,Bronx,neighborhood,TwoBd,2026-11,2400.0
+Crown Heights,Brooklyn,neighborhood,TwoBd,2026-11,4300.0
+DUMBO,Brooklyn,neighborhood,TwoBd,2026-11,6900.0
+Ditmas Park,Brooklyn,neighborhood,TwoBd,2026-11,3200.0
+Douglaston,Queens,neighborhood,TwoBd,2026-11,3150.0
+Downtown Brooklyn,Brooklyn,neighborhood,TwoBd,2026-11,6225.0
+Dyker Heights,Brooklyn,neighborhood,TwoBd,2026-11,2500.0
+East Elmhurst,Queens,neighborhood,TwoBd,2026-11,2698.0
+East Flatbush,Brooklyn,neighborhood,TwoBd,2026-11,3058.0
+East Harlem,Manhattan,neighborhood,TwoBd,2026-11,3250.0
+East New York,Brooklyn,neighborhood,TwoBd,2026-11,3250.0
+East Village,Manhattan,neighborhood,TwoBd,2026-11,5495.0
+Edenwald,Bronx,neighborhood,TwoBd,2026-11,2200.0
+Elmhurst,Queens,neighborhood,TwoBd,2026-11,3000.0
+Financial District,Manhattan,neighborhood,TwoBd,2026-11,7495.0
+Flatbush,Brooklyn,neighborhood,TwoBd,2026-11,3399.0
+Flatiron,Manhattan,neighborhood,TwoBd,2026-11,9988.0
+Flatlands,Brooklyn,neighborhood,TwoBd,2026-11,2800.0
+Flushing,Queens,neighborhood,TwoBd,2026-11,3295.0
+Fordham,Bronx,neighborhood,TwoBd,2026-11,2850.0
+Forest Hills,Queens,neighborhood,TwoBd,2026-11,3400.0
+Fort Greene,Brooklyn,neighborhood,TwoBd,2026-11,6237.0
+Fresh Meadows,Queens,neighborhood,TwoBd,2026-11,2700.0
+Glen Oaks,Queens,neighborhood,TwoBd,2026-11,3300.0
+Glendale,Queens,neighborhood,TwoBd,2026-11,2850.0
+Gowanus,Brooklyn,neighborhood,TwoBd,2026-11,6460.0
+Gramercy Park,Manhattan,neighborhood,TwoBd,2026-11,6800.0
+Gravesend,Brooklyn,neighborhood,TwoBd,2026-11,3100.0
+Greenpoint,Brooklyn,neighborhood,TwoBd,2026-11,6250.0
+Greenwich Village,Manhattan,neighborhood,TwoBd,2026-11,7318.0
+Greenwood,Brooklyn,neighborhood,TwoBd,2026-11,3450.0
+Hamilton Heights,Manhattan,neighborhood,TwoBd,2026-11,3200.0
+Highbridge,Bronx,neighborhood,TwoBd,2026-11,2450.0
+Hunts Point,Bronx,neighborhood,TwoBd,2026-11,2150.0
+Inwood,Manhattan,neighborhood,TwoBd,2026-11,3250.0
+Jackson Heights,Queens,neighborhood,TwoBd,2026-11,3000.0
+Jamaica,Queens,neighborhood,TwoBd,2026-11,3075.0
+Jamaica Estates,Queens,neighborhood,TwoBd,2026-11,2550.0
+Jamaica Hills,Queens,neighborhood,TwoBd,2026-11,2750.0
+Kensington,Brooklyn,neighborhood,TwoBd,2026-11,3000.0
+Kew Gardens,Queens,neighborhood,TwoBd,2026-11,3200.0
+Kew Gardens Hills,Queens,neighborhood,TwoBd,2026-11,2550.0
+Kingsbridge,Bronx,neighborhood,TwoBd,2026-11,3000.0
+Laurelton,Queens,neighborhood,TwoBd,2026-11,2500.0
+Little Italy,Manhattan,neighborhood,TwoBd,2026-11,4250.0
+Little Neck,Queens,neighborhood,TwoBd,2026-11,3000.0
+Long Island City,Queens,neighborhood,TwoBd,2026-11,6395.0
+Longwood,Bronx,neighborhood,TwoBd,2026-11,1995.0
+Lower East Side,Manhattan,neighborhood,TwoBd,2026-11,5850.0
+Manhattan,Manhattan,borough,TwoBd,2026-11,6495.0
+Manhattan Beach,Brooklyn,neighborhood,TwoBd,2026-11,3200.0
+Marble Hill,Manhattan,neighborhood,TwoBd,2026-11,3500.0
+Maspeth,Queens,neighborhood,TwoBd,2026-11,2800.0
+Melrose,Bronx,neighborhood,TwoBd,2026-11,2895.0
+Middle Village,Queens,neighborhood,TwoBd,2026-11,2850.0
+Midtown,Manhattan,neighborhood,TwoBd,2026-11,8850.0
+Midtown East,Manhattan,neighborhood,TwoBd,2026-11,6750.0
+Midtown South,Manhattan,neighborhood,TwoBd,2026-11,8495.0
+Midtown West,Manhattan,neighborhood,TwoBd,2026-11,7150.0
+Midwood,Brooklyn,neighborhood,TwoBd,2026-11,3100.0
+Morningside Heights,Manhattan,neighborhood,TwoBd,2026-11,4195.0
+Morris Heights,Bronx,neighborhood,TwoBd,2026-11,2550.0
+Morris Park,Bronx,neighborhood,TwoBd,2026-11,2999.0
+Morrisania,Bronx,neighborhood,TwoBd,2026-11,2350.0
+Mott Haven,Bronx,neighborhood,TwoBd,2026-11,3275.0
+Nolita,Manhattan,neighborhood,TwoBd,2026-11,7470.0
+North Corona,Queens,neighborhood,TwoBd,2026-11,3180.0
+Norwood,Bronx,neighborhood,TwoBd,2026-11,2476.0
+Oakland Gardens,Queens,neighborhood,TwoBd,2026-11,2750.0
+Old Mill Basin,Brooklyn,neighborhood,TwoBd,2026-11,3300.0
+Ozone Park,Queens,neighborhood,TwoBd,2026-11,3850.0
+Park Slope,Brooklyn,neighborhood,TwoBd,2026-11,5550.0
+Parkchester,Bronx,neighborhood,TwoBd,2026-11,2825.0
+Pelham Bay,Bronx,neighborhood,TwoBd,2026-11,2800.0
+Pelham Gardens,Bronx,neighborhood,TwoBd,2026-11,2700.0
+Pelham Parkway,Bronx,neighborhood,TwoBd,2026-11,2550.0
+Pomonok,Queens,neighborhood,TwoBd,2026-11,3950.0
+Prospect Heights,Brooklyn,neighborhood,TwoBd,2026-11,5600.0
+Prospect Lefferts Gardens,Brooklyn,neighborhood,TwoBd,2026-11,3788.0
+Prospect Park South,Brooklyn,neighborhood,TwoBd,2026-11,3750.0
+Queens,Queens,borough,TwoBd,2026-11,3533.0
+Queens Village,Queens,neighborhood,TwoBd,2026-11,2950.0
+Red Hook,Brooklyn,neighborhood,TwoBd,2026-11,4800.0
+Rego Park,Queens,neighborhood,TwoBd,2026-11,3500.0
+Richmond Hill,Queens,neighborhood,TwoBd,2026-11,2699.0
+Ridgewood,Queens,neighborhood,TwoBd,2026-11,3497.0
+Riverdale,Bronx,neighborhood,TwoBd,2026-11,3500.0
+Rockaway All,Queens,neighborhood,TwoBd,2026-11,3165.0
+Roosevelt Island,Manhattan,neighborhood,TwoBd,2026-11,5380.0
+Sheepshead Bay,Brooklyn,neighborhood,TwoBd,2026-11,3072.0
+Soho,Manhattan,neighborhood,TwoBd,2026-11,16900.0
+Springfield Gardens,Queens,neighborhood,TwoBd,2026-11,2600.0
+Staten Island,Staten Island,borough,TwoBd,2026-11,3200.0
+Stuyvesant Town/PCV,Manhattan,neighborhood,TwoBd,2026-11,5828.0
+Sunnyside,Queens,neighborhood,TwoBd,2026-11,3450.0
+Sunset Park,Brooklyn,neighborhood,TwoBd,2026-11,2780.0
+Throgs Neck,Bronx,neighborhood,TwoBd,2026-11,2975.0
+Tremont,Bronx,neighborhood,TwoBd,2026-11,1550.0
+Tribeca,Manhattan,neighborhood,TwoBd,2026-11,11250.0
+University Heights,Bronx,neighborhood,TwoBd,2026-11,2232.0
+Upper East Side,Manhattan,neighborhood,TwoBd,2026-11,6995.0
+Upper West Side,Manhattan,neighborhood,TwoBd,2026-11,7500.0
+Wakefield,Bronx,neighborhood,TwoBd,2026-11,2600.0
+Washington Heights,Manhattan,neighborhood,TwoBd,2026-11,3395.0
+West Harlem,Manhattan,neighborhood,TwoBd,2026-11,4568.0
+West Village,Manhattan,neighborhood,TwoBd,2026-11,7000.0
+Whitestone,Queens,neighborhood,TwoBd,2026-11,2500.0
+Williamsburg,Brooklyn,neighborhood,TwoBd,2026-11,5500.0
+Windsor Terrace,Brooklyn,neighborhood,TwoBd,2026-11,4680.0
+Woodhaven,Queens,neighborhood,TwoBd,2026-11,2650.0
+Woodlawn,Bronx,neighborhood,TwoBd,2026-11,2027.0
+Woodside,Queens,neighborhood,TwoBd,2026-11,3450.0
+Woodstock,Bronx,neighborhood,TwoBd,2026-11,2200.0

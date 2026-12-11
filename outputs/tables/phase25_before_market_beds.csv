@@ -1,0 +1,71 @@
+market_group,bedrooms_label,rows
+Bayonne,1,34
+Bayonne,2,61
+Bayonne,3,24
+Bayonne,4,5
+Bayonne,Studio,6
+Bronx,1,177
+Bronx,2,197
+Bronx,3,51
+Bronx,4,3
+Bronx,Studio,65
+Bronx,,4
+Brooklyn,1,1679
+Brooklyn,2,1807
+Brooklyn,3,659
+Brooklyn,4,159
+Brooklyn,5,19
+Brooklyn,6,2
+Brooklyn,7,2
+Brooklyn,Studio,678
+Fort Lee,1,6
+Fort Lee,2,4
+Fort Lee,3,2
+Fort Lee,4,1
+Fort Lee,Studio,1
+Hoboken,1,49
+Hoboken,2,40
+Hoboken,3,6
+Hoboken,4,1
+Hoboken,Studio,7
+Jersey City,1,383
+Jersey City,2,330
+Jersey City,3,135
+Jersey City,4,6
+Jersey City,5,1
+Jersey City,Studio,171
+Manhattan,1,2130
+Manhattan,2,1270
+Manhattan,3,357
+Manhattan,4,75
+Manhattan,5,16
+Manhattan,6,8
+Manhattan,Studio,1212
+Manhattan,,29
+North Bergen,1,26
+North Bergen,2,20
+North Bergen,3,9
+North Bergen,4,2
+North Bergen,Studio,6
+Queens,1,867
+Queens,2,736
+Queens,3,257
+Queens,4,28
+Queens,5,12
+Queens,Studio,327
+Staten Island,1,7
+Staten Island,2,9
+Staten Island,3,6
+Staten Island,Studio,4
+Union City,1,31
+Union City,2,19
+Union City,3,16
+Union City,Studio,7
+Weehawken,1,39
+Weehawken,2,21
+Weehawken,3,2
+Weehawken,Studio,15
+West New York,1,50
+West New York,2,41
+West New York,3,14
+West New York,Studio,7

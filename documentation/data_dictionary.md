@@ -61,3 +61,23 @@ A floorplans page or an available-units page is a valid square-feet source. It d
 | `source_url` | `listing_url` |
 | square feet | blank |
 | `sample_role` | `market` |
+
+The December 10 New Jersey raw file, `data/raw/scraped/nybits_nj_raw.csv`, uses those same twelve columns. `borough_code` on that page is `NJ`. `neighborhood` is the place name printed on the card. `Downtown Jersey City` is mapped to Jersey City in cleaning, using the city's 2021 Master Plan Vision (Downtown is ward E). Names that are not in the Phase 2 New Jersey map stay out of the combined file.
+
+`;jsessionid=` is removed from `listing_url` in `listings_combined.csv`. The token is a temporary server session copied from the Jump-to-page form action. It is not part of the listing. The raw NYBits files are not rewritten.
+
+`bedrooms_missing_flag` is `yes` when `bedrooms` is blank, and `no` otherwise. Blank bedrooms are not filled with zero.
+
+## External benchmarks
+
+These files are not rows in `listings_combined.csv`.
+
+| File | What it is |
+|---|---|
+| `data/external/streeteasy_median_asking_rent_2026_11.csv` | StreetEasy median asking rent for November 2026 only, five boroughs, bedroom bands All, Studio, OneBd, and TwoBd. Accessed December 10, 2026. FirstMover listings originate from StreetEasy, so this is not an independent check of FirstMover. |
+| `data/external/FY26_FMRs.xlsx` | HUD FY2026 Fair Market Rent workbook. Accessed December 10, 2026. |
+| `data/external/hud_fy2026_fmr_four_metros.csv` | Studio, 1-bedroom, and 2-bedroom FMRs for the New York, Jersey City, Newark, and Bergen-Passaic metros. These are 40th-percentile gross rents, and gross rent includes utilities. |
+
+## Snapshot window
+
+Every row in `listings_combined.csv` belongs to the November–December 2026 snapshot. Scraped `collected_at` values are in December 2026. FirstMover `collected_at` values are the November 2026 file's listing times.
