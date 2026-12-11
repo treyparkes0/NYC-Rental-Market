@@ -1,0 +1,12 @@
+metric,value
+rows_total,14436.0
+in_main_model_yes,14356.0
+analysis_rows,14356.0
+analysis_import,13836.0
+analysis_scrape,520.0
+bathrooms_missing,0.0
+bathrooms_present,14356.0
+bathrooms_zero,12.0
+bathrooms_5_or_more,8.0
+manhattan_1br_n,2126.0
+manhattan_1br_median,4845.0
