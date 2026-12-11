@@ -1,0 +1,28 @@
+benchmark,sample_area,benchmark_area,bedroom_name,bedrooms_label,sample_n,sample_median,benchmark_value,sample_minus_benchmark,cell_note,geography_note
+StreetEasy Nov 2026 median asking rent,Manhattan,Manhattan,Studio,Studio,1209,3750.0,3800.0,-50.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Manhattan,Manhattan,1BR,1,2126,4845.0,4975.0,-130.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Manhattan,Manhattan,2BR,2,1269,6000.0,6495.0,-495.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Brooklyn,Brooklyn,Studio,Studio,676,2995.0,3227.0,-232.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Brooklyn,Brooklyn,1BR,1,1676,3300.0,3500.0,-200.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Brooklyn,Brooklyn,2BR,2,1805,3895.0,4095.0,-200.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Queens,Queens,Studio,Studio,327,2350.0,2400.0,-50.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Queens,Queens,1BR,1,866,2750.0,2814.0,-64.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Queens,Queens,2BR,2,733,3500.0,3533.0,-33.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Bronx,Bronx,Studio,Studio,65,2406.0,2406.0,0.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Bronx,Bronx,1BR,1,174,2572.5,2865.0,-292.5,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Bronx,Bronx,2BR,2,190,3200.0,3229.0,-29.0,ok,"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Staten Island,Staten Island,Studio,Studio,2,2217.0,2835.0,-618.0,descriptive only (n under 30),"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Staten Island,Staten Island,1BR,1,6,1900.0,1800.0,100.0,descriptive only (n under 30),"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+StreetEasy Nov 2026 median asking rent,Staten Island,Staten Island,2BR,2,7,2800.0,3200.0,-400.0,descriptive only (n under 30),"Borough medians. FirstMover originates from StreetEasy, so agreement is expected."
+HUD FY2026 Fair Market Rent,Five boroughs combined,New York HUD metro,Studio,Studio,2279,3300.0,2529.0,771.0,ok,"FMR is the 40th percentile gross rent and includes utilities. The metro also includes Putnam, Rockland, and Westchester."
+HUD FY2026 Fair Market Rent,Five boroughs combined,New York HUD metro,1BR,1,4848,3650.0,2655.0,995.0,ok,"FMR is the 40th percentile gross rent and includes utilities. The metro also includes Putnam, Rockland, and Westchester."
+HUD FY2026 Fair Market Rent,Five boroughs combined,New York HUD metro,2BR,2,4004,4200.0,2910.0,1290.0,ok,"FMR is the 40th percentile gross rent and includes utilities. The metro also includes Putnam, Rockland, and Westchester."
+HUD FY2026 Fair Market Rent,Hudson County cities in the sample,Jersey City HUD metro,Studio,Studio,229,2800.0,2407.0,393.0,ok,FMR is the 40th percentile gross rent for Hudson County and includes utilities.
+HUD FY2026 Fair Market Rent,Hudson County cities in the sample,Jersey City HUD metro,1BR,1,606,3000.0,2458.0,542.0,ok,FMR is the 40th percentile gross rent for Hudson County and includes utilities.
+HUD FY2026 Fair Market Rent,Hudson County cities in the sample,Jersey City HUD metro,2BR,2,514,3272.5,2763.0,509.5,ok,FMR is the 40th percentile gross rent for Hudson County and includes utilities.
+HUD FY2026 Fair Market Rent,No Newark rows in this sample,Newark HUD metro,Studio,Studio,0,,1612.0,,no rows,Shown as context. This sample has no Newark listings.
+HUD FY2026 Fair Market Rent,No Newark rows in this sample,Newark HUD metro,1BR,1,0,,1822.0,,no rows,Shown as context. This sample has no Newark listings.
+HUD FY2026 Fair Market Rent,No Newark rows in this sample,Newark HUD metro,2BR,2,0,,2205.0,,no rows,Shown as context. This sample has no Newark listings.
+HUD FY2026 Fair Market Rent,Fort Lee,Bergen-Passaic HUD metro,Studio,Studio,1,2450.0,1778.0,672.0,descriptive only (n under 30),Fort Lee is the only Bergen County city in this sample. The metro also includes Passaic County.
+HUD FY2026 Fair Market Rent,Fort Lee,Bergen-Passaic HUD metro,1BR,1,6,2450.0,2024.0,426.0,descriptive only (n under 30),Fort Lee is the only Bergen County city in this sample. The metro also includes Passaic County.
+HUD FY2026 Fair Market Rent,Fort Lee,Bergen-Passaic HUD metro,2BR,2,4,2625.0,2324.0,301.0,descriptive only (n under 30),Fort Lee is the only Bergen County city in this sample. The metro also includes Passaic County.
