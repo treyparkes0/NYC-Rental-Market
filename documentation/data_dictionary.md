@@ -142,3 +142,112 @@ These 54 columns are the saved analysis file, in file order. `monthly_rent`, `be
 | `keep_row` | text | `yes` when the rent parsed |
 | `notes` | text | Cleaning note. Blank when there is nothing to add |
 | `bedrooms_missing_flag` | text | `yes` when bedrooms are blank, otherwise `no` |
+
+
+## Saved tables in outputs/tables
+
+The 54 column names in the combined-file section above match `data/processed/listings_combined.csv` in name and order.
+
+Files whose names start with `_` are helper scripts or inspect notes used while collecting. They are not analysis results. The CSV files are the saved results.
+
+
+| File | What it holds |
+|---|---|
+| `_broad_source_scan.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_chatgpt_shortlist_scan.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_collect_approved_expansion.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_execute_tier5_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_hudsonpm_recount.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_sqft_card_inspect.txt` | Inspect note from a collection check. Not an analysis table. |
+| `_sqft_feasibility_check.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_sqft_inspect_bozzuto.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_sqft_inspect_cards.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_sqft_passlist_collect.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_tier1_run_checks.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_tier1_terms_checks.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_tier2_write_notebooks.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_tier3_collect.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_tier3_inspect_cards.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_tier3_inspect_pages.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_tier3_write_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_tier4_clean.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_write_append_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_write_sqft_collection_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_write_sqft_feasibility_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_write_stats_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_write_tier4_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `_write_tier5_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
+| `append_collection_summary.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `append_request_log.csv` | Request log from a collection step: URL, status, and time. Not listing rows. |
+| `broad_source_scan.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `chatgpt_shortlist_scan.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `cross_source_duplicates_removed.csv` | 133 cross-source duplicate rows removed in cleaning. |
+| `decision_table.csv` | Area by studio/1BR/2BR: median rent, rent per sq ft, adjusted percent and dollars versus Manhattan, confidence, and annual median savings. |
+| `expansion_collection_summary.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `expansion_request_log.csv` | Request log from a collection step: URL, status, and time. Not listing rows. |
+| `headline_findings.csv` | Five headline sentences, each with the number, source table, and source row or cell. |
+| `nybits_nj_request_log.csv` | Request log from a collection step: URL, status, and time. Not listing rows. |
+| `phase25_analysis_counts.csv` | Cleaning or coverage count saved before the combined analysis. |
+| `phase25_before_market_beds.csv` | Cleaning or coverage count saved before the combined analysis. |
+| `phase25_counts_before.csv` | Cleaning or coverage count saved before the combined analysis. |
+| `phase25_missing_by_source.csv` | Cleaning or coverage count saved before the combined analysis. |
+| `phase25_raw_file_snapshot_before.csv` | Cleaning or coverage count saved before the combined analysis. |
+| `phase2_access_check.csv` | Cleaning or coverage count saved before the combined analysis. |
+| `phase3_benchmark_comparison.csv` | Sample medians versus StreetEasy November 2026 and HUD FY2026 fair market rents. |
+| `phase3_building_share_by_area.csv` | Largest building's share of each area. Dominates means 25 percent or more. |
+| `phase3_rent_by_area_bed_source.csv` | Median, IQR, and n of monthly rent by area, bedroom, and source. Cells under 30 are marked. |
+| `phase3_rent_per_sqft_by_area_bed_source.csv` | Median rent per square foot on the size sample, by area, bedroom, and source. |
+| `phase3_request_log.csv` | Request log from a collection step: URL, status, and time. Not listing rows. |
+| `phase3_sample_counts.csv` | Combined-file row counts used at the start of the exploratory notebook. |
+| `phase3_segment_gap_by_area_bed.csv` | Scraped median minus FirstMover median for the same area and bedroom. |
+| `phase3_top_buildings.csv` | Ten buildings with the most rows. |
+| `phase4_bathroom_sensitivity.csv` | Main-model percents with and without the 8 implausible high bathroom counts. Zero-bath rows stay in. |
+| `phase4_breusch_pagan.csv` | Breusch-Pagan test of constant residual spread. |
+| `phase4_building_1br_by_area.csv` | One row per area: buildings with a 1-bedroom, median of building medians, and listing median. |
+| `phase4_building_1br_tests.csv` | Building-level Mann-Whitney tests of 1-bedroom building medians against Manhattan. |
+| `phase4_kruskal_area_n.csv` | Which areas entered each Kruskal-Wallis test, with n and median. |
+| `phase4_kruskal_wallis.csv` | Kruskal-Wallis tests of rent by area within studio, 1BR, and 2BR, with epsilon-squared. |
+| `phase4_mannwhitney_vs_manhattan.csv` | Mann-Whitney tests of each eligible area against Manhattan, with Bonferroni p-values and rank-biserial correlations. |
+| `phase4_ols_coefficients.csv` | Main log-rent regression coefficients, clustered standard errors, and HC3 standard errors. |
+| `phase4_percent_effects.csv` | Those coefficients as percents and as dollars versus a $4,845 Manhattan 1-bedroom. |
+| `phase4_robustness.csv` | Area percents on combined, FirstMover-only, and scraped-only fits, with a holds or thin verdict. |
+| `phase4_sample_counts.csv` | Row counts for the statistical notebook, including bathroom missingness (zero missing). |
+| `phase4_sensitivity_outliers.csv` | Main-model percents with and without the $28,000 and $29,500 rows. |
+| `phase4_size_model_coefficients.csv` | Size-sample regression coefficients, including log square feet. |
+| `phase4_size_model_effects.csv` | Size-sample effects as percents. The square-foot row is the percent for a doubling of size. |
+| `phase4_spearman.csv` | Spearman correlations of rent with square feet and with bedrooms. |
+| `phase4_vif.csv` | Variance inflation factors for the main model. |
+| `phase5_budget_tiers_1br.csv` | 1-bedroom areas placed by median into under $3,000, $3,000 to $4,000, and over $4,000. |
+| `phase5_income_40x.csv` | Gross income at 40 times the median rent, by area and bedroom. A landlord screen, not a law. |
+| `phase5_value_ranking_1br.csv` | Sized 1-bedrooms ranked by median square feet per $1,000 of rent. |
+| `sqft_candidate_inventory.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `sqft_feasibility_checks.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `sqft_feasibility_pass_list.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `sqft_passlist_collection_summary.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `sqft_passlist_request_log.csv` | Request log from a collection step: URL, status, and time. Not listing rows. |
+| `tier1_source_checks.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `tier1_source_matrix.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `tier1_terms_checks.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `tier3_collection_summary.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
+| `tier3_request_log.csv` | Request log from a collection step: URL, status, and time. Not listing rows. |
+| `tier4_data_quality.csv` | Cleaning quality checks from the Tier 4 notebook. |
+| `tier4_outlier_review.csv` | Rows flagged for extreme rent or size. Flags do not delete rows. |
+| `tier5_budget_tier_by_market.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_budget_tier_by_source.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_coverage_by_analysis.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_coverage_by_market.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_import_vs_manhattan.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_listing_pairwise_tests.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_listing_premium_counts.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_listing_rent_medians.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_median_rent_by_market_bedroom.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_missing_values.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_rent_per_bedroom_by_bedroom.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_rent_per_bedroom_by_market.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_rent_per_bedroom_by_source.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_rent_summary_by_bedroom.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_rent_summary_by_borough.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_rent_summary_by_market.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_rent_summary_by_source.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_size_by_building.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_size_by_market_import.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
