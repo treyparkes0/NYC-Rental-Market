@@ -1,0 +1,18 @@
+label,term,vif
+Bayonne,"C(area_model, Treatment(reference='Manhattan'))[T.Bayonne]",1.02
+Bronx,"C(area_model, Treatment(reference='Manhattan'))[T.Bronx]",1.06
+Brooklyn,"C(area_model, Treatment(reference='Manhattan'))[T.Brooklyn]",1.35
+Hoboken,"C(area_model, Treatment(reference='Manhattan'))[T.Hoboken]",1.01
+Jersey City,"C(area_model, Treatment(reference='Manhattan'))[T.Jersey City]",1.12
+North Bergen,"C(area_model, Treatment(reference='Manhattan'))[T.North Bergen]",1.01
+Queens,"C(area_model, Treatment(reference='Manhattan'))[T.Queens]",1.23
+Small sample (n under 30),"C(area_model, Treatment(reference='Manhattan'))[T.Small sample (n under 30)]",1.01
+Union City,"C(area_model, Treatment(reference='Manhattan'))[T.Union City]",1.01
+Weehawken,"C(area_model, Treatment(reference='Manhattan'))[T.Weehawken]",1.04
+West New York,"C(area_model, Treatment(reference='Manhattan'))[T.West New York]",1.02
+2,"C(bed_model, Treatment(reference='1'))[T.2]",1.47
+3,"C(bed_model, Treatment(reference='1'))[T.3]",1.4
+4+,"C(bed_model, Treatment(reference='1'))[T.4+]",1.19
+Studio,"C(bed_model, Treatment(reference='1'))[T.Studio]",1.21
+scrape,"C(source_type, Treatment(reference='import'))[T.scrape]",1.05
+bathrooms,bathrooms,1.43
