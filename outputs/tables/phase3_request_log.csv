@@ -1,25 +1,25 @@
 source,borough_or_building,search_start,url,method,status,cards_found,requested_at
 NYBits,Queens,0,https://www.nybits.com/search/queens-rentals.html,GET,200,20,2026-12-08 21:53:01.005022
-NYBits,Queens,20,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:05.880264
-NYBits,Queens,40,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:10.652306
-NYBits,Queens,60,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:15.431015
-NYBits,Queens,80,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:20.274968
-NYBits,Queens,100,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,3,2026-12-08 21:53:25.067086
+NYBits,Queens,20,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:05.880264
+NYBits,Queens,40,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:10.652306
+NYBits,Queens,60,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:15.431015
+NYBits,Queens,80,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:20.274968
+NYBits,Queens,100,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=181&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,3,2026-12-08 21:53:25.067086
 NYBits,Manhattan,0,https://www.nybits.com/search/manhattan-rentals.html,GET,200,20,2026-12-08 21:53:29.792055
-NYBits,Manhattan,20,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:34.643234
-NYBits,Manhattan,40,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:39.518081
-NYBits,Manhattan,60,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:44.364269
-NYBits,Manhattan,80,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:49.285257
-NYBits,Manhattan,100,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:54.088207
-NYBits,Manhattan,120,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:58.795713
-NYBits,Manhattan,140,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:03.565395
-NYBits,Manhattan,160,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:08.368246
-NYBits,Manhattan,180,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:13.025357
-NYBits,Manhattan,200,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:17.814061
-NYBits,Manhattan,220,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:22.442003
-NYBits,Manhattan,240,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:27.187764
+NYBits,Manhattan,20,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:34.643234
+NYBits,Manhattan,40,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:39.518081
+NYBits,Manhattan,60,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:44.364269
+NYBits,Manhattan,80,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:49.285257
+NYBits,Manhattan,100,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:54.088207
+NYBits,Manhattan,120,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:53:58.795713
+NYBits,Manhattan,140,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:03.565395
+NYBits,Manhattan,160,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:08.368246
+NYBits,Manhattan,180,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:13.025357
+NYBits,Manhattan,200,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:17.814061
+NYBits,Manhattan,220,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:22.442003
+NYBits,Manhattan,240,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=217&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,20,2026-12-08 21:54:27.187764
 NYBits,Brooklyn,0,https://www.nybits.com/search/brooklyn-rentals.html,GET,200,20,2026-12-08 21:54:31.850003
-NYBits,Brooklyn,20,https://www.nybits.com/nyc/nyb;jsessionid=543B9C056615AF444E167F5A61B9E5B2?_ust_todo_=65733&_rid_=295&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,13,2026-12-08 21:54:37.147039
+NYBits,Brooklyn,20,https://www.nybits.com/nyc/nyb?_ust_todo_=65733&_rid_=295&_xid_=DmQDVknkOA1.h7-1796781996&,POST,200,13,2026-12-08 21:54:37.147039
 NYBits,Bronx,0,https://www.nybits.com/search/bronx-rentals.html,GET,200,5,2026-12-08 21:54:41.794935
 The Lisle,The Lisle floorplans,,https://thelisle.com/floorplans/,GET,200,146,2026-12-08 21:54:42.510933
 The Lisle,The Lisle amenities,,https://thelisle.com/amenities/,GET,200,1,2026-12-08 21:54:53.154319

@@ -64,7 +64,7 @@ A floorplans page or an available-units page is a valid square-feet source. It d
 
 The December 10 New Jersey raw file, `data/raw/scraped/nybits_nj_raw.csv`, uses those same twelve columns. `borough_code` on that page is `NJ`. `neighborhood` is the place name printed on the card. `Downtown Jersey City` is mapped to Jersey City in cleaning, using the city's 2021 Master Plan Vision (Downtown is ward E). Names that are not in the Phase 2 New Jersey map stay out of the combined file.
 
-`;jsessionid=` is removed from `listing_url` in `listings_combined.csv`. The token is a temporary server session copied from the Jump-to-page form action. It is not part of the listing. The raw NYBits files are not rewritten.
+`;jsessionid=` is removed from `listing_url` in `listings_combined.csv` and `listings_cleaned.csv`, and from the URL column in `outputs/tables/append_request_log.csv` and `outputs/tables/phase3_request_log.csv`. The token is a temporary server session copied from the Jump-to-page form action. It is not part of the listing. The raw NYBits files are not rewritten.
 
 `bedrooms_missing_flag` is `yes` when `bedrooms` is blank, and `no` otherwise. Blank bedrooms are not filled with zero.
 
@@ -81,3 +81,63 @@ These files are not rows in `listings_combined.csv`.
 ## Snapshot window
 
 Every row in `listings_combined.csv` belongs to the November–December 2026 snapshot. Scraped `collected_at` values are in December 2026. FirstMover `collected_at` values are the November 2026 file's listing times.
+
+## Columns in listings_combined.csv
+
+These 53 columns are the saved analysis file, in file order. `monthly_rent`, `bedrooms`, `square_feet`, and `log_monthly_rent` are numbers. `source_type`, `state`, and the other place and flag fields are text labels. A few other measurements are numbers because the page printed a number. Blank means the source did not print that fact. Do not fill a blank with zero or with a value from another listing.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `listing_id` | text | Id for the row in the combined file |
+| `source_name` | text | Website or published file that supplied the row |
+| `source_type` | text | `scrape` for HTML collected in this project, or `import` for the FirstMover CSV |
+| `source_segment` | text | Which approved collection the row came from |
+| `listing_url` | text | Page that was requested. Many rows share one list page or one floor-plan page. Session tokens are removed |
+| `page_kind` | text | `borough_list`, `floorplans`, `available_units`, `search_result`, or the open-data page |
+| `property_name` | text | Building or community name when the page printed one |
+| `unit_identifier` | text | Unit number or floor-plan code when the page printed one |
+| `address` | text | Address text kept from the source |
+| `building_id` | text | Normalized address used to group units in the same building. Blank when the address was blank |
+| `borough` | text | NYC borough. Blank on New Jersey rows |
+| `neighborhood` | text | Neighborhood text from the source. Blank when the page did not print one |
+| `city` | text | City name. New Jersey rows use the city. Some NYC rows say New York |
+| `state` | text | `NY` or `NJ` |
+| `zip_code` | number | ZIP when the source printed one. Blank if missing. Never invented. The file stores it as a number when it is present |
+| `monthly_rent_raw` | text | Rent text before it was parsed |
+| `monthly_rent` | number | Parsed monthly rent in dollars |
+| `rent_is_range` | text | `yes` when the page printed a rent range and the row stores the midpoint |
+| `rent_basis` | text | `listed`, `total_monthly`, `base`, `starting_rent`, or `range_midpoint` |
+| `in_main_model` | text | `yes` when `rent_basis` is `listed` or `total_monthly`. Other rent bases stay in the file as `no` |
+| `bedrooms_raw` | text | Bedroom text from the source |
+| `bedrooms` | number | Parsed bedroom count. A studio is 0. A blank stays blank and is not filled with zero |
+| `bedrooms_label` | text | `Studio` or the bedroom count as text. Blank when bedrooms are blank |
+| `bathrooms` | number | Parsed bathroom count. Blank when the page did not print one |
+| `square_feet_raw` | text | Size text from the page. Blank when the page did not print a size |
+| `square_feet` | number | Parsed square feet. Blank when the page did not print a size for that unit or floor plan |
+| `sqft_is_range` | text | `yes` when the page printed a size range |
+| `square_feet_is_approximate` | text | `yes` when the page marked the size as approximate |
+| `sqft_impossible_flag` | text | `yes` for a size that cannot be a real apartment. The row is kept |
+| `outlier_sqft_flag` | text | `yes` or `no`. The flag does not delete the row |
+| `outlier_rent_flag` | text | `yes` when rent is at or below 500 or above 25000. The 28000 and 29500 rows are `yes`. The flag does not delete the row |
+| `property_type` | text | Apartment, studio, or another type printed by the source |
+| `availability_date` | text | Availability text when the page printed it |
+| `amenities` | text | Amenity text. Unknown amenities stay blank, not no |
+| `amenity_count` | number | How many amenity phrases were printed. Blank when amenities are blank |
+| `listing_description` | text | Description text when the page printed one |
+| `collected_at` | text | When the row was collected |
+| `source_downloaded_at` | text | When an imported file was downloaded. Blank on scraped rows |
+| `market_group` | text | Borough or New Jersey city used to group the row |
+| `observation_level` | text | `listing`, floor plan, or one available unit |
+| `sample_role` | text | `market` when size is missing. `market_and_size` when the same page printed rent and square feet |
+| `rent_type_raw` | text | Rent wording from the source, such as net effective |
+| `pricing_note` | text | Note when the page warned about how to read the price |
+| `in_market_sample` | boolean | True when monthly rent parsed |
+| `in_size_sample` | boolean | True when the same HTML page printed rent and square feet for that unit or floor plan |
+| `affordability_tier` | text | Budget-conscious, Moderate, Mid-range, Higher-end, or Premium |
+| `rent_per_bedroom` | number | Monthly rent divided by bedrooms. Blank for studios and for blank bedrooms |
+| `rent_per_square_foot` | number | Monthly rent divided by square feet. Filled only on the size sample |
+| `log_monthly_rent` | number | Natural log of monthly rent |
+| `duplicate_flag` | text | `yes` or `no` for an exact-key repeat. Flagged rows stay in the file |
+| `keep_row` | text | `yes` when the rent parsed |
+| `notes` | text | Cleaning note. Blank when there is nothing to add |
+| `bedrooms_missing_flag` | text | `yes` when bedrooms are blank, otherwise `no` |
