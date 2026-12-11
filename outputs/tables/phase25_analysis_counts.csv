@@ -1,0 +1,17 @@
+metric,value
+rows_total_combined,14436
+in_main_model_yes,14356
+analysis_rows,14356
+rows_with_rent,14356
+rows_kept,14356
+market_sample_rows,14356
+size_sample_rows,3993
+studios,2509
+outlier_rent_flags,2
+outlier_sqft_flags,4
+duplicate_flags,11
+missing_market_group,0
+source_type_scrape,520
+source_type_import,13836
+size_sample_scrape,69
+size_sample_import,3924

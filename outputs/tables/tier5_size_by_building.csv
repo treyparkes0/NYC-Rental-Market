@@ -1,13 +1,9 @@
 source_name,market_group,n,median_sqft,median_rent,median_rent_per_sqft,approx_rows,arabella_rows,source_type,label
 461 Dean,Brooklyn,2,781.5,4035.0,5.481517748932957,2,0,scrape,461 Dean (Brooklyn)*
-Cast Iron Lofts,Jersey City,11,1370.0,5069.14,3.772254428341385,11,0,scrape,Cast Iron Lofts (Jersey City)*
 Hamilton Cove,Weehawken,19,784.0,4383.0,5.527112232030265,19,0,scrape,Hamilton Cove (Weehawken)*
 Harbor 1500,Weehawken,9,751.0,4830.0,6.431424766977363,0,0,scrape,Harbor 1500 (Weehawken)
 Hearthstone,Queens,10,640.0,4478.0,7.54210262345679,10,0,scrape,Hearthstone (Queens)*
 Hoboken Point,Weehawken,8,939.5,5138.75,5.736770176099444,0,0,scrape,Hoboken Point (Weehawken)
-Oliver on the Hudson,Jersey City,18,1075.5,3831.93,3.717688491198313,18,0,scrape,Oliver on the Hudson (Jersey City)*
-Silver Lake Apartments,Staten Island,6,883.5,2075.0,2.4177349084663398,6,0,scrape,Silver Lake Apartments (Staten Island)*
-The Arabella,Bronx,12,708.25,3700.0,5.941091672223748,0,12,scrape,The Arabella (Bronx)
 The Biltmore,Manhattan,6,762.0,6580.31,9.006481659177574,6,0,scrape,The Biltmore (Manhattan)*
 The Juliana,Hoboken,6,856.0,3873.14,4.437597829998762,0,0,scrape,The Juliana (Hoboken)
 The Roxy,Jersey City,1,500.0,2150.0,4.3,0,0,scrape,The Roxy (Jersey City)

@@ -64,7 +64,7 @@ A floorplans page or an available-units page is a valid square-feet source. It d
 
 The December 10 New Jersey raw file, `data/raw/scraped/nybits_nj_raw.csv`, uses those same twelve columns. `borough_code` on that page is `NJ`. `neighborhood` is the place name printed on the card. `Downtown Jersey City` is mapped to Jersey City in cleaning, using the city's 2021 Master Plan Vision (Downtown is ward E). Names that are not in the Phase 2 New Jersey map stay out of the combined file.
 
-`;jsessionid=` is removed from `listing_url` in `listings_combined.csv` and `listings_cleaned.csv`, and from the URL column in `outputs/tables/append_request_log.csv` and `outputs/tables/phase3_request_log.csv`. The token is a temporary server session copied from the Jump-to-page form action. It is not part of the listing. The raw NYBits files are not rewritten.
+The NYBits Jump-to-page session marker is removed from `listing_url` in `listings_combined.csv` and `listings_cleaned.csv`, and from the URL column in `outputs/tables/append_request_log.csv` and `outputs/tables/phase3_request_log.csv`. The token is a temporary server session copied from the Jump-to-page form action. It is not part of the listing. The raw NYBits files are not rewritten.
 
 `bedrooms_missing_flag` is `yes` when `bedrooms` is blank, and `no` otherwise. Blank bedrooms are not filled with zero.
 
@@ -84,7 +84,7 @@ Every row in `listings_combined.csv` belongs to the November–December 2026 sna
 
 ## Columns in listings_combined.csv
 
-These 53 columns are the saved analysis file, in file order. `monthly_rent`, `bedrooms`, `square_feet`, and `log_monthly_rent` are numbers. `source_type`, `state`, and the other place and flag fields are text labels. A few other measurements are numbers because the page printed a number. Blank means the source did not print that fact. Do not fill a blank with zero or with a value from another listing.
+These 54 columns are the saved analysis file, in file order. `monthly_rent`, `bedrooms`, `square_feet`, and `log_monthly_rent` are numbers. `source_type`, `state`, and the other place and flag fields are text labels. A few other measurements are numbers because the page printed a number. Blank means the source did not print that fact. Do not fill a blank with zero or with a value from another listing.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -107,7 +107,8 @@ These 53 columns are the saved analysis file, in file order. `monthly_rent`, `be
 | `monthly_rent` | number | Parsed monthly rent in dollars |
 | `rent_is_range` | text | `yes` when the page printed a rent range and the row stores the midpoint |
 | `rent_basis` | text | `listed`, `total_monthly`, `base`, `starting_rent`, or `range_midpoint` |
-| `in_main_model` | text | `yes` when `rent_basis` is `listed` or `total_monthly`. Other rent bases stay in the file as `no` |
+| `in_main_model` | text | `yes` for asking-rent rows that keep bedrooms and a known place. `no` rows stay in the file |
+| `main_model_reason` | text | Blank when `in_main_model` is `yes`. Short reason when `no`, such as `rent_basis_not_asking`, `bedrooms_missing`, or `nj_city_unknown` |
 | `bedrooms_raw` | text | Bedroom text from the source |
 | `bedrooms` | number | Parsed bedroom count. A studio is 0. A blank stays blank and is not filled with zero |
 | `bedrooms_label` | text | `Studio` or the bedroom count as text. Blank when bedrooms are blank |

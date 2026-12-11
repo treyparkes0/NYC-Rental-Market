@@ -2,9 +2,49 @@
 
 Individual Hofstra project for Trey Parkes. A young professional who works in Manhattan is choosing where to rent: one of the five NYC boroughs, or a nearby New Jersey place. The market sample uses rent and rent per bedroom. Rent per square foot is calculated only when the same HTML page prints the rent and the square feet. Nassau and Suffolk are out of scope.
 
-The plan was reset on December 9, 2026. **Tier 3 is waiting for collection approval.** See [documentation/tier3_collection_report.md](documentation/tier3_collection_report.md). The original scrape notebook `notebooks/02_web_scraping.ipynb` stays in the project. The grading standard is [RUBRIC.md](RUBRIC.md). The build order is [PROJECT_PLAN.md](PROJECT_PLAN.md).
+Phase 2.5 cleaning is closed in `notebooks/04_data_cleaning.ipynb` and `notebooks/04b_new_data_cleaning.ipynb`. Tier 5 analysis is in `notebooks/05_exploratory_analysis.ipynb` and `notebooks/06_statistical_analysis.ipynb`. The original scrape notebook `notebooks/02_web_scraping.ipynb` stays in the project. The grading standard is [RUBRIC.md](RUBRIC.md). The build order is [PROJECT_PLAN.md](PROJECT_PLAN.md).
 
 Working due date: Tuesday, December 15, 2026. The deadline hour is still needed. Late work in the rubric is 4% per hour.
+
+## Phase 2.5 status
+
+Final analysis table: `data/processed/listings_combined.csv`.
+
+| source_type | rows |
+|---|---|
+| scrape | 600 |
+| import | 13,836 |
+| **total** | **14,436** |
+
+Rows by source_type and area (NYC borough, or New Jersey city):
+
+| source_type | area | rows |
+|---|---|---|
+| import | Manhattan | 4,763 |
+| import | Brooklyn | 4,955 |
+| import | Queens | 2,109 |
+| import | Bronx | 470 |
+| import | Staten Island | 20 |
+| import | Jersey City | 992 |
+| import | other NJ cities | 527 |
+| scrape | Manhattan | 325 |
+| scrape | Brooklyn | 43 |
+| scrape | Queens | 113 |
+| scrape | Bronx | 25 |
+| scrape | Staten Island | 6 |
+| scrape | Jersey City | 46 |
+| scrape | Hoboken | 6 |
+| scrape | Weehawken | 36 |
+
+`in_main_model`: yes 14,356 / no 80. Reasons for no: `rent_basis_not_asking` 47, `bedrooms_missing` 33.
+
+Glenwood rule: 33 blank-bedroom rows stay in the file with `in_main_model = no`, reason `bedrooms_missing`, and unique `listing_id` values ending in `_nobed`. Bedrooms are not filled.
+
+Waterfront rule: FirstMover neighborhood `Waterfront` maps to Jersey City only when ZIP is 07302, 07310, or 07311 (145 rows). Any other ZIP would keep a blank city and `in_main_model = no` with reason `nj_city_unknown` (0 rows in this file).
+
+NYBits New Jersey list page returned 20 cards on December 10, 2026; all mapped to Downtown Jersey City / Jersey City. After within-file duplicate checks, 16 rows were appended.
+
+Benchmarks (not listing rows) live in `data/external/`: StreetEasy November 2026 median asking rent, and HUD FY2026 Fair Market Rents for four metros.
 
 Submission names:
 
@@ -78,13 +118,12 @@ Recorded December 8, 2026, then narrowed on December 9, 2026.
 7. The Lisle, The Langdon, The Core, New Village, and the Nassau or Suffolk placeholder are `out_of_scope`. The Long Island raw file was removed on December 9, 2026.
 8. A new source waits for terms, robots.txt, and Trey's approval. Sites still marked `pending_review` are not collected.
 
-## What this tier does not do
+## What this phase does not do
 
-- The December 10 New Jersey list page is the added scrape. Other new pages still wait for approval.
-- No listings are invented.
-- Cleaning, charts, the report, and the slides wait until their own tiers.
-- The statistical tests stay undecided until the sample is known.
+- No new web requests in Phase 2.5. `RUN_SCRAPE` stays False.
+- No listings are invented. Missing square feet and blank Glenwood bedrooms stay missing.
+- The Tier 6 recommendation notebook waits for review after Tier 5.
 
 ## Next step
 
-Review [documentation/tier3_collection_report.md](documentation/tier3_collection_report.md). Tier 4 cleaning starts only after that collection is approved.
+Review the Phase 2.5 gate in `notebooks/04b_new_data_cleaning.ipynb` (`READY FOR PHASE 3`). Then review Tier 5 in notebooks 05 and 06 before starting the Tier 6 recommendation.

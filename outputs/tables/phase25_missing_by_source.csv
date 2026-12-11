@@ -19,6 +19,7 @@ source_name,column,rows,missing
 461 Dean,rent_is_range,2,0
 461 Dean,rent_basis,2,0
 461 Dean,in_main_model,2,0
+461 Dean,main_model_reason,2,2
 461 Dean,bedrooms_raw,2,0
 461 Dean,bedrooms,2,0
 461 Dean,bedrooms_label,2,0
@@ -72,6 +73,7 @@ Cast Iron Lofts,monthly_rent,11,0
 Cast Iron Lofts,rent_is_range,11,0
 Cast Iron Lofts,rent_basis,11,0
 Cast Iron Lofts,in_main_model,11,0
+Cast Iron Lofts,main_model_reason,11,0
 Cast Iron Lofts,bedrooms_raw,11,0
 Cast Iron Lofts,bedrooms,11,0
 Cast Iron Lofts,bedrooms_label,11,0
@@ -105,59 +107,60 @@ Cast Iron Lofts,duplicate_flag,11,0
 Cast Iron Lofts,keep_row,11,0
 Cast Iron Lofts,notes,11,11
 Cast Iron Lofts,bedrooms_missing_flag,11,0
-FirstMover NYC Open Data,listing_id,13865,0
-FirstMover NYC Open Data,source_name,13865,0
-FirstMover NYC Open Data,source_type,13865,0
-FirstMover NYC Open Data,source_segment,13865,0
-FirstMover NYC Open Data,listing_url,13865,0
-FirstMover NYC Open Data,page_kind,13865,0
-FirstMover NYC Open Data,property_name,13865,13865
-FirstMover NYC Open Data,unit_identifier,13865,73
-FirstMover NYC Open Data,address,13865,0
-FirstMover NYC Open Data,building_id,13865,0
-FirstMover NYC Open Data,borough,13865,1525
-FirstMover NYC Open Data,neighborhood,13865,0
-FirstMover NYC Open Data,city,13865,12340
-FirstMover NYC Open Data,state,13865,0
-FirstMover NYC Open Data,zip_code,13865,0
-FirstMover NYC Open Data,monthly_rent_raw,13865,0
-FirstMover NYC Open Data,monthly_rent,13865,0
-FirstMover NYC Open Data,rent_is_range,13865,0
-FirstMover NYC Open Data,rent_basis,13865,0
-FirstMover NYC Open Data,in_main_model,13865,0
-FirstMover NYC Open Data,bedrooms_raw,13865,0
-FirstMover NYC Open Data,bedrooms,13865,0
-FirstMover NYC Open Data,bedrooms_label,13865,0
-FirstMover NYC Open Data,bathrooms,13865,0
-FirstMover NYC Open Data,square_feet_raw,13865,9923
-FirstMover NYC Open Data,square_feet,13865,9923
-FirstMover NYC Open Data,sqft_is_range,13865,0
-FirstMover NYC Open Data,square_feet_is_approximate,13865,13865
-FirstMover NYC Open Data,sqft_impossible_flag,13865,0
-FirstMover NYC Open Data,outlier_sqft_flag,13865,0
-FirstMover NYC Open Data,outlier_rent_flag,13865,0
-FirstMover NYC Open Data,property_type,13865,0
-FirstMover NYC Open Data,availability_date,13865,4
-FirstMover NYC Open Data,amenities,13865,13865
-FirstMover NYC Open Data,amenity_count,13865,13865
-FirstMover NYC Open Data,listing_description,13865,13865
-FirstMover NYC Open Data,collected_at,13865,0
-FirstMover NYC Open Data,source_downloaded_at,13865,0
-FirstMover NYC Open Data,market_group,13865,0
-FirstMover NYC Open Data,observation_level,13865,0
-FirstMover NYC Open Data,sample_role,13865,0
-FirstMover NYC Open Data,rent_type_raw,13865,0
-FirstMover NYC Open Data,pricing_note,13865,0
-FirstMover NYC Open Data,in_market_sample,13865,0
-FirstMover NYC Open Data,in_size_sample,13865,0
-FirstMover NYC Open Data,affordability_tier,13865,0
-FirstMover NYC Open Data,rent_per_bedroom,13865,2391
-FirstMover NYC Open Data,rent_per_square_foot,13865,9927
-FirstMover NYC Open Data,log_monthly_rent,13865,0
-FirstMover NYC Open Data,duplicate_flag,13865,0
-FirstMover NYC Open Data,keep_row,13865,0
-FirstMover NYC Open Data,notes,13865,0
-FirstMover NYC Open Data,bedrooms_missing_flag,13865,0
+FirstMover NYC Open Data,listing_id,13836,0
+FirstMover NYC Open Data,source_name,13836,0
+FirstMover NYC Open Data,source_type,13836,0
+FirstMover NYC Open Data,source_segment,13836,0
+FirstMover NYC Open Data,listing_url,13836,0
+FirstMover NYC Open Data,page_kind,13836,0
+FirstMover NYC Open Data,property_name,13836,13836
+FirstMover NYC Open Data,unit_identifier,13836,73
+FirstMover NYC Open Data,address,13836,0
+FirstMover NYC Open Data,building_id,13836,0
+FirstMover NYC Open Data,borough,13836,1519
+FirstMover NYC Open Data,neighborhood,13836,0
+FirstMover NYC Open Data,city,13836,12317
+FirstMover NYC Open Data,state,13836,0
+FirstMover NYC Open Data,zip_code,13836,0
+FirstMover NYC Open Data,monthly_rent_raw,13836,0
+FirstMover NYC Open Data,monthly_rent,13836,0
+FirstMover NYC Open Data,rent_is_range,13836,0
+FirstMover NYC Open Data,rent_basis,13836,0
+FirstMover NYC Open Data,in_main_model,13836,0
+FirstMover NYC Open Data,main_model_reason,13836,13836
+FirstMover NYC Open Data,bedrooms_raw,13836,0
+FirstMover NYC Open Data,bedrooms,13836,0
+FirstMover NYC Open Data,bedrooms_label,13836,0
+FirstMover NYC Open Data,bathrooms,13836,0
+FirstMover NYC Open Data,square_feet_raw,13836,9908
+FirstMover NYC Open Data,square_feet,13836,9908
+FirstMover NYC Open Data,sqft_is_range,13836,0
+FirstMover NYC Open Data,square_feet_is_approximate,13836,13836
+FirstMover NYC Open Data,sqft_impossible_flag,13836,0
+FirstMover NYC Open Data,outlier_sqft_flag,13836,0
+FirstMover NYC Open Data,outlier_rent_flag,13836,0
+FirstMover NYC Open Data,property_type,13836,0
+FirstMover NYC Open Data,availability_date,13836,4
+FirstMover NYC Open Data,amenities,13836,13836
+FirstMover NYC Open Data,amenity_count,13836,13836
+FirstMover NYC Open Data,listing_description,13836,13836
+FirstMover NYC Open Data,collected_at,13836,0
+FirstMover NYC Open Data,source_downloaded_at,13836,0
+FirstMover NYC Open Data,market_group,13836,0
+FirstMover NYC Open Data,observation_level,13836,0
+FirstMover NYC Open Data,sample_role,13836,0
+FirstMover NYC Open Data,rent_type_raw,13836,0
+FirstMover NYC Open Data,pricing_note,13836,0
+FirstMover NYC Open Data,in_market_sample,13836,0
+FirstMover NYC Open Data,in_size_sample,13836,0
+FirstMover NYC Open Data,affordability_tier,13836,0
+FirstMover NYC Open Data,rent_per_bedroom,13836,2386
+FirstMover NYC Open Data,rent_per_square_foot,13836,9912
+FirstMover NYC Open Data,log_monthly_rent,13836,0
+FirstMover NYC Open Data,duplicate_flag,13836,0
+FirstMover NYC Open Data,keep_row,13836,0
+FirstMover NYC Open Data,notes,13836,0
+FirstMover NYC Open Data,bedrooms_missing_flag,13836,0
 Glenwood,listing_id,66,0
 Glenwood,source_name,66,0
 Glenwood,source_type,66,0
@@ -178,6 +181,7 @@ Glenwood,monthly_rent,66,0
 Glenwood,rent_is_range,66,0
 Glenwood,rent_basis,66,0
 Glenwood,in_main_model,66,0
+Glenwood,main_model_reason,66,33
 Glenwood,bedrooms_raw,66,33
 Glenwood,bedrooms,66,33
 Glenwood,bedrooms_label,66,33
@@ -231,6 +235,7 @@ Hamilton Cove,monthly_rent,19,0
 Hamilton Cove,rent_is_range,19,0
 Hamilton Cove,rent_basis,19,0
 Hamilton Cove,in_main_model,19,0
+Hamilton Cove,main_model_reason,19,19
 Hamilton Cove,bedrooms_raw,19,0
 Hamilton Cove,bedrooms,19,0
 Hamilton Cove,bedrooms_label,19,0
@@ -284,6 +289,7 @@ Harbor 1500,monthly_rent,9,0
 Harbor 1500,rent_is_range,9,0
 Harbor 1500,rent_basis,9,0
 Harbor 1500,in_main_model,9,0
+Harbor 1500,main_model_reason,9,9
 Harbor 1500,bedrooms_raw,9,0
 Harbor 1500,bedrooms,9,0
 Harbor 1500,bedrooms_label,9,0
@@ -337,6 +343,7 @@ Hearthstone,monthly_rent,10,0
 Hearthstone,rent_is_range,10,0
 Hearthstone,rent_basis,10,0
 Hearthstone,in_main_model,10,0
+Hearthstone,main_model_reason,10,10
 Hearthstone,bedrooms_raw,10,0
 Hearthstone,bedrooms,10,0
 Hearthstone,bedrooms_label,10,0
@@ -390,6 +397,7 @@ Hoboken Point,monthly_rent,8,0
 Hoboken Point,rent_is_range,8,0
 Hoboken Point,rent_basis,8,0
 Hoboken Point,in_main_model,8,0
+Hoboken Point,main_model_reason,8,8
 Hoboken Point,bedrooms_raw,8,0
 Hoboken Point,bedrooms,8,0
 Hoboken Point,bedrooms_label,8,0
@@ -443,6 +451,7 @@ NYBits,monthly_rent,418,0
 NYBits,rent_is_range,418,0
 NYBits,rent_basis,418,0
 NYBits,in_main_model,418,0
+NYBits,main_model_reason,418,418
 NYBits,bedrooms_raw,418,0
 NYBits,bedrooms,418,0
 NYBits,bedrooms_label,418,0
@@ -496,6 +505,7 @@ Oliver on the Hudson,monthly_rent,18,0
 Oliver on the Hudson,rent_is_range,18,0
 Oliver on the Hudson,rent_basis,18,0
 Oliver on the Hudson,in_main_model,18,0
+Oliver on the Hudson,main_model_reason,18,0
 Oliver on the Hudson,bedrooms_raw,18,0
 Oliver on the Hudson,bedrooms,18,0
 Oliver on the Hudson,bedrooms_label,18,0
@@ -549,6 +559,7 @@ Silver Lake Apartments,monthly_rent,6,0
 Silver Lake Apartments,rent_is_range,6,0
 Silver Lake Apartments,rent_basis,6,0
 Silver Lake Apartments,in_main_model,6,0
+Silver Lake Apartments,main_model_reason,6,0
 Silver Lake Apartments,bedrooms_raw,6,0
 Silver Lake Apartments,bedrooms,6,0
 Silver Lake Apartments,bedrooms_label,6,0
@@ -602,6 +613,7 @@ The Arabella,monthly_rent,12,0
 The Arabella,rent_is_range,12,0
 The Arabella,rent_basis,12,0
 The Arabella,in_main_model,12,0
+The Arabella,main_model_reason,12,0
 The Arabella,bedrooms_raw,12,0
 The Arabella,bedrooms,12,0
 The Arabella,bedrooms_label,12,0
@@ -655,6 +667,7 @@ The Biltmore,monthly_rent,6,0
 The Biltmore,rent_is_range,6,0
 The Biltmore,rent_basis,6,0
 The Biltmore,in_main_model,6,0
+The Biltmore,main_model_reason,6,6
 The Biltmore,bedrooms_raw,6,0
 The Biltmore,bedrooms,6,0
 The Biltmore,bedrooms_label,6,0
@@ -708,6 +721,7 @@ The Juliana,monthly_rent,6,0
 The Juliana,rent_is_range,6,0
 The Juliana,rent_basis,6,0
 The Juliana,in_main_model,6,0
+The Juliana,main_model_reason,6,6
 The Juliana,bedrooms_raw,6,0
 The Juliana,bedrooms,6,0
 The Juliana,bedrooms_label,6,0
@@ -761,6 +775,7 @@ The Roxy,monthly_rent,1,0
 The Roxy,rent_is_range,1,0
 The Roxy,rent_basis,1,0
 The Roxy,in_main_model,1,0
+The Roxy,main_model_reason,1,1
 The Roxy,bedrooms_raw,1,0
 The Roxy,bedrooms,1,0
 The Roxy,bedrooms_label,1,0
@@ -814,6 +829,7 @@ Willoughby,monthly_rent,8,0
 Willoughby,rent_is_range,8,0
 Willoughby,rent_basis,8,0
 Willoughby,in_main_model,8,0
+Willoughby,main_model_reason,8,8
 Willoughby,bedrooms_raw,8,0
 Willoughby,bedrooms,8,0
 Willoughby,bedrooms_label,8,0

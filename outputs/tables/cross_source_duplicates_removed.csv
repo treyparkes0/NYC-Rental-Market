@@ -103,3 +103,32 @@ firstmover-5212361,nybits-316-MN,305 East 86th Street,305 e 86th st,1.0,Manhatta
 ,nybits-nj-10,40 Newport Parkway,40 newport pkwy,0.0,Jersey City,Downtown Jersey City,,3113.0,31.0,within_nybits_nj,nybits-nj-14,3144.0
 ,nybits-nj-10,40 Newport Parkway,40 newport pkwy,0.0,Jersey City,Downtown Jersey City,,3113.0,31.0,within_nybits_nj,nybits-nj-15,3144.0
 firstmover-5212051,nybits-nj-5,55 River Drive South,55 river dr s,0.0,Jersey City,Newport,2918.0,2965.0,47.0,firstmover_match,firstmover-5212051,2918.0
+,firstmover-5194667,550 552 Kennedy Boulevard,550 552 kennedy blvd,2.0,Bayonne,Bayonne,,2000.0,0.0,exact_duplicate_same_unit,firstmover-5194668,2000.0
+,firstmover-5195830,155 West 68th Street,155 w 68th st,0.0,Manhattan,Lincoln Square,,4950.0,0.0,exact_duplicate_same_unit,firstmover-5186744,4950.0
+,firstmover-5195118,75 2nd Avenue,75 2nd ave,4.0,Manhattan,East Village,,8350.0,0.0,exact_duplicate_same_unit,firstmover-5198501,8350.0
+,firstmover-5199456,515 West 46th Street,515 w 46th st,2.0,Manhattan,Hell's Kitchen,,3950.0,0.0,exact_duplicate_same_unit,firstmover-5200077,3950.0
+,firstmover-5197235,2106 Arthur Avenue,2106 arthur ave,3.0,Bronx,East Tremont,,2950.0,0.0,exact_duplicate_same_unit,firstmover-5202335,2950.0
+,firstmover-5196386,355 South End Avenue,355 s end ave,1.0,Manhattan,Battery Park City,,5165.0,0.0,exact_duplicate_same_unit,firstmover-5204091,5165.0
+,firstmover-5199493,355 South End Avenue,355 s end ave,1.0,Manhattan,Battery Park City,,5225.0,0.0,exact_duplicate_same_unit,firstmover-5204092,5225.0
+,firstmover-5197223,355 South End Avenue,355 s end ave,0.0,Manhattan,Battery Park City,,4265.0,0.0,exact_duplicate_same_unit,firstmover-5204095,4265.0
+,firstmover-5199492,375 South End Avenue,375 s end ave,0.0,Manhattan,Battery Park City,,4815.0,0.0,exact_duplicate_same_unit,firstmover-5204070,4815.0
+,firstmover-5194641,117 Highland Place,117 highland pl,1.0,Brooklyn,Cypress Hills,,2650.0,0.0,exact_duplicate_same_unit,firstmover-5205931,2650.0
+,firstmover-5199353,252 South Street,252 s st,1.0,Manhattan,Two Bridges,,5300.0,0.0,exact_duplicate_same_unit,firstmover-5204665,5300.0
+,firstmover-5194637,802 Park Place,802 park pl,1.0,Brooklyn,Crown Heights,,2800.0,0.0,exact_duplicate_same_unit,firstmover-5206295,2800.0
+,firstmover-5195832,43-49 Van Wagenen Avenue,43 49 van wagenen ave,1.0,Jersey City,McGinley Square,,2350.0,0.0,exact_duplicate_same_unit,firstmover-5206491,2350.0
+,firstmover-5206748,306 East 91st Street,306 e 91st st,1.0,Manhattan,Yorkville,,3800.0,0.0,exact_duplicate_same_unit,firstmover-5207027,3800.0
+,firstmover-5195182,503 4th Avenue,503 4th ave,2.0,Brooklyn,Park Slope,,9995.0,0.0,exact_duplicate_same_unit,firstmover-5207251,9995.0
+,firstmover-5193777,139 16th Street,139 16th st,1.0,Brooklyn,Park Slope,,3600.0,0.0,exact_duplicate_same_unit,firstmover-5207422,3600.0
+,firstmover-5203716,63-11 Queens Boulevard,63 11 queens blvd,1.0,Queens,Woodside,,2800.0,0.0,exact_duplicate_same_unit,firstmover-5207817,2800.0
+,firstmover-5208292,135 West 31st Street,135 w 31st st,2.0,Bayonne,Bayonne,,2200.0,0.0,exact_duplicate_same_unit,firstmover-5208293,2200.0
+,firstmover-5205725,270 Clarkson Avenue,270 clarkson ave,0.0,Brooklyn,Flatbush,,2200.0,0.0,exact_duplicate_same_unit,firstmover-5208429,2200.0
+,firstmover-5208144,7101 River Road,7101 river rd,2.0,North Bergen,North Bergen,,4700.0,0.0,exact_duplicate_same_unit,firstmover-5208449,4700.0
+,firstmover-5195304,23 Charlotte Street,23 charlotte st,2.0,Queens,Ridgewood,,4700.0,0.0,exact_duplicate_same_unit,firstmover-5208499,4700.0
+,firstmover-5201415,960 Franklin Avenue,960 franklin ave,2.0,Brooklyn,Crown Heights,,5200.0,0.0,exact_duplicate_same_unit,firstmover-5209836,5200.0
+,firstmover-5204255,87 Commercial Street,87 commercial st,0.0,Brooklyn,Greenpoint,,3550.0,0.0,exact_duplicate_same_unit,firstmover-5209973,3550.0
+,firstmover-5200716,42-20 27th Street,42 20 27th st,2.0,Queens,Hunters Point,,6548.0,0.0,exact_duplicate_same_unit,firstmover-5210065,6548.0
+,firstmover-5202554,675 Walton Avenue,675 walton ave,2.0,Bronx,Concourse,,3000.0,0.0,exact_duplicate_same_unit,firstmover-5210212,3000.0
+,firstmover-5197729,25-31 27th Street,25 31 27th st,2.0,Queens,Astoria,,4900.0,0.0,exact_duplicate_same_unit,firstmover-5209604,4900.0
+,firstmover-5206341,12-32 31st Drive,12 32 31st dr,3.0,Queens,Astoria,,3800.0,0.0,exact_duplicate_same_unit,firstmover-5211026,3800.0
+,firstmover-5204885,20 Jewett Avenue,20 jewett ave,3.0,Jersey City,McGinley Square,,3200.0,0.0,exact_duplicate_same_unit,firstmover-5211171,3200.0
+,firstmover-5211274,72 Vroom Street,72 vroom st,2.0,Jersey City,McGinley Square,,3632.0,0.0,exact_duplicate_same_unit,firstmover-5211655,3632.0
