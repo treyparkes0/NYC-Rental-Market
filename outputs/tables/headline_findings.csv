@@ -1,0 +1,6 @@
+finding,number,source_table,source_row_or_cell
+"A comparable 1-bedroom in Jersey City rents about 38.8 percent ($1,882 a month) less than Manhattan, 95% CI -41.4 to -36.1 percent.",-38.8,outputs/tables/decision_table.csv,area=Jersey City; bedroom_name=1BR; adjusted_percent
+"Brooklyn's 1-bedroom median is $3,300 versus Manhattan's $4,845, which is $18,540 a year at the medians (n=1676).",18540.0,outputs/tables/decision_table.csv,area=Brooklyn; bedroom_name=1BR; annual_savings_vs_manhattan
+"Among High-confidence sized 1-bedrooms, Queens provides 250.3 square feet per $1,000 of rent, against 129.4 in Manhattan, at median sizes of 700 and 706 square feet.",250.3,outputs/tables/phase5_value_ranking_1br.csv,area=Queens; median_sqft_per_1000
+"Scraped listings rent about 22.8 percent more than FirstMover listings after area, bedrooms, and bathrooms are held constant, 95% CI 18.4 to 27.3 percent.",22.8,outputs/tables/phase4_percent_effects.csv,label=scrape; percent
+"The High-confidence 1-bedroom markets under $3,000 are Queens, median $2,750 (n=866), and the Bronx, median $2,572.50 (n=174).",2750.0,outputs/tables/phase5_budget_tiers_1br.csv,"budget_tier=Under $3,000; area=Queens; median_rent"
