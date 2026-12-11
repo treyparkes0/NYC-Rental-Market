@@ -1,0 +1,14 @@
+area,area_rows,buildings,top_building_id,top_building_rows,top_building_share,top_building_source,dominates_25pct
+Manhattan,5059,2806,180 pearl st,30,0.0059,import,no
+Brooklyn,4998,2625,123 linden blvd,61,0.0122,import,no
+Queens,2222,1280,11 14 35th ave,20,0.009,import,no
+Bronx,479,195,261 grand concourse,55,0.1148,import,no
+Staten Island,20,17,5 bay st,4,0.2,import,no
+Jersey City,1009,490,615 pavonia,44,0.0436,import,no
+Hoboken,103,88,the juliana,6,0.0583,scrape,no
+Weehawken,77,23,hamilton cove,19,0.2468,scrape,no
+Union City,73,58,147 36th st,3,0.0411,import,no
+West New York,112,70,28 ave at port imperial,11,0.0982,import,no
+North Bergen,62,53,8601 bergenline ave,4,0.0645,import,no
+Bayonne,128,84,130 ave f,13,0.1016,import,no
+Fort Lee,14,12,2464 lemoine ave,3,0.2143,import,no

@@ -1,0 +1,11 @@
+rank,building_id,property_name,address,area,source_type,rows,share_of_sample
+1,123 linden blvd,,123 Linden Boulevard,Brooklyn,import,61,0.0042
+2,2840 atlantic ave,,2840 Atlantic Avenue,Brooklyn,import,58,0.004
+3,261 grand concourse,,261 Grand Concourse,Bronx,import,55,0.0038
+4,40 bruckner blvd,,40 Bruckner Boulevard,Bronx,import,46,0.0032
+5,615 pavonia,,615 Pavonia,Jersey City,import,44,0.0031
+6,20 rockwell pl,,20 Rockwell Place,Brooklyn,import,42,0.0029
+7,55 orchard st,,55 Orchard Street,Jersey City,import,38,0.0026
+8,1634 flatbush ave,,1634 Flatbush Avenue,Brooklyn,import,37,0.0026
+9,74 saint marks pl,,74 Saint Marks Place,Brooklyn,import,35,0.0024
+10,733 lincoln pl,,733 Lincoln Place,Brooklyn,import,33,0.0023
