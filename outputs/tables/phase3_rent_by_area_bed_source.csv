@@ -1,0 +1,118 @@
+area,bedrooms_label,bedroom_name,source_type,source_label,n,median_rent,p25_rent,p75_rent,iqr_rent,cell_note
+Manhattan,Studio,Studio,combined,combined,1209,3750.0,3050.0,4395.0,1345.0,ok
+Manhattan,Studio,Studio,import,FirstMover,1143,3700.0,3000.0,4350.0,1350.0,ok
+Manhattan,Studio,Studio,scrape,scraped,66,4261.5,3852.5,4532.75,680.25,ok
+Manhattan,1,1BR,combined,combined,2126,4845.0,3695.0,5800.0,2105.0,ok
+Manhattan,1,1BR,import,FirstMover,1967,4778.0,3600.0,5800.0,2200.0,ok
+Manhattan,1,1BR,scrape,scraped,159,5300.0,4817.5,6151.5,1334.0,ok
+Manhattan,2,2BR,combined,combined,1269,6000.0,4495.0,8000.0,3505.0,ok
+Manhattan,2,2BR,import,FirstMover,1214,5900.0,4400.0,8000.0,3600.0,ok
+Manhattan,2,2BR,scrape,scraped,55,7600.0,6776.0,9622.0,2846.0,ok
+Brooklyn,Studio,Studio,combined,combined,676,2995.0,2522.5,3613.25,1090.75,ok
+Brooklyn,Studio,Studio,import,FirstMover,663,2995.0,2500.0,3599.0,1099.0,ok
+Brooklyn,Studio,Studio,scrape,scraped,13,3895.0,3702.0,4205.0,503.0,descriptive only (n under 30)
+Brooklyn,1,1BR,combined,combined,1676,3300.0,2699.0,4200.0,1501.0,ok
+Brooklyn,1,1BR,import,FirstMover,1654,3300.0,2695.25,4172.5,1477.25,ok
+Brooklyn,1,1BR,scrape,scraped,22,5011.5,4250.0,6081.25,1831.25,descriptive only (n under 30)
+Brooklyn,2,2BR,combined,combined,1805,3895.0,3200.0,5189.0,1989.0,ok
+Brooklyn,2,2BR,import,FirstMover,1801,3880.0,3200.0,5189.0,1989.0,ok
+Brooklyn,2,2BR,scrape,scraped,4,5177.0,4392.0,6204.5,1812.5,descriptive only (n under 30)
+Queens,Studio,Studio,combined,combined,327,2350.0,1950.0,3347.0,1397.0,ok
+Queens,Studio,Studio,import,FirstMover,305,2300.0,1950.0,3200.0,1250.0,ok
+Queens,Studio,Studio,scrape,scraped,22,3584.0,3584.0,3754.0,170.0,descriptive only (n under 30)
+Queens,1,1BR,combined,combined,866,2750.0,2400.0,3500.0,1100.0,ok
+Queens,1,1BR,import,FirstMover,820,2700.0,2400.0,3400.0,1000.0,ok
+Queens,1,1BR,scrape,scraped,46,4282.75,3855.25,4508.25,653.0,ok
+Queens,2,2BR,combined,combined,733,3500.0,2999.0,4499.0,1500.0,ok
+Queens,2,2BR,import,FirstMover,700,3450.0,2995.0,4306.25,1311.25,ok
+Queens,2,2BR,scrape,scraped,33,5900.0,4752.0,6382.0,1630.0,ok
+Bronx,Studio,Studio,combined,combined,65,2406.0,1975.0,2800.0,825.0,ok
+Bronx,Studio,Studio,import,FirstMover,65,2406.0,1975.0,2800.0,825.0,ok
+Bronx,Studio,Studio,scrape,scraped,0,,,,,no rows
+Bronx,1,1BR,combined,combined,174,2572.5,2099.25,3208.75,1109.5,ok
+Bronx,1,1BR,import,FirstMover,170,2502.0,2099.0,3168.75,1069.75,ok
+Bronx,1,1BR,scrape,scraped,4,3180.0,2995.0,3372.5,377.5,descriptive only (n under 30)
+Bronx,2,2BR,combined,combined,190,3200.0,2850.0,3689.25,839.25,ok
+Bronx,2,2BR,import,FirstMover,187,3200.0,2850.0,3612.0,762.0,ok
+Bronx,2,2BR,scrape,scraped,3,4195.0,4195.0,4497.5,302.5,descriptive only (n under 30)
+Staten Island,Studio,Studio,combined,combined,2,2217.0,1908.0,2526.0,618.0,descriptive only (n under 30)
+Staten Island,Studio,Studio,import,FirstMover,2,2217.0,1908.0,2526.0,618.0,descriptive only (n under 30)
+Staten Island,Studio,Studio,scrape,scraped,0,,,,,no rows
+Staten Island,1,1BR,combined,combined,6,1900.0,1725.0,3031.25,1306.25,descriptive only (n under 30)
+Staten Island,1,1BR,import,FirstMover,6,1900.0,1725.0,3031.25,1306.25,descriptive only (n under 30)
+Staten Island,1,1BR,scrape,scraped,0,,,,,no rows
+Staten Island,2,2BR,combined,combined,7,2800.0,2375.0,2925.0,550.0,descriptive only (n under 30)
+Staten Island,2,2BR,import,FirstMover,7,2800.0,2375.0,2925.0,550.0,descriptive only (n under 30)
+Staten Island,2,2BR,scrape,scraped,0,,,,,no rows
+Jersey City,Studio,Studio,combined,combined,181,2785.0,2350.0,3095.0,745.0,ok
+Jersey City,Studio,Studio,import,FirstMover,167,2700.0,2271.0,3079.0,808.0,ok
+Jersey City,Studio,Studio,scrape,scraped,14,3037.0,2873.5,3116.75,243.25,descriptive only (n under 30)
+Jersey City,1,1BR,combined,combined,377,3216.0,2421.0,3800.0,1379.0,ok
+Jersey City,1,1BR,import,FirstMover,374,3217.5,2421.0,3800.0,1379.0,ok
+Jersey City,1,1BR,scrape,scraped,3,3216.0,3172.0,3219.5,47.5,descriptive only (n under 30)
+Jersey City,2,2BR,combined,combined,315,3500.0,2300.0,5143.5,2843.5,ok
+Jersey City,2,2BR,import,FirstMover,315,3500.0,2300.0,5143.5,2843.5,ok
+Jersey City,2,2BR,scrape,scraped,0,,,,,no rows
+Hoboken,Studio,Studio,combined,combined,7,2800.0,2375.0,6000.0,3625.0,descriptive only (n under 30)
+Hoboken,Studio,Studio,import,FirstMover,7,2800.0,2375.0,6000.0,3625.0,descriptive only (n under 30)
+Hoboken,Studio,Studio,scrape,scraped,0,,,,,no rows
+Hoboken,1,1BR,combined,combined,49,3300.0,2900.0,3724.14,824.14,ok
+Hoboken,1,1BR,import,FirstMover,45,3250.0,2895.0,3600.0,705.0,ok
+Hoboken,1,1BR,scrape,scraped,4,3745.14,3722.89,3819.64,96.75,descriptive only (n under 30)
+Hoboken,2,2BR,combined,combined,40,4645.5,4137.5,4832.53,695.03,ok
+Hoboken,2,2BR,import,FirstMover,38,4579.0,4012.5,4808.25,795.75,ok
+Hoboken,2,2BR,scrape,scraped,2,4849.14,4825.14,4873.14,48.0,descriptive only (n under 30)
+Weehawken,Studio,Studio,combined,combined,15,3424.0,3175.0,3453.0,278.0,descriptive only (n under 30)
+Weehawken,Studio,Studio,import,FirstMover,7,3155.0,3125.0,3315.5,190.5,descriptive only (n under 30)
+Weehawken,Studio,Studio,scrape,scraped,8,3433.0,3384.38,3510.0,125.62,descriptive only (n under 30)
+Weehawken,1,1BR,combined,combined,39,4094.5,3690.75,4404.0,713.25,ok
+Weehawken,1,1BR,import,FirstMover,22,3767.5,2268.0,3922.5,1654.5,descriptive only (n under 30)
+Weehawken,1,1BR,scrape,scraped,17,4408.0,4130.0,4936.0,806.0,descriptive only (n under 30)
+Weehawken,2,2BR,combined,combined,21,5300.0,3100.0,6560.0,3460.0,descriptive only (n under 30)
+Weehawken,2,2BR,import,FirstMover,11,3100.0,2675.0,5280.0,2605.0,descriptive only (n under 30)
+Weehawken,2,2BR,scrape,scraped,10,6126.25,5438.0,6653.0,1215.0,descriptive only (n under 30)
+Union City,Studio,Studio,combined,combined,7,1695.0,1300.0,1712.5,412.5,descriptive only (n under 30)
+Union City,Studio,Studio,import,FirstMover,7,1695.0,1300.0,1712.5,412.5,descriptive only (n under 30)
+Union City,Studio,Studio,scrape,scraped,0,,,,,no rows
+Union City,1,1BR,combined,combined,31,1800.0,1662.5,2362.5,700.0,ok
+Union City,1,1BR,import,FirstMover,31,1800.0,1662.5,2362.5,700.0,ok
+Union City,1,1BR,scrape,scraped,0,,,,,no rows
+Union City,2,2BR,combined,combined,19,2600.0,1872.5,3037.5,1165.0,descriptive only (n under 30)
+Union City,2,2BR,import,FirstMover,19,2600.0,1872.5,3037.5,1165.0,descriptive only (n under 30)
+Union City,2,2BR,scrape,scraped,0,,,,,no rows
+West New York,Studio,Studio,combined,combined,7,3680.0,2700.0,5850.0,3150.0,descriptive only (n under 30)
+West New York,Studio,Studio,import,FirstMover,7,3680.0,2700.0,5850.0,3150.0,descriptive only (n under 30)
+West New York,Studio,Studio,scrape,scraped,0,,,,,no rows
+West New York,1,1BR,combined,combined,50,2250.0,1808.75,3237.25,1428.5,ok
+West New York,1,1BR,import,FirstMover,50,2250.0,1808.75,3237.25,1428.5,ok
+West New York,1,1BR,scrape,scraped,0,,,,,no rows
+West New York,2,2BR,combined,combined,41,3763.0,2350.0,4811.0,2461.0,ok
+West New York,2,2BR,import,FirstMover,41,3763.0,2350.0,4811.0,2461.0,ok
+West New York,2,2BR,scrape,scraped,0,,,,,no rows
+North Bergen,Studio,Studio,combined,combined,6,2500.0,1975.0,4075.0,2100.0,descriptive only (n under 30)
+North Bergen,Studio,Studio,import,FirstMover,6,2500.0,1975.0,4075.0,2100.0,descriptive only (n under 30)
+North Bergen,Studio,Studio,scrape,scraped,0,,,,,no rows
+North Bergen,1,1BR,combined,combined,26,2512.5,1962.5,2800.0,837.5,descriptive only (n under 30)
+North Bergen,1,1BR,import,FirstMover,26,2512.5,1962.5,2800.0,837.5,descriptive only (n under 30)
+North Bergen,1,1BR,scrape,scraped,0,,,,,no rows
+North Bergen,2,2BR,combined,combined,19,2900.0,2300.0,3699.5,1399.5,descriptive only (n under 30)
+North Bergen,2,2BR,import,FirstMover,19,2900.0,2300.0,3699.5,1399.5,descriptive only (n under 30)
+North Bergen,2,2BR,scrape,scraped,0,,,,,no rows
+Bayonne,Studio,Studio,combined,combined,6,2100.0,1824.25,2183.75,359.5,descriptive only (n under 30)
+Bayonne,Studio,Studio,import,FirstMover,6,2100.0,1824.25,2183.75,359.5,descriptive only (n under 30)
+Bayonne,Studio,Studio,scrape,scraped,0,,,,,no rows
+Bayonne,1,1BR,combined,combined,34,2044.5,1700.0,2387.5,687.5,ok
+Bayonne,1,1BR,import,FirstMover,34,2044.5,1700.0,2387.5,687.5,ok
+Bayonne,1,1BR,scrape,scraped,0,,,,,no rows
+Bayonne,2,2BR,combined,combined,59,2300.0,2025.0,2732.0,707.0,ok
+Bayonne,2,2BR,import,FirstMover,59,2300.0,2025.0,2732.0,707.0,ok
+Bayonne,2,2BR,scrape,scraped,0,,,,,no rows
+Fort Lee,Studio,Studio,combined,combined,1,2450.0,2450.0,2450.0,0.0,descriptive only (n under 30)
+Fort Lee,Studio,Studio,import,FirstMover,1,2450.0,2450.0,2450.0,0.0,descriptive only (n under 30)
+Fort Lee,Studio,Studio,scrape,scraped,0,,,,,no rows
+Fort Lee,1,1BR,combined,combined,6,2450.0,2262.5,2750.0,487.5,descriptive only (n under 30)
+Fort Lee,1,1BR,import,FirstMover,6,2450.0,2262.5,2750.0,487.5,descriptive only (n under 30)
+Fort Lee,1,1BR,scrape,scraped,0,,,,,no rows
+Fort Lee,2,2BR,combined,combined,4,2625.0,2412.5,3000.0,587.5,descriptive only (n under 30)
+Fort Lee,2,2BR,import,FirstMover,4,2625.0,2412.5,3000.0,587.5,descriptive only (n under 30)
+Fort Lee,2,2BR,scrape,scraped,0,,,,,no rows
