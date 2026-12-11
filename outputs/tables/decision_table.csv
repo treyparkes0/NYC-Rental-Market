@@ -1,0 +1,40 @@
+area,bedrooms_label,bedroom_name,n,confidence,median_rent,rent_per_sqft,rent_per_sqft_n,adjusted_percent,adjusted_percent_ci_low,adjusted_percent_ci_high,adjusted_monthly_dollars,adjusted_dollars_ci_low,adjusted_dollars_ci_high,regression_note,monthly_median_savings,annual_savings_vs_manhattan
+Manhattan,Studio,Studio,1209,High,3750.0,8.25,273,0.0,,,0.0,,,Manhattan baseline,0.0,0.0
+Brooklyn,Studio,Studio,676,High,2995.0,6.78,77,-27.5,-29.2,-25.8,-1032.0,-1095.0,-967.0,area coefficient from the main model,755.0,9060.0
+Queens,Studio,Studio,327,High,2350.0,4.42,69,-36.3,-38.1,-34.5,-1362.0,-1428.0,-1295.0,area coefficient from the main model,1400.0,16800.0
+Bronx,Studio,Studio,65,Medium,2406.0,3.91,3,-44.0,-46.5,-41.5,-1652.0,-1744.0,-1555.0,area coefficient from the main model,1344.0,16128.0
+Staten Island,Studio,Studio,2,Low,2217.0,,0,-47.6,-52.7,-42.0,-1785.0,-1976.0,-1574.0,pooled coefficient for Staten Island and Fort Lee; not an estimate for this area alone,1533.0,18396.0
+Jersey City,Studio,Studio,181,High,2785.0,5.81,120,-38.8,-41.4,-36.1,-1457.0,-1554.0,-1354.0,area coefficient from the main model,965.0,11580.0
+Hoboken,Studio,Studio,7,Low,2800.0,,0,-25.7,-29.8,-21.4,-964.0,-1118.0,-803.0,area coefficient from the main model,950.0,11400.0
+Weehawken,Studio,Studio,15,Low,3424.0,6.64,15,-27.5,-33.4,-21.2,-1033.0,-1252.0,-794.0,area coefficient from the main model,326.0,3912.0
+Union City,Studio,Studio,7,Low,1695.0,3.24,4,-56.6,-58.9,-54.2,-2125.0,-2210.0,-2034.0,area coefficient from the main model,2055.0,24660.0
+West New York,Studio,Studio,7,Low,3680.0,4.74,3,-42.5,-48.5,-35.9,-1595.0,-1818.0,-1347.0,area coefficient from the main model,70.0,840.0
+North Bergen,Studio,Studio,6,Low,2500.0,3.91,3,-45.5,-50.5,-40.0,-1706.0,-1892.0,-1501.0,area coefficient from the main model,1250.0,15000.0
+Bayonne,Studio,Studio,6,Low,2100.0,2.19,1,-56.9,-59.4,-54.1,-2132.0,-2228.0,-2030.0,area coefficient from the main model,1650.0,19800.0
+Fort Lee,Studio,Studio,1,Low,2450.0,3.79,1,-47.6,-52.7,-42.0,-1785.0,-1976.0,-1574.0,pooled coefficient for Staten Island and Fort Lee; not an estimate for this area alone,1300.0,15600.0
+Manhattan,1,1BR,2126,High,4845.0,7.73,589,0.0,,,0.0,,,Manhattan baseline,0.0,0.0
+Brooklyn,1,1BR,1676,High,3300.0,5.38,301,-27.5,-29.2,-25.8,-1333.0,-1415.0,-1249.0,area coefficient from the main model,1545.0,18540.0
+Queens,1,1BR,866,High,2750.0,4.0,248,-36.3,-38.1,-34.5,-1760.0,-1845.0,-1673.0,area coefficient from the main model,2095.0,25140.0
+Bronx,1,1BR,174,High,2572.5,3.83,23,-44.0,-46.5,-41.5,-2134.0,-2253.0,-2009.0,area coefficient from the main model,2272.5,27270.0
+Staten Island,1,1BR,6,Low,1900.0,2.47,2,-47.6,-52.7,-42.0,-2306.0,-2553.0,-2033.0,pooled coefficient for Staten Island and Fort Lee; not an estimate for this area alone,2945.0,35340.0
+Jersey City,1,1BR,377,High,3216.0,4.62,271,-38.8,-41.4,-36.1,-1882.0,-2008.0,-1750.0,area coefficient from the main model,1629.0,19548.0
+Hoboken,1,1BR,49,Medium,3300.0,4.89,27,-25.7,-29.8,-21.4,-1246.0,-1444.0,-1037.0,area coefficient from the main model,1545.0,18540.0
+Weehawken,1,1BR,39,Medium,4094.5,5.46,36,-27.5,-33.4,-21.2,-1334.0,-1618.0,-1026.0,area coefficient from the main model,750.5,9006.0
+Union City,1,1BR,31,Medium,1800.0,3.03,20,-56.6,-58.9,-54.2,-2745.0,-2855.0,-2628.0,area coefficient from the main model,3045.0,36540.0
+West New York,1,1BR,50,Medium,2250.0,3.69,38,-42.5,-48.5,-35.9,-2061.0,-2349.0,-1740.0,area coefficient from the main model,2595.0,31140.0
+North Bergen,1,1BR,26,Low,2512.5,3.12,20,-45.5,-50.5,-40.0,-2204.0,-2445.0,-1939.0,area coefficient from the main model,2332.5,27990.0
+Bayonne,1,1BR,34,Medium,2044.5,2.62,15,-56.9,-59.4,-54.1,-2755.0,-2879.0,-2623.0,area coefficient from the main model,2800.5,33606.0
+Fort Lee,1,1BR,6,Low,2450.0,3.33,5,-47.6,-52.7,-42.0,-2306.0,-2553.0,-2033.0,pooled coefficient for Staten Island and Fort Lee; not an estimate for this area alone,2395.0,28740.0
+Manhattan,2,2BR,1269,High,6000.0,7.51,370,0.0,,,0.0,,,Manhattan baseline,0.0,0.0
+Brooklyn,2,2BR,1805,High,3895.0,4.49,326,-27.5,-29.2,-25.8,-1651.0,-1752.0,-1547.0,area coefficient from the main model,2105.0,25260.0
+Queens,2,2BR,733,High,3500.0,3.8,222,-36.3,-38.1,-34.5,-2180.0,-2285.0,-2072.0,area coefficient from the main model,2500.0,30000.0
+Bronx,2,2BR,190,High,3200.0,3.95,23,-44.0,-46.5,-41.5,-2643.0,-2790.0,-2488.0,area coefficient from the main model,2800.0,33600.0
+Staten Island,2,2BR,7,Low,2800.0,2.43,2,-47.6,-52.7,-42.0,-2856.0,-3162.0,-2518.0,pooled coefficient for Staten Island and Fort Lee; not an estimate for this area alone,3200.0,38400.0
+Jersey City,2,2BR,315,High,3500.0,3.92,228,-38.8,-41.4,-36.1,-2331.0,-2487.0,-2167.0,area coefficient from the main model,2500.0,30000.0
+Hoboken,2,2BR,40,Medium,4645.5,4.38,27,-25.7,-29.8,-21.4,-1543.0,-1788.0,-1284.0,area coefficient from the main model,1354.5,16254.0
+Weehawken,2,2BR,21,Low,5300.0,4.73,20,-27.5,-33.4,-21.2,-1652.0,-2004.0,-1271.0,area coefficient from the main model,700.0,8400.0
+Union City,2,2BR,19,Low,2600.0,2.74,9,-56.6,-58.9,-54.2,-3399.0,-3536.0,-3254.0,area coefficient from the main model,3400.0,40800.0
+West New York,2,2BR,41,Medium,3763.0,3.62,33,-42.5,-48.5,-35.9,-2552.0,-2909.0,-2155.0,area coefficient from the main model,2237.0,26844.0
+North Bergen,2,2BR,19,Low,2900.0,3.01,10,-45.5,-50.5,-40.0,-2729.0,-3028.0,-2401.0,area coefficient from the main model,3100.0,37200.0
+Bayonne,2,2BR,59,Medium,2300.0,2.73,30,-56.9,-59.4,-54.1,-3412.0,-3565.0,-3248.0,area coefficient from the main model,3700.0,44400.0
+Fort Lee,2,2BR,4,Low,2625.0,2.83,3,-47.6,-52.7,-42.0,-2856.0,-3162.0,-2518.0,pooled coefficient for Staten Island and Fort Lee; not an estimate for this area alone,3375.0,40500.0
