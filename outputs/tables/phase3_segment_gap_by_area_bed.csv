@@ -1,0 +1,40 @@
+area,bedrooms_label,bedroom_name,n_scrape,median_scrape,n_import,median_import,gap_scrape_minus_import,gap_pct_of_import,cell_note
+Manhattan,Studio,Studio,66,4261.5,1143,3700.0,561.5,15.2,ok
+Manhattan,1,1BR,159,5300.0,1967,4778.0,522.0,10.9,ok
+Manhattan,2,2BR,55,7600.0,1214,5900.0,1700.0,28.8,ok
+Brooklyn,Studio,Studio,13,3895.0,663,2995.0,900.0,30.1,descriptive only (n under 30)
+Brooklyn,1,1BR,22,5011.5,1654,3300.0,1711.5,51.9,descriptive only (n under 30)
+Brooklyn,2,2BR,4,5177.0,1801,3880.0,1297.0,33.4,descriptive only (n under 30)
+Queens,Studio,Studio,22,3584.0,305,2300.0,1284.0,55.8,descriptive only (n under 30)
+Queens,1,1BR,46,4282.75,820,2700.0,1582.75,58.6,ok
+Queens,2,2BR,33,5900.0,700,3450.0,2450.0,71.0,ok
+Bronx,Studio,Studio,0,,65,2406.0,,,one source missing
+Bronx,1,1BR,4,3180.0,170,2502.0,678.0,27.1,descriptive only (n under 30)
+Bronx,2,2BR,3,4195.0,187,3200.0,995.0,31.1,descriptive only (n under 30)
+Staten Island,Studio,Studio,0,,2,2217.0,,,one source missing
+Staten Island,1,1BR,0,,6,1900.0,,,one source missing
+Staten Island,2,2BR,0,,7,2800.0,,,one source missing
+Jersey City,Studio,Studio,14,3037.0,167,2700.0,337.0,12.5,descriptive only (n under 30)
+Jersey City,1,1BR,3,3216.0,374,3217.5,-1.5,-0.0,descriptive only (n under 30)
+Jersey City,2,2BR,0,,315,3500.0,,,one source missing
+Hoboken,Studio,Studio,0,,7,2800.0,,,one source missing
+Hoboken,1,1BR,4,3745.14,45,3250.0,495.14,15.2,descriptive only (n under 30)
+Hoboken,2,2BR,2,4849.14,38,4579.0,270.14,5.9,descriptive only (n under 30)
+Weehawken,Studio,Studio,8,3433.0,7,3155.0,278.0,8.8,descriptive only (n under 30)
+Weehawken,1,1BR,17,4408.0,22,3767.5,640.5,17.0,descriptive only (n under 30)
+Weehawken,2,2BR,10,6126.25,11,3100.0,3026.25,97.6,descriptive only (n under 30)
+Union City,Studio,Studio,0,,7,1695.0,,,one source missing
+Union City,1,1BR,0,,31,1800.0,,,one source missing
+Union City,2,2BR,0,,19,2600.0,,,one source missing
+West New York,Studio,Studio,0,,7,3680.0,,,one source missing
+West New York,1,1BR,0,,50,2250.0,,,one source missing
+West New York,2,2BR,0,,41,3763.0,,,one source missing
+North Bergen,Studio,Studio,0,,6,2500.0,,,one source missing
+North Bergen,1,1BR,0,,26,2512.5,,,one source missing
+North Bergen,2,2BR,0,,19,2900.0,,,one source missing
+Bayonne,Studio,Studio,0,,6,2100.0,,,one source missing
+Bayonne,1,1BR,0,,34,2044.5,,,one source missing
+Bayonne,2,2BR,0,,59,2300.0,,,one source missing
+Fort Lee,Studio,Studio,0,,1,2450.0,,,one source missing
+Fort Lee,1,1BR,0,,6,2450.0,,,one source missing
+Fort Lee,2,2BR,0,,4,2625.0,,,one source missing
