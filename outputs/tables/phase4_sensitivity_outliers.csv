@@ -1,0 +1,12 @@
+label,percent_with_flagged_rents,percent_without_flagged_rents,percentage_point_change,verdict
+Brooklyn,-27.5,-27.5,0.01,holds
+Queens,-36.3,-36.3,0.02,holds
+Bronx,-44.0,-44.0,0.01,holds
+Jersey City,-38.8,-38.8,0.01,holds
+Hoboken,-25.7,-25.7,0.03,holds
+Weehawken,-27.5,-27.4,0.1,holds
+Bayonne,-56.9,-56.9,0.01,holds
+Union City,-56.6,-56.6,0.01,holds
+West New York,-42.5,-42.5,0.01,holds
+North Bergen,-45.5,-45.5,0.01,holds
+scrape,22.8,22.5,-0.34,holds
