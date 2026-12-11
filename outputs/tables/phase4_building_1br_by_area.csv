@@ -1,0 +1,14 @@
+area,buildings,units,median_of_building_medians,listing_median,included_in_test
+Manhattan,1368,2124,4497.5,4845.0,yes
+Brooklyn,1036,1674,3200.0,3300.0,yes
+Queens,588,866,2650.0,2750.0,yes
+Bronx,95,174,2275.0,2572.5,yes
+Staten Island,5,6,1800.0,1900.0,no
+Jersey City,194,376,2731.25,3219.5,yes
+Hoboken,40,47,3275.0,3300.0,yes
+Weehawken,14,39,3058.5,4094.5,no
+Union City,24,31,1825.0,1800.0,no
+West New York,36,50,1997.5,2250.0,yes
+North Bergen,22,26,2325.0,2512.5,no
+Bayonne,24,34,1737.5,2044.5,no
+Fort Lee,5,6,2300.0,2450.0,no
