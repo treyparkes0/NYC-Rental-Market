@@ -59,13 +59,25 @@ $include = @(
     "README.md", "requirements.txt", "RUBRIC.md", "PROJECT_PLAN.md"
 )
 foreach ($item in $include) {
-    Copy-Item -Path $item -Destination (Join-Path $stage $item) -Recurse -Force
+    if (-not (Test-Path $item)) {
+        Write-Warning ("Missing, skipped: " + $item)
+    } else {
+        $dest = Join-Path $stage $item
+        $parent = Split-Path $dest -Parent
+        if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
+        Copy-Item -Path $item -Destination $dest -Recurse -Force
+    }
 }
 
-Copy-Item -Path "data\raw" -Destination (Join-Path $stage "data\raw") -Recurse -Force
+$rawDest = Join-Path $stage "data\raw"
+$rawParent = Split-Path $rawDest -Parent
+if (-not (Test-Path $rawParent)) { New-Item -ItemType Directory -Path $rawParent -Force | Out-Null }
+Copy-Item -Path "data\raw" -Destination $rawDest -Recurse -Force
 
 $marker = ";" + "j" + "sessionid="
-Get-ChildItem -Path (Join-Path $stage "data\raw") -Recurse -Filter *.csv | ForEach-Object {
+Get-ChildItem -Path $rawDest -Recurse -File | Where-Object {
+    $_.Extension -eq ".csv" -or $_.Extension -eq ".html" -or $_.Extension -eq ".txt"
+} | ForEach-Object {
     $text = Get-Content -Path $_.FullName -Raw
     $text = [regex]::Replace($text, [regex]::Escape($marker) + "[^?&\s""]*", "")
     Set-Content -Path $_.FullName -Value $text -NoNewline
@@ -73,6 +85,9 @@ Get-ChildItem -Path (Join-Path $stage "data\raw") -Recurse -Filter *.csv | ForEa
 
 Get-ChildItem -Path $stage -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
 Get-ChildItem -Path $stage -Recurse -Directory -Filter .ipynb_checkpoints | Remove-Item -Recurse -Force
+
+$markerHits = @(Get-ChildItem -Path $stage -Recurse -File | Select-String -Pattern $marker -SimpleMatch)
+Write-Output ("Session marker count: " + $markerHits.Count)
 
 $zip = Join-Path $root "FinalProject_Parkes.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
