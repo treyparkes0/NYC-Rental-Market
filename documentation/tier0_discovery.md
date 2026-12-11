@@ -40,7 +40,7 @@ The folder stays `NYC-Rental-Market-Intelligence`. A second project folder is no
 
 ## 2. Class notes
 
-Found at `C:\Users\treyp\OneDrive\Python Notes`.
+Found in `OneDrive/Python Notes`.
 
 | Notes | Role in this project |
 |---|---|

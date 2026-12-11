@@ -67,6 +67,8 @@ Open the notebooks in Jupyter after the install. The five notebooks are placehol
 
 Recorded December 8, 2026, then narrowed on December 9, 2026.
 
+`evidence_status` in `config/source_registry.csv` is `recorded` when the terms and robots check was written down, and `missing` when that evidence was not recorded. Oliver on the Hudson, Cast Iron Lofts, Willoughby, 461 Dean, Hearthstone, Silver Lake Apartments, and The Juliana are also marked `missing`.
+
 1. NYBits list pages for Manhattan, Queens, Brooklyn, and the Bronx stay. The raw file is `data/raw/scraped/nybits_listings_raw.csv`. Do not overwrite it.
 2. StreetEasy, Zillow listings, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, Eagle Rock, and Equity stay `prohibited`.
 3. Avalon is `pending_written_consent`.
