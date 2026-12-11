@@ -1,0 +1,4 @@
+test,label,n,rho,p_value
+rent_vs_sqft_size_sample,Size sample: monthly rent and square feet,3993,0.427,2.0480014974428413e-176
+rent_vs_bedrooms,Main model: monthly rent and bedrooms,14356,0.326,0.0
+rent_vs_sqft_1br_size_sample,"Size sample, 1BR only: monthly rent and square feet",1595,0.212,9.669485277879758e-18
