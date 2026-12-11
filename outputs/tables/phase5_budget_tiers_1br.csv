@@ -1,0 +1,14 @@
+budget_tier,area,median_rent,n,confidence,annual_savings_vs_manhattan
+"Under $3,000",Union City,1800.0,31,Medium,36540.0
+"Under $3,000",Staten Island,1900.0,6,Low,35340.0
+"Under $3,000",Bayonne,2044.5,34,Medium,33606.0
+"Under $3,000",West New York,2250.0,50,Medium,31140.0
+"Under $3,000",Fort Lee,2450.0,6,Low,28740.0
+"Under $3,000",North Bergen,2512.5,26,Low,27990.0
+"Under $3,000",Bronx,2572.5,174,High,27270.0
+"Under $3,000",Queens,2750.0,866,High,25140.0
+"$3,000 to $4,000",Jersey City,3216.0,377,High,19548.0
+"$3,000 to $4,000",Brooklyn,3300.0,1676,High,18540.0
+"$3,000 to $4,000",Hoboken,3300.0,49,Medium,18540.0
+"Over $4,000",Weehawken,4094.5,39,Medium,9006.0
+"Over $4,000",Manhattan,4845.0,2126,High,0.0
