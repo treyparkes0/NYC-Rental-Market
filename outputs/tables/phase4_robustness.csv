@@ -1,0 +1,11 @@
+area,combined_n,combined_percent,combined_ci_low,combined_ci_high,firstmover_n,firstmover_percent,firstmover_ci_low,firstmover_ci_high,firstmover_verdict,scrape_n,scrape_percent,scrape_ci_low,scrape_ci_high,scrape_verdict
+Brooklyn,4998,-27.5,-29.2,-25.8,4955,-27.7,-29.4,-26.0,holds,43,-15.5,-27.1,-2.0,holds
+Queens,2222,-36.3,-38.1,-34.5,2109,-36.6,-38.4,-34.8,holds,113,-28.6,-34.6,-22.0,holds
+Bronx,479,-44.0,-46.5,-41.5,470,-44.2,-46.6,-41.6,holds,9,-41.4,-44.6,-37.9,thin
+Jersey City,1009,-38.8,-41.4,-36.1,992,-39.0,-41.6,-36.2,holds,17,-35.1,-39.3,-30.6,thin
+Hoboken,103,-25.7,-29.8,-21.4,97,-25.2,-29.4,-20.8,holds,6,-33.7,-36.1,-31.2,thin
+Weehawken,77,-27.5,-33.4,-21.2,41,-31.2,-41.4,-19.2,holds,36,-19.7,-24.0,-15.3,holds
+Bayonne,128,-56.9,-59.4,-54.1,128,-56.9,-59.4,-54.2,holds,0,,,,not estimated
+Union City,73,-56.6,-58.9,-54.2,73,-56.7,-59.0,-54.3,holds,0,,,,not estimated
+West New York,112,-42.5,-48.5,-35.9,112,-42.7,-48.5,-36.1,holds,0,,,,not estimated
+North Bergen,62,-45.5,-50.5,-40.0,62,-45.6,-50.5,-40.1,holds,0,,,,not estimated
