@@ -1,0 +1,40 @@
+bedroom_name,bedrooms_label,area,n,median_rent,included_in_test
+Studio,Studio,Manhattan,1209,3750.0,yes
+Studio,Studio,Brooklyn,676,2995.0,yes
+Studio,Studio,Queens,327,2350.0,yes
+Studio,Studio,Bronx,65,2406.0,yes
+Studio,Studio,Staten Island,2,2217.0,no
+Studio,Studio,Jersey City,181,2785.0,yes
+Studio,Studio,Hoboken,7,2800.0,no
+Studio,Studio,Weehawken,15,3424.0,no
+Studio,Studio,Union City,7,1695.0,no
+Studio,Studio,West New York,7,3680.0,no
+Studio,Studio,North Bergen,6,2500.0,no
+Studio,Studio,Bayonne,6,2100.0,no
+Studio,Studio,Fort Lee,1,2450.0,no
+1BR,1,Manhattan,2126,4845.0,yes
+1BR,1,Brooklyn,1676,3300.0,yes
+1BR,1,Queens,866,2750.0,yes
+1BR,1,Bronx,174,2572.5,yes
+1BR,1,Staten Island,6,1900.0,no
+1BR,1,Jersey City,377,3216.0,yes
+1BR,1,Hoboken,49,3300.0,yes
+1BR,1,Weehawken,39,4094.5,yes
+1BR,1,Union City,31,1800.0,yes
+1BR,1,West New York,50,2250.0,yes
+1BR,1,North Bergen,26,2512.5,no
+1BR,1,Bayonne,34,2044.5,yes
+1BR,1,Fort Lee,6,2450.0,no
+2BR,2,Manhattan,1269,6000.0,yes
+2BR,2,Brooklyn,1805,3895.0,yes
+2BR,2,Queens,733,3500.0,yes
+2BR,2,Bronx,190,3200.0,yes
+2BR,2,Staten Island,7,2800.0,no
+2BR,2,Jersey City,315,3500.0,yes
+2BR,2,Hoboken,40,4645.5,yes
+2BR,2,Weehawken,21,5300.0,no
+2BR,2,Union City,19,2600.0,no
+2BR,2,West New York,41,3763.0,yes
+2BR,2,North Bergen,19,2900.0,no
+2BR,2,Bayonne,59,2300.0,yes
+2BR,2,Fort Lee,4,2625.0,no

@@ -1,0 +1,4 @@
+bedroom_name,bedrooms_label,areas_in_test,n,H,p_value,epsilon_squared,areas
+Studio,Studio,5,2458,613.22,2.1376733258161337e-131,0.2496,Manhattan; Brooklyn; Queens; Bronx; Jersey City
+1BR,1,10,5422,1754.59,0.0,0.3237,Manhattan; Brooklyn; Queens; Bronx; Jersey City; Hoboken; Weehawken; Union City; West New York; Bayonne
+2BR,2,8,4452,1097.39,1.0792348601753053e-232,0.2465,Manhattan; Brooklyn; Queens; Bronx; Jersey City; Hoboken; West New York; Bayonne
