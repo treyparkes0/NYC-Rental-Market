@@ -4,9 +4,9 @@
 **Student:** Trey Parkes  
 **Status:** Collection finished for the approved eight-site pass list. Waiting for row approval before cleaning.
 
-The graded notebook is [notebooks/03_square_footage_collection.ipynb](../notebooks/03_square_footage_collection.ipynb).  
-Feasibility evidence stays in [notebooks/03_square_footage_source_testing.ipynb](../notebooks/03_square_footage_source_testing.ipynb) and [documentation/sqft_feasibility_report.md](sqft_feasibility_report.md).  
-`notebooks/02_web_scraping.ipynb` and `data/raw/scraped/nybits_listings_raw.csv` were not modified.
+The graded notebook is [notebooks/data_collection.ipynb](../notebooks/data_collection.ipynb).  
+Feasibility evidence stays in [notebooks/source_research.ipynb](../notebooks/source_research.ipynb) and [documentation/sqft_feasibility_report.md](sqft_feasibility_report.md).  
+`notebooks/web_scraping.ipynb` and `data/raw/scraped/nybits_listings_raw.csv` were not modified.
 
 ## Approval that unlocked this run
 

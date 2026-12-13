@@ -4,7 +4,7 @@ Approval and evidence come from `config/source_registry.csv`. `evidence_status` 
 
 ## Request settings for HTML collection
 
-User-Agent, from notebooks 02 and 03:
+User-Agent, from `web_scraping.ipynb` and `data_collection.ipynb`:
 
 `HofstraStudentRentalResearch/1.0 (Trey Parkes; educational project; contact via Hofstra course)`
 

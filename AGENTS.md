@@ -19,7 +19,7 @@ The full question, distance rule, budget tiers, and tier gates are in [PROJECT_P
 ## Academic requirements
 
 - Demonstrate Python scraping in a Jupyter notebook.
-- Keep the original scrape notebook `notebooks/02_web_scraping.ipynb` in the project and in `FinalProject_Parkes.zip`. It is the graded NYBits scrape evidence.
+- Keep the original scrape notebook `notebooks/web_scraping.ipynb` in the project and in `FinalProject_Parkes.zip`. It is the graded NYBits scrape evidence.
 - Do the cleaning, the charts, and the statistics in Jupyter notebooks too. A grader should be able to follow that work without opening `src/`.
 - Collect data from at least one permitted website.
 - Clean the data and run a real analysis. Choose the statistical tests after the sample is known.
@@ -85,7 +85,7 @@ Never invent listings, sample sizes, citations, or statistical results.
 
 Work one tier at a time. Do not start the next tier until Trey reviews the current one.
 
-Current tier: **Tier 5 analysis is in `notebooks/05_exploratory_analysis.ipynb` and `notebooks/06_statistical_analysis.ipynb`.** Waiting for review before the Tier 6 recommendation. Keep scrape vs import separate (`source_type`). See `documentation/expansion_collection_report.md`. Keep `notebooks/02_web_scraping.ipynb`. Square feet came from floorplans/available-units HTML and the FirstMover published CSV import. Do not open StreetEasy URLs from FirstMover. Do not hide the scrape, cleaning, or analysis outside the notebooks.
+Current tier: **Tier 5 analysis is in `notebooks/exploratory_analysis.ipynb` and `notebooks/statistical_analysis.ipynb`.** Waiting for review before the Tier 6 recommendation. Keep scrape vs import separate (`source_type`). See `documentation/expansion_collection_report.md`. Keep `notebooks/web_scraping.ipynb`. Square feet came from floorplans/available-units HTML and the FirstMover published CSV import. Do not open StreetEasy URLs from FirstMover. Do not hide the scrape, cleaning, or analysis outside the notebooks.
 
 For each tier, name the files you will change, keep the change small, run the tests, and summarize what is done and what is next.
 

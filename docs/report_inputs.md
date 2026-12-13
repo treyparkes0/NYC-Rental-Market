@@ -14,7 +14,7 @@ A young professional who works in Manhattan is choosing where to rent across the
 | FirstMover import | 13,836 | same |
 | HTML scrape | 600 | same |
 | Main-model rows | 14,356 | same |
-| Scraped share of the main model | 520 rows; FirstMover is 96.4 percent (13,836 of 14,356) | notebook 07 limitation print |
+| Scraped share of the main model | 520 rows; FirstMover is 96.4 percent (13,836 of 14,356) | `business_findings.ipynb` limitation print |
 | NYBits | 418 rows, including 16 Jersey City rows from the New Jersey list page | `listings_combined.csv` |
 | NYBits New Jersey cards | 20 cards on December 10, 2026, all Downtown Jersey City; 16 kept after the within-file duplicate check | project collection record in `README.md` |
 | Cross-source duplicates listed as removed | 133 rows | `outputs/tables/cross_source_duplicates_removed.csv` |
@@ -32,7 +32,7 @@ FirstMover is an import of `https://raw.githubusercontent.com/benfwalla/firstmov
 | Reason `rent_basis_not_asking` | 47 | `README.md`, from the cleaning notebook |
 | Reason `bedrooms_missing` | 33 (Glenwood blank bedrooms, not filled with zero) | `README.md` |
 | Cross-source duplicate rows in the removal table | 133 | `outputs/tables/cross_source_duplicates_removed.csv` |
-| Zero bathrooms, kept | 12 | `outputs/tables` notebook 07 print; not excluded |
+| Zero bathrooms, kept | 12 | `business_findings.ipynb` print; not excluded |
 | Implausible high bathroom counts | 8, dropped only in a sensitivity refit | `outputs/tables/phase4_bathroom_sensitivity.csv` |
 | Flagged high rents, kept | $28,000 and $29,500, both Manhattan 3-bedroom scrapes | `outputs/tables/phase4_sensitivity_outliers.csv` |
 

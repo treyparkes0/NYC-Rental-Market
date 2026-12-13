@@ -8,7 +8,7 @@
 **Citation:** author-date.
 **Grading standard:** [RUBRIC.md](RUBRIC.md)
 **Class notes:** `OneDrive/Python Notes`
-**Status:** Tier 5 analysis is in the notebooks. Exploratory results: [notebooks/05_exploratory_analysis.ipynb](notebooks/05_exploratory_analysis.ipynb). Statistical tests: [notebooks/06_statistical_analysis.ipynb](notebooks/06_statistical_analysis.ipynb). Scrape and import stay separate. Waiting for review before the Tier 6 recommendation. Cleaned table: **583 scrape** / **13,074 import** rows; size sample **116 scrape** / **3,351 import**. Original notebook `notebooks/02_web_scraping.ipynb` stays. NYBits raw file untouched.
+**Status:** Tier 5 analysis is in the notebooks. Exploratory results: [notebooks/exploratory_analysis.ipynb](notebooks/exploratory_analysis.ipynb). Statistical tests: [notebooks/statistical_analysis.ipynb](notebooks/statistical_analysis.ipynb). Scrape and import stay separate. Waiting for review before the Tier 6 recommendation. Cleaned table: **583 scrape** / **13,074 import** rows; size sample **116 scrape** / **3,351 import**. Original notebook `notebooks/web_scraping.ipynb` stays. NYBits raw file untouched.
 
 This file replaces the Long Island City, Queens, Nassau, and Suffolk plan. Agent instructions are in [AGENTS.md](AGENTS.md).
 
@@ -27,11 +27,11 @@ This file replaces the Long Island City, Queens, Nassau, and Suffolk plan. Agent
 | Value measures | Rent and budget tier for every priced row, including studios. Rent per bedroom for one-bedroom and larger units only. Rent per square foot for the size sample, including studios that publish a size |
 | Scraping style | Class notes only: `urllib.request`, `BeautifulSoup` with `html.parser`, `find_all`, a `None` check, regex, `try/except`, and `csv` |
 | Where the work lives | Jupyter notebooks. Scraping, cleaning, charts, and statistics are written and run in `notebooks/`. A grader can follow the project from the notebooks alone |
-| Original scrape notebook | `notebooks/02_web_scraping.ipynb` stays in the project and in the ZIP. It is the graded NYBits scrape. Do not delete it. Later tiers may disable The Lisle and The Langdon cells so a re-run cannot request those pages |
+| Original scrape notebook | `notebooks/web_scraping.ipynb` stays in the project and in the ZIP. It is the graded NYBits scrape. Do not delete it. Later tiers may disable The Lisle and The Langdon cells so a re-run cannot request those pages |
 | JavaScript and JSON | Prices and sizes that appear only in JavaScript, or only inside a `<script>` tag, stay uncollected |
 | Closed sites | StreetEasy, Zillow listings, Trulia, HotPads, Apartments.com, Craigslist, Apartment List, RentHop, Nooklyn, Rockrose, Eagle Rock, and Equity stay prohibited. Do not request them again |
 | Approved sources after Tier 1 | NYBits kept. Hoboken Point, Harbor 1500, The Roxy, and Glenwood approved on December 9, 2026. Pass-list size sources also approved December 9, 2026: Hamilton Cove, Oliver on the Hudson, Cast Iron Lofts, Willoughby, 461 Dean, Hearthstone, Silver Lake Apartments, The Juliana |
-| Current tier | Tier 5 analysis is in notebooks 05 and 06. Waiting for review before the Tier 6 recommendation. Keep scrape vs import separate |
+| Current tier | Tier 5 analysis is in `exploratory_analysis.ipynb` and `statistical_analysis.ipynb`. Waiting for review before the Tier 6 recommendation. Keep scrape vs import separate |
 
 ## Research question
 

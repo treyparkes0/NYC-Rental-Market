@@ -3,7 +3,7 @@
 **Date:** December 9, 2026
 **Status:** Waiting for collection approval before cleaning.
 
-The graded collection notebook is `notebooks/03_additional_html_collection.ipynb`. The original NYBits scrape stays in `notebooks/02_web_scraping.ipynb`. The NYBits raw file was not overwritten.
+The graded collection notebook is `notebooks/data_collection.ipynb`. The original NYBits scrape stays in `notebooks/web_scraping.ipynb`. The NYBits raw file was not overwritten.
 
 ## Square feet
 

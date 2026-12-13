@@ -1,14 +1,14 @@
 # How the scraping works
 
-This is a plain-English walkthrough of the graded scrape. The code lives in `notebooks/02_web_scraping.ipynb` (NYBits borough list pages) and `notebooks/03_nybits_nj_collection.ipynb` (the NYBits New Jersey list page). Building floor-plan pages are in `notebooks/03_additional_html_collection.ipynb` and `notebooks/03_square_footage_collection.ipynb`.
+This is a plain-English walkthrough of the graded scrape. The code lives in `notebooks/web_scraping.ipynb` (NYBits borough list pages) and `notebooks/data_collection.ipynb` (the NYBits New Jersey list page and the building floor-plan pages).
 
 `RUN_SCRAPE` is `False` in every one of those notebooks. With that switch off, the request cells print a message and do not open a website.
 
-Notebook 02 already has a markdown cell before each code cell, so no explainer cells were added there, and its code was not changed.
+`web_scraping.ipynb` already has a markdown cell before each code cell, so no explainer cells were added there, and its code was not changed.
 
 ## The request
 
-Notebook 02 sets the switch, the student User-Agent, and a 4-second pause:
+`web_scraping.ipynb` sets the switch, the student User-Agent, and a 4-second pause:
 
 ```python
 RUN_SCRAPE=False
@@ -90,7 +90,7 @@ StreetEasy listing pages, Zillow listing pages, and the other prohibited listing
 
 ## Building pages
 
-Square feet on the scraped side come from floor-plan and available-units pages, when the same HTML page prints rent and size for that unit or floor plan. Notebook 03 uses the same User-Agent and a 4-second pause:
+Square feet on the scraped side come from floor-plan and available-units pages, when the same HTML page prints rent and size for that unit or floor plan. `data_collection.ipynb` uses the same User-Agent and a 4-second pause:
 
 ```python
 req = Request(url, headers={"User-Agent": USER_AGENT})

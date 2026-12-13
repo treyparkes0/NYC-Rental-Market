@@ -6,11 +6,11 @@ Do not build the ZIP in the cloud copy. Trey builds `FinalProject_Parkes.zip` on
 
 | Path | Why |
 |---|---|
-| `notebooks/` | Graded notebooks 01 through 07 |
+| `notebooks/` | The seven graded notebooks |
 | `src/` | Supporting Python used by the tests |
 | `tests/` | Pytest checks |
 | `config/` | Settings, geography, and the source registry |
-| `data/processed/` | `listings_combined.csv` and `listings_cleaned.csv` |
+| `data/processed/` | `listings_combined.csv`, the final cleaned table that every analysis notebook reads. The folder also holds `listings_cleaned.csv`, an older Tier 4 table that no notebook reads. It ships because the script copies the whole folder |
 | `data/external/` | StreetEasy November 2026 medians, HUD workbook, and the four-metro extract |
 | `outputs/` | Figures and tables |
 | `docs/` | Scraping walkthrough, sources, this checklist, and the report fact sheet |
@@ -32,15 +32,16 @@ Do not build the ZIP in the cloud copy. Trey builds `FinalProject_Parkes.zip` on
 
 ## Sizes in this environment
 
-Nothing in the git tree is over 10 MB. The largest files measured here:
+Nothing in the project is over 10 MB. The largest files, measured on December 13, 2026:
 
 | File | Size |
 |---|---:|
+| `data/raw/supplemental/firstmover_nyc_2026_11_raw.csv` | 9.8 MB |
 | `data/processed/listings_combined.csv` | 7.7 MB |
-| `data/processed/listings_cleaned.csv` | 5.4 MB |
-| `notebooks/05_exploratory_analysis.ipynb` | 2.0 MB |
+| `data/processed/listings_cleaned.csv` (older table) | 5.4 MB |
+| `notebooks/exploratory_analysis.ipynb` | 2.0 MB |
 
-`data/raw` is gitignored and is not on this machine. Check those files on the laptop before zipping. If one is over 10 MB, leave it in the ZIP and be ready to say so.
+`data/raw` is gitignored, so it is not in git, but the files are on this machine (18 CSV files under `data/raw/scraped` and `data/raw/supplemental`). If a raw file grows past 10 MB, leave it in the ZIP and be ready to say so.
 
 ## PowerShell: stage, strip the copy, zip
 

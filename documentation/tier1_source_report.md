@@ -2,9 +2,9 @@
 
 **Date:** December 9, 2026
 **Student:** Trey Parkes
-**Status:** Approved on December 9, 2026. Trey approved NYBits, Hoboken Point, Harbor 1500, The Roxy, and Glenwood. No full collection scraper for the new sites has been built yet. The original notebook `notebooks/02_web_scraping.ipynb` stays.
+**Status:** Approved on December 9, 2026. Trey approved NYBits, Hoboken Point, Harbor 1500, The Roxy, and Glenwood. No full collection scraper for the new sites has been built yet. The original notebook `notebooks/web_scraping.ipynb` stays.
 
-The graded notebook is [notebooks/01_source_discovery.ipynb](../notebooks/01_source_discovery.ipynb). The check tables are in `outputs/tables/`.
+The graded notebook is [notebooks/source_research.ipynb](../notebooks/source_research.ipynb). The check tables are in `outputs/tables/`.
 
 ## What Tier 1 did
 
@@ -64,6 +64,6 @@ Trey approved all recommended candidates on December 9, 2026:
 
 Square feet stay blank on NYBits and Glenwood. Hoboken Point, Harbor 1500, and The Roxy supply rows that already include rent, bedrooms, and square feet on the same HTML page. Those rows are stacked with the NYBits listings. They are not used to invent sizes on NYBits addresses.
 
-`notebooks/02_web_scraping.ipynb` remains required in the project and in the ZIP.
+`notebooks/web_scraping.ipynb` remains required in the project and in the ZIP.
 
 Tier 2 can design the notebook layout next.

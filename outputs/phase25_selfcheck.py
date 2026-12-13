@@ -34,7 +34,7 @@ def notebook_outputs(name: str) -> str:
 
 
 def main() -> int:
-    nb_04b = json.loads((ROOT / "notebooks" / "04b_new_data_cleaning.ipynb").read_text(encoding="utf-8"))
+    nb_04b = json.loads((ROOT / "notebooks" / "data_cleaning.ipynb").read_text(encoding="utf-8"))
     gate_output = ""
     for cell in nb_04b["cells"]:
         src = "".join(cell.get("source", []))
@@ -128,10 +128,10 @@ def main() -> int:
         + str(int(main_yes["bedrooms"].isna().sum())),
     )
 
-    t5 = (ROOT / "notebooks" / "05_exploratory_analysis.ipynb").read_text(encoding="utf-8")
-    t6 = (ROOT / "notebooks" / "06_statistical_analysis.ipynb").read_text(encoding="utf-8")
-    o5 = notebook_outputs("05_exploratory_analysis.ipynb")
-    o6 = notebook_outputs("06_statistical_analysis.ipynb")
+    t5 = (ROOT / "notebooks" / "exploratory_analysis.ipynb").read_text(encoding="utf-8")
+    t6 = (ROOT / "notebooks" / "statistical_analysis.ipynb").read_text(encoding="utf-8")
+    o5 = notebook_outputs("exploratory_analysis.ipynb")
+    o6 = notebook_outputs("statistical_analysis.ipynb")
     combined_n = len(gate)
     reads_ok = ("listings_combined.csv" in t5) and ("listings_combined.csv" in t6)
     old_cleaned = ("listings_cleaned.csv" in t5) or ("listings_cleaned.csv" in t6)

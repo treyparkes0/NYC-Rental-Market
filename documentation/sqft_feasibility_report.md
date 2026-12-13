@@ -4,8 +4,8 @@
 **Student:** Trey Parkes  
 **Status:** Feasibility complete. Pass list approved December 9, 2026. Collection report: [sqft_passlist_collection_report.md](sqft_passlist_collection_report.md).
 
-The graded notebook is [notebooks/03_square_footage_source_testing.ipynb](../notebooks/03_square_footage_source_testing.ipynb).  
-`notebooks/02_web_scraping.ipynb` and `data/raw/scraped/nybits_listings_raw.csv` were not modified.
+The graded notebook is [notebooks/source_research.ipynb](../notebooks/source_research.ipynb).  
+`notebooks/web_scraping.ipynb` and `data/raw/scraped/nybits_listings_raw.csv` were not modified.
 
 ## Why this pass ran
 

@@ -232,22 +232,22 @@ Files whose names start with `_` are helper scripts or inspect notes used while 
 | `tier3_request_log.csv` | Request log from a collection step: URL, status, and time. Not listing rows. |
 | `tier4_data_quality.csv` | Cleaning quality checks from the Tier 4 notebook. |
 | `tier4_outlier_review.csv` | Rows flagged for extreme rent or size. Flags do not delete rows. |
-| `tier5_budget_tier_by_market.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_budget_tier_by_source.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_coverage_by_analysis.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_coverage_by_market.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_import_vs_manhattan.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_listing_pairwise_tests.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_listing_premium_counts.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_listing_rent_medians.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_median_rent_by_market_bedroom.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_missing_values.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_rent_per_bedroom_by_bedroom.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_rent_per_bedroom_by_market.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_rent_per_bedroom_by_source.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_rent_summary_by_bedroom.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_rent_summary_by_borough.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_rent_summary_by_market.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_rent_summary_by_source.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_size_by_building.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
-| `tier5_size_by_market_import.csv` | Exploratory summary from notebook 05, kept beside the later phase3 tables. |
+| `tier5_budget_tier_by_market.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_budget_tier_by_source.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_coverage_by_analysis.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_coverage_by_market.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_import_vs_manhattan.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_listing_pairwise_tests.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_listing_premium_counts.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_listing_rent_medians.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_median_rent_by_market_bedroom.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_missing_values.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_rent_per_bedroom_by_bedroom.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_rent_per_bedroom_by_market.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_rent_per_bedroom_by_source.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_rent_summary_by_bedroom.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_rent_summary_by_borough.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_rent_summary_by_market.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_rent_summary_by_source.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_size_by_building.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |
+| `tier5_size_by_market_import.csv` | Exploratory summary from `exploratory_analysis.ipynb`, kept beside the later phase3 tables. |

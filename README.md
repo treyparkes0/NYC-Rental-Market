@@ -57,21 +57,15 @@ Open Jupyter from the project folder and run the notebooks in this order. `RUN_S
 
 | Order | Notebook | Needs `data/raw` |
 |---|---|---|
-| 1 | `notebooks/01_data_source_research.ipynb` | yes, for a full re-run |
-| 2 | `notebooks/01_source_discovery.ipynb` | yes, for a full re-run |
-| 3 | `notebooks/02_web_scraping.ipynb` | the saved NYBits file, if you re-open it; with `RUN_SCRAPE` False it does not request pages |
-| 4 | `notebooks/03_nybits_nj_collection.ipynb` | yes |
-| 5 | `notebooks/03_additional_html_collection.ipynb` | yes |
-| 6 | `notebooks/03_square_footage_source_testing.ipynb` | yes |
-| 7 | `notebooks/03_square_footage_collection.ipynb` | yes |
-| 8 | `notebooks/03_append_new_listings.ipynb` | yes |
-| 9 | `notebooks/04_data_cleaning.ipynb` | yes |
-| 10 | `notebooks/04b_new_data_cleaning.ipynb` | yes |
-| 11 | `notebooks/05_exploratory_analysis.ipynb` | no; reads `data/processed/listings_combined.csv` |
-| 12 | `notebooks/06_statistical_analysis.ipynb` | no |
-| 13 | `notebooks/07_business_findings.ipynb` | no |
+| 1 | `notebooks/source_research.ipynb` | yes, for a full re-run |
+| 2 | `notebooks/web_scraping.ipynb` | the saved NYBits file, if you re-open it; with `RUN_SCRAPE` False it does not request pages |
+| 3 | `notebooks/data_collection.ipynb` | yes |
+| 4 | `notebooks/data_cleaning.ipynb` | yes |
+| 5 | `notebooks/exploratory_analysis.ipynb` | no; reads `data/processed/listings_combined.csv` |
+| 6 | `notebooks/statistical_analysis.ipynb` | no |
+| 7 | `notebooks/business_findings.ipynb` | no |
 
-Notebooks 01 through 04b read the gitignored files under `data/raw/`. Those files are on Trey's laptop and in the submission ZIP. They are not in git. Notebooks 05, 06, and 07 run from the processed file and the saved external benchmarks.
+The first four notebooks read the gitignored files under `data/raw/`. Those files are on Trey's laptop and in the submission ZIP. They are not in git. The last three run from the processed file and the saved external benchmarks.
 
 `urllib` is part of Python, so it is not listed in `requirements.txt`.
 

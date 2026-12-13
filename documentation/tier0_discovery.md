@@ -12,11 +12,11 @@ The folder stays `NYC-Rental-Market-Intelligence`. A second project folder is no
 
 | Path | What it is now |
 |---|---|
-| `notebooks/01_data_source_research.ipynb` | December 8 source checks. It records access results. It does not collect listings |
-| `notebooks/02_web_scraping.ipynb` | The completed December 8 scrape. It requests NYBits and also The Lisle and The Langdon. Do not re-run it |
-| `notebooks/03_data_cleaning.ipynb` | Placeholder. Prints a Phase 4 message |
-| `notebooks/04_exploratory_analysis.ipynb` | Placeholder. Prints a Phase 5 message |
-| `notebooks/05_statistical_analysis.ipynb` | Placeholder. Prints a Phase 5 message |
+| `notebooks/source_research.ipynb` | December 8 source checks. It records access results. It does not collect listings |
+| `notebooks/web_scraping.ipynb` | The completed December 8 scrape. It requests NYBits and also The Lisle and The Langdon. Do not re-run it |
+| `notebooks/data_cleaning.ipynb` | Placeholder. Prints a Phase 4 message |
+| `notebooks/exploratory_analysis.ipynb` | Placeholder. Prints a Phase 5 message |
+| `notebooks/statistical_analysis.ipynb` | Placeholder. Prints a Phase 5 message |
 | `src/collectors/` | Guards that raise until a later tier. `html_scraper.py` does not perform the scrape. The notebook does |
 | `src/cleaning/normalize_locations.py` | Working geography code for the old question, including Long Island City, Nassau, and Suffolk |
 | `src/cleaning/clean_listings.py`, `validate_data.py` | Stubs that raise `RuntimeError` |
@@ -31,7 +31,7 @@ The folder stays `NYC-Rental-Market-Intelligence`. A second project folder is no
 | `data/processed/` | Empty except `.gitkeep` |
 | `outputs/tables/phase2_access_check.csv` | December 8 access log |
 | `outputs/tables/phase3_request_log.csv` | 26 request rows from the December 8 scrape, including three Long Island requests |
-| `reports/`, `submission/` | Empty except `.gitkeep` |
+| `submission/` | Empty except `.gitkeep` |
 | `tests/` | 12 tests. All passed on December 9, 2026 (`python -m pytest -q`) |
 | `requirements.txt` | beautifulsoup4, pandas, numpy, matplotlib, seaborn, scipy, statsmodels, scikit-learn, jupyter, ipykernel, pytest, pyyaml, python-dotenv |
 | `.venv/` | Local environment. Stays out of the ZIP |
@@ -121,7 +121,7 @@ These edits are listed here. They are not done.
 3. In `config/source_registry.csv`, mark The Lisle, The Langdon, The Core, New Village, and the Nassau or Suffolk placeholder as out of scope. Leave prohibited rows prohibited.
 4. Set `config/settings.yaml` `current_phase` to Tier 0 complete / Tier 1 next, and remove the Long Island URL list from the active collection block.
 5. Update `tests/test_validation.py` and `src/cleaning/normalize_locations.py` so they stop requiring Nassau, Suffolk, and a separate Long Island City market. Then re-run pytest.
-6. Leave `notebooks/02_web_scraping.ipynb` on disk so the December 8 NYBits scrape can still be read. A later tier removes or isolates the Lisle and Langdon cells so a re-run cannot request those pages. That edit is not part of the file deletion above.
+6. Leave `notebooks/web_scraping.ipynb` on disk so the December 8 NYBits scrape can still be read. A later tier removes or isolates the Lisle and Langdon cells so a re-run cannot request those pages. That edit is not part of the file deletion above.
 
 `data/raw/scraped/nybits_listings_raw.csv` is not overwritten.
 
@@ -138,7 +138,7 @@ The NYBits file keeps its current headers until Tier 4. The target names are alr
 - Manhattan in the file is 260 rows against a review note of about 349. Filling that gap would be a new NYBits request. It needs its own approval.
 - The 1,000 to 2,500 row goal depends on new permitted HTML sources. The goal is not a reason to invent rows.
 - The deadline is December 15, 2026. The hour is still unknown.
-- Re-running `notebooks/02_web_scraping.ipynb` would request The Lisle and The Langdon again. Do not re-run it.
+- Re-running `notebooks/web_scraping.ipynb` would request The Lisle and The Langdon again. Do not re-run it.
 - Tests currently require the old markets. They will fail on purpose when the geography file changes, and they get rewritten in the same edit.
 
 ## 8. Still open
@@ -155,6 +155,6 @@ Trey approved this report on December 9, 2026. The six edits in section 6 are do
 3. The Lisle, The Langdon, The Core, New Village at Patchogue, and the Nassau or Suffolk placeholder are `out_of_scope` in `config/source_registry.csv`. Prohibited rows stay prohibited.
 4. `config/settings.yaml` says `current_phase: tier_0_complete`. The Long Island URL list is removed.
 5. `tests/test_validation.py` and `src/cleaning/normalize_locations.py` match the new geography. Pytest was re-run after the edit.
-6. `notebooks/02_web_scraping.ipynb` is still on disk. Do not re-run it. It still contains The Lisle and The Langdon requests.
+6. `notebooks/web_scraping.ipynb` is still on disk. Do not re-run it. It still contains The Lisle and The Langdon requests.
 
 Tier 1 can look for new websites when Trey asks. Tier 1 does not request a closed site, and it does not build a scraper before the source list is approved.

@@ -3,7 +3,7 @@
 Unknown text becomes missing, not zero.
 Unknown amenities stay missing. They are not converted to False.
 
-The graded cleaning steps live in notebooks/04_data_cleaning.ipynb.
+The graded cleaning steps live in notebooks/data_cleaning.ipynb.
 This module re-exports helpers used by the Tier 4 runner and tests.
 """
 

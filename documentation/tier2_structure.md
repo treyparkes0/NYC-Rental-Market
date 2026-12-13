@@ -18,7 +18,7 @@ Studios stay in the project. When a studio floor plan prints a size, that row is
 
 ## Original notebook, required
 
-`notebooks/02_web_scraping.ipynb` stays in the project and in `FinalProject_Parkes.zip`.
+`notebooks/web_scraping.ipynb` stays in the project and in `FinalProject_Parkes.zip`.
 
 It is the graded NYBits scrape. Tier 3 may add a markdown warning and disable The Lisle and The Langdon cells so a re-run cannot request Nassau pages. The NYBits cells stay.
 
@@ -26,14 +26,13 @@ It is the graded NYBits scrape. Tier 3 may add a markdown warning and disable Th
 
 | Notebook | Role |
 |---|---|
-| `01_source_discovery.ipynb` | Tier 1 research already run |
-| `01_data_source_research.ipynb` | Earlier December 8 access checks. Keep for history |
-| `02_web_scraping.ipynb` | **Required original NYBits scrape** |
-| `03_additional_html_collection.ipynb` | Tier 3 collection for Hoboken Point, Harbor 1500, The Roxy, and Glenwood. Design stub only in Tier 2 |
-| `04_data_cleaning.ipynb` | Tier 4. Renamed from the old cleaning placeholder |
-| `05_exploratory_analysis.ipynb` | Tier 5 charts |
-| `06_statistical_analysis.ipynb` | Tier 5 tests |
-| `07_business_recommendations.ipynb` | Tier 6 |
+| `source_research.ipynb` | Source permission evidence: the December 8 access checks, Tier 1 research, and the square-footage source tests |
+| `web_scraping.ipynb` | **Required original NYBits scrape** |
+| `data_collection.ipynb` | All later collection: NYBits New Jersey, the building pages, the square-footage pass list, and the append step |
+| `data_cleaning.ipynb` | Tier 4 cleaning, then the New Jersey rows, duplicates, and the validation gate |
+| `exploratory_analysis.ipynb` | Tier 5 charts |
+| `statistical_analysis.ipynb` | Tier 5 tests |
+| `business_findings.ipynb` | Tier 6 findings |
 
 All scrape, clean, chart, and statistics work stays visible in these notebooks. `src/` may hold geography lookups for tests. It does not replace the notebook cells.
 
@@ -97,6 +96,6 @@ Approve this design to authorize:
 
 1. The notebook renames and the new collection notebook stub.
 2. Tier 3 collection of the four approved pages above.
-3. Keeping `02_web_scraping.ipynb` untouched as the NYBits evidence, aside from later disabling Nassau cells.
+3. Keeping `web_scraping.ipynb` untouched as the NYBits evidence, aside from later disabling Nassau cells.
 
 No Hoboken Point, Harbor 1500, The Roxy, or Glenwood collection request runs until this design is approved.

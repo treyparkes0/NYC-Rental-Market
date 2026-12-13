@@ -4,12 +4,12 @@
 **Student:** Trey Parkes  
 **Status:** Cleaning finished. Waiting for review before Tier 5 analysis.
 
-Graded notebook: [notebooks/04_data_cleaning.ipynb](../notebooks/04_data_cleaning.ipynb)  
+Graded notebook: [notebooks/data_cleaning.ipynb](../notebooks/data_cleaning.ipynb)  
 Cleaned table: `data/processed/listings_cleaned.csv`  
 Quality table: `outputs/tables/tier4_data_quality.csv`  
 Outlier review: `outputs/tables/tier4_outlier_review.csv`
 
-`notebooks/02_web_scraping.ipynb` and `data/raw/scraped/nybits_listings_raw.csv` were not modified.
+`notebooks/web_scraping.ipynb` and `data/raw/scraped/nybits_listings_raw.csv` were not modified.
 
 ## Inputs
 
