@@ -386,18 +386,13 @@ def build(f: dict) -> Presentation:
         (f"{f['left_out']} flagged and left out", 18, False, WHITE, 18)], fill=ORANGE)
     _text(s, MARGIN, 5.9, CONTENT_W, 0.6, f"Snapshot: {f['snapshot']}", 24, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
-        Two sources feed the analysis. First, I scraped {f['scrape']} listings: {f['nybits']} from the NYBits borough
-        list pages and {f['building_rows']} from {f['building_sites']} building websites. In Jupyter, every request
-        goes out through urllib.request with a student User-Agent and a four-second pause, and BeautifulSoup loops over
-        the repeated listing cards. I checked each site's terms and robots.txt first, I never opened an individual
-        listing page, and I never took a price that only appears after JavaScript runs. The loop stops on an HTTP 403
-        or 429, a CAPTCHA, or a login wall. Second, I imported {f['firstmover']} rows from the FirstMover open
-        dataset, a published CSV. I did not open any StreetEasy listing. Together that is {f['rows_total']} listings,
-        after removing {f['dup_total']} duplicates. {f['left_out']} scraped rows were flagged, {f['basis_out']}
-        without an asking rent and {f['beds_out']} with no bedroom count, so the model uses {f['main_model']}.
-        Bathroom rule: {f['bath_zero']} zero-bath units stay in, and {f['bath_high']} implausible bathroom counts
-        are dropped only in a sensitivity refit. Model checks: the highest VIF is {f['max_vif']}, so no collinearity
-        problem, and Breusch-Pagan shows unequal variance, so I use standard errors clustered by building.""")
+        Two sources feed this. I scraped {f['scrape']} listings: {f['nybits']} from the NYBits borough list pages and
+        {f['building_rows']} from {f['building_sites']} building websites. In Jupyter, every request uses urllib.request
+        with a student User-Agent and a four-second pause, and BeautifulSoup loops over the listing cards. I checked
+        each site's terms and robots.txt, never opened an individual listing page, and stop on a 403, 429, CAPTCHA,
+        or login wall. I also imported {f['firstmover']} rows from the FirstMover open dataset, a published CSV, not a
+        scrape. After removing {f['dup_total']} duplicates that is {f['rows_total']} listings. {f['left_out']} scraped
+        rows were flagged, so the model uses {f['main_model']}. Standard errors are clustered by building.""")
 
     # 4. Manhattan price -----------------------------------------------------
     s = _new_slide(prs, 4, f"A Manhattan 1BR costs {f['man_rent']} a month")
@@ -446,35 +441,32 @@ def build(f: dict) -> Presentation:
     hi_lo, hi_hi = money(min(high)), money(max(high))
     _takeaway(s, 6.2, f"High-confidence areas save {hi_lo} to {hi_hi} a year versus a Manhattan 1BR.", h=0.5)
     _notes(s, f"""
-        This chart is the notebook figure for the one-bedroom summary. Each bar is an area's median one-bedroom rent,
-        colored by confidence: blue is High, orange is Medium, gray is Low, and the label on each bar is 40 times that
-        rent, the income a landlord screen would ask for. Manhattan is the top bar at {f['man_rent']}, and its label
-        reads {f['man_40x']} a year. Compared with that Manhattan median, Jersey City saves {f['jc_save']} a year,
-        Brooklyn {f['bk_save']}, and Queens {f['qn_save']}, shown in the boxes on the right. The title says about
-        $19,000 because Jersey City and Brooklyn both land near that. Across the High-confidence areas the savings run
-        from {hi_lo} to {hi_hi} a year. These are median-to-median differences, not a promise for any one lease. The
-        40-times-rent screen is a landlord convention, not a law.""")
+        This is the notebook's one-bedroom summary. Each bar is an area's median one-bedroom rent, colored by
+        confidence, and the label is 40 times that rent, the income a landlord screen would ask for. Manhattan is the
+        top bar at {f['man_rent']}, which needs {f['man_40x']} a year. Against that median, Jersey City saves
+        {f['jc_save']} a year, Brooklyn {f['bk_save']}, and Queens {f['qn_save']}. Across the High-confidence areas
+        the savings run from {hi_lo} to {hi_hi}. These are median-to-median differences, not a promise for any one
+        lease, and 40x is a landlord convention, not a law.""")
 
     # 7. Space per dollar ----------------------------------------------------
     s = _new_slide(prs, 7, "Manhattan costs the most per square foot.")
-    px, py, pw, ph = _picture(s, "phase3_rent_per_sqft_by_area.png", MARGIN, 1.25, 9.0, 4.45, align="left")
+    px, py, pw, ph = _picture(s, "phase3_rent_per_sqft_by_area.png", MARGIN, 1.25, 8.4, 4.45, align="left")
     cx = px + pw + 0.3
     _card(s, cx, py, 13.333 - MARGIN - cx, ph, [
-        (f"Queens: {f['qn_sqft1k']} sq ft per $1,000 of rent vs {f['man_sqft1k']} in Manhattan (sized 1BR listings).",
-         22, True, WHITE, 0)], align=PP_ALIGN.LEFT, inset=0.25)
+        (f"{f['qn_sqft1k']} vs {f['man_sqft1k']}", 30, True, ORANGE, 0),
+        ("Queens vs Manhattan: sq ft per $1,000 of rent", 20, True, WHITE, 6),
+        ("sized 1BR listings", 16, False, WHITE, 6)], inset=0.2)
     _takeaway(s, 5.75, "Manhattan has the highest median rent per square foot at every bedroom size.")
     _text(s, MARGIN, 6.35, CONTENT_W, 0.5,
           f"Size sample only: listings whose own page printed rent and square feet. Queens n={f['qn_sqft_n']}, Manhattan n={f['man_sqft_n']} (1BR); hatched bars have n under 30.",
           14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
-        This chart is the notebook figure for rent per square foot. It uses only the size sample, listings whose own
-        page printed both rent and square feet, and each group of bars is studio, one-bedroom, and two-bedroom for one
-        area. Manhattan is the tallest group at every bedroom size, so it costs the most per square foot. The faded
-        hatched bars have fewer than 30 listings, so I do not lean on them. The callout turns this into space: Queens
-        gives {f['qn_sqft1k']} square feet per thousand dollars of rent against {f['man_sqft1k']} in Manhattan, on sized
-        one-bedroom listings. Median sizes are close, {f['qn_sqft']} versus {f['man_sqft']} square feet, so the Queens
-        advantage comes from lower rent, not bigger units. Among the well-sampled areas, Jersey City is at
-        {f['jc_sqft1k']} and Brooklyn at {f['bk_sqft1k']}.""")
+        This chart uses only the size sample, listings whose own page printed both rent and square feet. Each group of
+        bars is studio, one-bedroom, and two-bedroom for one area. Manhattan is tallest at every bedroom size, so it
+        costs the most per square foot. Faded hatched bars have fewer than 30 listings, so I do not lean on them. The
+        callout turns it into space: Queens gives {f['qn_sqft1k']} square feet per thousand dollars of rent against
+        {f['man_sqft1k']} in Manhattan, on sized one-bedrooms. Median sizes are close, so the Queens advantage comes
+        from lower rent, not bigger units.""")
 
     # 8. Recommendation and limits ------------------------------------------
     s = _new_slide(prs, 8, "Recommendation and limits")
