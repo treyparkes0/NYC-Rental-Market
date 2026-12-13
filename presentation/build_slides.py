@@ -281,9 +281,10 @@ def chart_forest(f: dict, w: float, h: float) -> Path:
 
 
 def chart_savings(f: dict, w: float, h: float) -> Path:
-    rows = [r for a, r in f["one_br"].items() if a != "Manhattan"]
+    # Areas with fewer than 30 one-bedroom listings are omitted (footnote on the slide).
+    rows = [r for a, r in f["one_br"].items() if a != "Manhattan" and int(r["n"]) >= 30]
     rows.sort(key=lambda r: -float(r["annual_savings_vs_manhattan"]))
-    highlight = {"Jersey City", "Brooklyn", "Queens"}
+    highlight = {r["area"] for r in rows if r["confidence"] == "High"}
     fig, ax = plt.subplots(figsize=(w, h))
     fig.subplots_adjust(left=0.27, right=0.99, top=0.99, bottom=0.04)
     top = max(float(r["annual_savings_vs_manhattan"]) for r in rows)
@@ -305,8 +306,6 @@ def chart_savings(f: dict, w: float, h: float) -> Path:
     ax.tick_params(axis="y", length=0)
     _clean_axes(ax, keep_y=True)
     ax.spines["left"].set_color("#999999")
-    ax.text(0.99, 0.03, "Hatched bars: n under 30 (Low confidence)", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=12, color=GRAY_HEX)
     path = CHARTS / "slide6_annual_savings.png"
     fig.savefig(path, dpi=200)
     plt.close(fig)
@@ -489,7 +488,7 @@ def build(f: dict) -> Presentation:
 
     # 2. Answer first --------------------------------------------------------
     s = _new_slide(prs, 2, "Where should a Manhattan worker rent?")
-    _text(s, MARGIN, 1.3, CONTENT_W, 0.7, "Jersey City or Brooklyn for savings. Queens for space.", 28, True, ORANGE,
+    _text(s, MARGIN, 1.3, CONTENT_W, 0.7, "Start with Jersey City or Brooklyn. Choose Queens for budget or space.", 28, True, ORANGE,
           PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
     gap, cw = 0.3, (CONTENT_W - 0.6) / 3
     top, ch = 2.35, 3.55
@@ -505,7 +504,7 @@ def build(f: dict) -> Presentation:
           f"Median asking rents, one snapshot ({f['snapshot']}), {f['main_model']} listings in the model.",
           18, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
-        Here is the answer first. For savings, look at Jersey City or Brooklyn. For space, look at Queens.
+        Here is the answer first. Start with Jersey City or Brooklyn. Choose Queens for budget or space.
         Three numbers carry it. A Manhattan one-bedroom has a median asking rent of {f['man_rent']} a month, on
         {f['man_n']} listings. Moving to Jersey City saves {f['jc_save']} a year at the median. And on the listings
         where the page printed both rent and square feet, Queens gives {f['qn_sqft1k']} square feet per thousand
@@ -595,11 +594,17 @@ def build(f: dict) -> Presentation:
         (f["man_40x"], 28, True, ORANGE, 0),
         ("income per year needed for a Manhattan 1BR at 40x rent", 16, False, WHITE, 0),
         ("40x is a landlord convention, not law", 14, False, WHITE, 4)], inset=0.1)
-    _takeaway(s, 6.2, f"Median to median, these three areas save {f['bk_save']} to {f['qn_save']} a year.")
+    high = [float(r["annual_savings_vs_manhattan"]) for r in f["one_br"].values()
+            if r["confidence"] == "High" and r["area"] != "Manhattan"]
+    hi_lo, hi_hi = money(min(high)), money(max(high))
+    _takeaway(s, 6.12, f"Median to median, High-confidence areas save {hi_lo} to {hi_hi} a year.", h=0.45)
+    _text(s, MARGIN, 6.6, CONTENT_W, 0.33, "Areas with fewer than 30 one-bedroom listings omitted.",
+          14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
         Versus the Manhattan one-bedroom median, Jersey City saves {f['jc_save']} a year, Brooklyn {f['bk_save']},
-        and Queens {f['qn_save']}. These are median-to-median differences, not a promise for any one lease. Some
-        small-sample areas show bigger savings, but they are hatched and have few listings. For scale, the common
+        and Queens {f['qn_save']}, and the Bronx saves {money(f['one_br']['Bronx']['annual_savings_vs_manhattan'])}.
+        The darker bars are the High-confidence areas. These are median-to-median differences, not a promise for any
+        one lease. I left out areas with fewer than 30 one-bedroom listings. For scale, the common
         40-times-rent screen implies about {f['man_40x']} in yearly income for a Manhattan one-bedroom. That 40x rule
         is a landlord convention, not a law.""")
 
@@ -627,9 +632,9 @@ def build(f: dict) -> Presentation:
     rec_h = (hh - 0.5 - 2 * col_gap) / 3
     _text(s, MARGIN, top, lw, 0.4, "Recommendation", 20, True, ORANGE, anchor=MSO_ANCHOR.MIDDLE)
     recs = [
-        ("Savings", f"Start in Jersey City ({f['jc_save']}/yr) or Brooklyn ({f['bk_save']}/yr)."),
-        ("Space", f"Choose Queens: {f['qn_sqft1k']} sq ft per $1,000 vs {f['man_sqft1k']} in Manhattan."),
-        ("Tight budget", f"Under $3,000, the High-confidence 1BR markets are Queens ({f['qn_rent']}) and the Bronx ({f['bx_rent']})."),
+        ("Start here", f"Jersey City or Brooklyn: High-confidence, $3,000\u2013$4,000 1BR band, save {f['jc_save']} and {f['bk_save']}/yr."),
+        ("Budget or space", f"Queens: {f['qn_rent']} 1BR, saves {f['qn_save']}/yr, {f['qn_sqft1k']} vs {f['man_sqft1k']} sq ft per $1,000."),
+        ("Tight budget", f"Under $3,000: Queens ({f['qn_rent']}) or the Bronx ({f['bx_rent']})."),
     ]
     for i, (head, body) in enumerate(recs):
         _card(s, MARGIN, top + 0.5 + i * (rec_h + col_gap), lw, rec_h,
@@ -646,11 +651,14 @@ def build(f: dict) -> Presentation:
               [(head, 18, True, NAVY, 0), (body, 18, False, BLACK, 2)], fill=PALE, align=PP_ALIGN.LEFT, inset=0.25, inset_y=0.08)
     _card(s, MARGIN, 6.05, CONTENT_W, 0.7, [("Questions?", 32, True, WHITE, 0)], fill=ORANGE, inset_y=0.03)
     _notes(s, f"""
-        So what should a Manhattan worker do? If you want savings, start in Jersey City or Brooklyn: {f['jc_save']}
-        and {f['bk_save']} a year at the median. If you want space, choose Queens. If your ceiling is $3,000, the two
-        High-confidence one-bedroom markets are Queens at {f['qn_rent']} and the Bronx at {f['bx_rent']}. Two limits
-        matter. This is one snapshot of asking rents, so it shows levels, not trends, and I did not measure commute
-        times. And FirstMover is {f['firstmover_pct']} percent of the model data, so the scraped buildings are a
+        So what should a Manhattan worker do? Start with Jersey City or Brooklyn: High-confidence markets in the
+        $3,000 to $4,000 one-bedroom band, saving {f['jc_save']} and {f['bk_save']} a year at the median. For budget
+        or space, choose Queens: {f['qn_rent']} for a one-bedroom, {f['qn_save']} a year saved, and
+        {f['qn_sqft1k']} versus {f['man_sqft1k']} square feet per thousand dollars. If your ceiling is $3,000, the two
+        High-confidence one-bedroom markets are Queens at {f['qn_rent']} and the Bronx at {f['bx_rent']}.
+        Queens and the Bronx save more, but I start with Jersey City and Brooklyn because they are High-confidence
+        mid-band markets; commute was not measured, so check travel time before signing. Two limits
+        matter. This is one snapshot of asking rents, so it shows levels, not trends. And FirstMover is {f['firstmover_pct']} percent of the model data, so the scraped buildings are a
         small slice. Thank you. Questions?""")
     return prs
 
