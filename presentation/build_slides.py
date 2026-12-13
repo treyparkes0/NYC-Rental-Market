@@ -300,6 +300,12 @@ def load_facts() -> dict:
     # Robustness: FirstMover-only holds count
     rob = _read_csv("phase4_robustness.csv")
     holds = [r for r in rob if r.get("firstmover_verdict") == "holds"]
+    bay_rob = next(r for r in rob if r["area"] == "Bayonne")
+    f["bay_model_n"] = _record(
+        "Bayonne listings in the model",
+        int(bay_rob["combined_n"]),
+        "outputs/tables/phase4_robustness.csv",
+    )
     f["fm_holds"] = _record(
         "FirstMover-only areas that hold",
         len(holds),
@@ -426,7 +432,6 @@ def _add_bullet(tf, text: str, size_pt: int = 18, color=BLACK, level: int = 0):
     buFont.set("typeface", "Calibri")
     buChar = OxmlElement("a:buChar")
     buChar.set("char", "•")
-    # Remove existing bullet nodes then add
     for child in list(pPr):
         if child.tag in (qn("a:buFont"), qn("a:buChar"), qn("a:buNone"), qn("a:buAutoNum")):
             pPr.remove(child)
@@ -473,7 +478,6 @@ def _placeholder(slide, left, top, width, height, filename: str, caption: str):
     tf.word_wrap = True
     tf.auto_size = None
     shape.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
-    # vertical center via anchor
     try:
         shape.text_frame._txBody.bodyPr.set("anchor", "ctr")
     except Exception:
@@ -693,7 +697,7 @@ def build(facts: dict) -> Presentation:
     prs = Presentation()
     prs.slide_width = SLIDE_W
     prs.slide_height = SLIDE_H
-    blank = prs.slide_layouts[6]  # blank
+    blank = prs.slide_layouts[6]
 
     # Slide 1 — Title
     s = prs.slides.add_slide(blank)
@@ -872,7 +876,7 @@ def build(facts: dict) -> Presentation:
         s,
         (
             "Cleaning keeps the file honest. "
-            f"I removed {facts['cross_dup']} cross-source duplicates when the same unit appeared in both sources. "
+            f"I removed {facts['cross_dup']} duplicate rows, mostly the same unit appearing in both sources. "
             f"I flagged non-asking rents and missing bedrooms—{facts['left_out']} scraped rows stay in the file "
             f"but leave the main model, which has {facts['main_model']} rows. "
             "Twelve zero-bath units stay in; eight implausible high bathroom counts are checked only in a "
@@ -986,8 +990,7 @@ def build(facts: dict) -> Presentation:
             f"Queens {facts['qn_adj']}, and Jersey City {facts['jc_adj']}—"
             f"with a ninety-five percent CI from {facts['jc_ci_lo']} to {facts['jc_ci_hi']}. "
             f"The Bronx is {facts['bx_adj']} percent lower. Bayonne is {facts['bay_adj']} percent lower, "
-            f"but that one-bedroom cell is {facts['bay_1br_conf']} with only {facts['bay_1br_n']} rows, "
-            "so I treat it carefully. "
+            f"and that figure comes from {facts['bay_model_n']} listings in the model. "
             f"R-squared is {facts['r_squared']}. On FirstMover alone the pattern holds for "
             f"{facts['fm_holds']} of {facts['fm_areas']} key areas. "
             f"One caveat: scraped building listings ask about {facts['scrape_prem']} percent more than the "
