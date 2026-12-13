@@ -2,7 +2,7 @@
 
 This is the assignment overview for the Hofstra web-scraping final project. It is the grading standard for the NYC and New Jersey rental project. The folder name remains NYC Rental Market Intelligence.
 
-The overview does not split "Project Content and Analysis" into smaller point rows. The build plan in [PROJECT_PLAN.md](PROJECT_PLAN.md) follows this text.
+The overview does not split "Project Content and Analysis" into smaller point rows.
 
 Filenames for this student use the last name Parkes:
 

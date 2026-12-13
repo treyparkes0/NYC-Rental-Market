@@ -2,7 +2,6 @@ project:
   name: NYC Rental Market Intelligence
   student_last_name: Parkes
   citation_style: author-date
-  current_phase: tier_4_cleaning_complete_awaiting_review
 
 paths:
   geographic_scope: config/geographic_scope.csv

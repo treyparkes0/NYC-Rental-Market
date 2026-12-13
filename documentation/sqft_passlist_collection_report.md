@@ -22,7 +22,7 @@ Class notes sequence only: `urllib.request`, student User-Agent, 4 second pause,
 
 A card is saved only when rent and square feet both appear in that card's `get_text()`. Stop on HTTP 403 / 429. No second header.
 
-Live script: `outputs/tables/_sqft_passlist_collect.py`
+The live collection ran on December 9, 2026, outside the notebooks. Its saved results are in the files listed below.
 
 ## Rows saved
 

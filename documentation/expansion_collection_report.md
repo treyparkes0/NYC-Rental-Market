@@ -1,7 +1,7 @@
 # Expansion collection report (FirstMover + Biltmore + Arabella)
 
 **Date:** December 9, 2026  
-**Status:** Collected and folded into cleaning. Waiting before Tier 5 charts.
+**Status:** Earlier interim report. It was written on December 9, 2026, before the New Jersey additions and the final cleaning, so the cleaning counts below are from that stage. The final counts are 14,436 combined rows and 600 scrape rows, shown in `notebooks/data_cleaning.ipynb`.
 
 ## What was collected
 
@@ -20,7 +20,7 @@ NYBits raw file untouched. Apartments.com / RentCafe / StreetEasy listing pages 
 | Metric | Value |
 |---|---:|
 | Total cleaned rows | 13,657 |
-| Scrape rows | ~583 |
+| Scrape rows | 583 at this stage (600 in the final file) |
 | Import rows (in-scope FirstMover) | rest |
 | Size sample (all) | 3,467 |
 | Size sample from scrapes only | ~116 |

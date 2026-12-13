@@ -161,10 +161,24 @@ def load_facts() -> dict:
 
     dup_path = TABLES / "cross_source_duplicates_removed.csv"
     with dup_path.open(newline="", encoding="utf-8") as fh:
-        dup_n = sum(1 for _ in csv.DictReader(fh))
-    f["cross_dup"] = _record(
-        "cross-source duplicates removed",
-        f"{dup_n:,}",
+        dup_rows = list(csv.DictReader(fh))
+    # Rows removed inside one source: exact same-unit repeats and repeats inside the NYBits New Jersey file.
+    within_reasons = {"exact_duplicate_same_unit", "within_nybits_nj"}
+    dup_within = sum(1 for r in dup_rows if r["reason"] in within_reasons)
+    dup_total = len(dup_rows)
+    f["dup_total"] = _record(
+        "duplicate rows removed",
+        f"{dup_total:,}",
+        "outputs/tables/cross_source_duplicates_removed.csv",
+    )
+    f["dup_cross"] = _record(
+        "duplicates removed across sources",
+        f"{dup_total - dup_within:,}",
+        "outputs/tables/cross_source_duplicates_removed.csv",
+    )
+    f["dup_within"] = _record(
+        "duplicates removed within a source",
+        f"{dup_within:,}",
         "outputs/tables/cross_source_duplicates_removed.csv",
     )
 
@@ -432,6 +446,9 @@ def _add_bullet(tf, text: str, size_pt: int = 18, color=BLACK, level: int = 0):
     buFont.set("typeface", "Calibri")
     buChar = OxmlElement("a:buChar")
     buChar.set("char", "•")
+    # Hanging indent: the bullet sits at the margin and the text starts one gap after it.
+    pPr.set("marL", str(285750 + 285750 * level))
+    pPr.set("indent", "-285750")
     for child in list(pPr):
         if child.tag in (qn("a:buFont"), qn("a:buChar"), qn("a:buNone"), qn("a:buAutoNum")):
             pPr.remove(child)
@@ -445,6 +462,16 @@ def _accent_bar(slide):
     shape.fill.solid()
     shape.fill.fore_color.rgb = NAVY
     shape.line.fill.background()
+
+
+def _takeaway(slide, left, top, width, text: str):
+    """One bold takeaway line under a chart."""
+    box, tf = _add_textbox(slide, left, top, width, Inches(0.75))
+    p = _clear_paragraphs(tf)
+    p.alignment = PP_ALIGN.CENTER
+    run = p.add_run()
+    _set_run(run, text, 18, bold=True, color=NAVY)
+    return box
 
 
 def _footer(slide, number: int):
@@ -737,12 +764,10 @@ def build(facts: dict) -> Presentation:
         s,
         (
             "Hi, I'm Trey Parkes. This project asks a practical question: if you work in Manhattan, "
-            "where should you rent—one of the five boroughs, or nearby New Jersey? "
-            f"I assembled {facts['rows_total']} listings from a November first through December tenth, "
-            "twenty twenty-six snapshot. "
-            "In about seven minutes I'll cover how I scraped and cleaned the data, "
-            "what the rents look like by area, what that means for savings, space, and income, "
-            "and a clear starting recommendation before questions."
+            "where should you rent, in one of the five boroughs or in nearby New Jersey? "
+            f"I assembled {facts['rows_total']} listings from a November 1 through December 10, 2026 snapshot. "
+            "In about seven minutes I will cover the scrape, the cleaning, the rent gaps, "
+            "and a starting recommendation."
         ),
     )
 
@@ -778,14 +803,14 @@ def build(facts: dict) -> Presentation:
     _set_notes(
         s,
         (
-            "Picture a young professional who works in Manhattan and is choosing a studio, one-bedroom, "
-            "or two-bedroom. I ask three things. First, how much do asking rents differ by area and by size? "
-            "Second, once bedrooms, baths, and source are held constant, how large is the discount "
-            "versus Manhattan? Third, what does that gap mean for yearly savings, space per dollar, "
-            "and the forty-times income screen landlords often use—a convention, not a law. "
-            "Geography is the five boroughs plus Hudson County New Jersey, including Fort Lee. "
-            "Nassau and Suffolk are out. Staten Island stays in the question even if the scrape is thin. "
-            "This is one November-to-December snapshot, not a trend."
+            "The renter is a young professional who works in Manhattan and is choosing a studio, "
+            "a one-bedroom, or a two-bedroom. I ask three things. How much do asking rents differ "
+            "by area and size? Once bedrooms, baths, and source are held constant, how large is "
+            "the discount versus Manhattan? And what does that gap mean for yearly savings, space per "
+            "dollar, and the 40x income screen, a landlord convention and not a law? "
+            "The geography is the five boroughs plus Hudson County, New Jersey, including Fort Lee. "
+            "Nassau and Suffolk are out, and Staten Island stays in the question even though the scrape is thin. "
+            "This is one November to December snapshot, not a trend."
         ),
     )
 
@@ -815,37 +840,34 @@ def build(facts: dict) -> Presentation:
     _set_notes(
         s,
         (
-            "Here's how I scraped it, step by step. "
-            "I only scraped sources I had checked first: their terms of use and robots.txt. "
-            "In Jupyter I build a urllib.request Request with my student User-Agent, then call urlopen. "
-            "I parse the HTML that comes back with BeautifulSoup and html.parser—no browser automation. "
-            "I loop the repeated cards on NYBits borough list pages and on building floor-plan or "
-            "available-units pages. I never open an individual listing URL. "
-            "I never take a price or size that shows up only after JavaScript runs, and I do not parse "
-            "JSON inside a script tag. Between requests I wait four seconds. "
-            "If I hit HTTP 403, 429, a CAPTCHA, or a login wall, I stop—I do not retry with a second "
-            "header or try to bypass anything. "
-            "RUN_SCRAPE stays False, so a graded re-run reuses the saved raw CSVs instead of hitting "
-            "the sites again. "
-            f"That scrape produced {facts['scrape']} rows: {facts['nybits']} from NYBits, "
+            "I only scraped sources I had checked first, including their terms of use and robots.txt. "
+            "In Jupyter I send each request with urllib.request and my student User-Agent, "
+            "then parse the HTML with BeautifulSoup. "
+            "I loop over the repeated cards on the NYBits borough list pages and on building floor-plan "
+            "pages. I never open an individual listing page, and I never take a price "
+            "or size that appears only after JavaScript runs. I wait 4 seconds between requests "
+            "and stop on HTTP 403, HTTP 429, a CAPTCHA, or a login wall. "
+            "RUN_SCRAPE stays False, so a re-run reads the saved CSV files. "
+            f"The scrape produced {facts['scrape']} rows: {facts['nybits']} from NYBits, "
             f"{facts['glenwood']} from Glenwood, and {facts['other_building_rows']} from "
             f"{facts['other_building_sites']} other building sites. "
-            f"I then imported {facts['firstmover']} FirstMover rows—a published StreetEasy-sourced CSV—"
-            "and I did not open those StreetEasy listing URLs. "
-            "Together that is fourteen thousand four hundred thirty-six listings."
+            f"I then imported {facts['firstmover']} FirstMover rows, a published CSV that came from StreetEasy, "
+            "without opening any StreetEasy listing URL. "
+            f"Together that is {facts['rows_total']} listings."
         ),
     )
 
     # Slide 4 — Cleaning + methods
     s = prs.slides.add_slide(blank)
     _accent_bar(s)
-    _title(s, f"Cleaning turned {facts['rows_total']} raw rows into a model-ready snapshot.", size=30)
+    _title(s, f"Cleaning turned {facts['rows_total']} combined rows into a model-ready snapshot.", size=30)
     # Two side-by-side columns (shortened so the funnel has clear lower space)
     left_box, left_tf = _add_textbox(s, Inches(0.5), Inches(1.25), Inches(5.9), Inches(3.7))
     _add_para(left_tf, "Cleaning", 22, bold=True, color=NAVY, space_after=12)
     _add_bullet(
         left_tf,
-        f"Dropped {facts['cross_dup']} cross-source duplicates; flagged basis/beds.",
+        f"Removed {facts['dup_total']} duplicate rows ({facts['dup_cross']} across sources, "
+        f"{facts['dup_within']} within a source)",
     )
     _add_bullet(
         left_tf,
@@ -875,17 +897,17 @@ def build(facts: dict) -> Presentation:
     _set_notes(
         s,
         (
-            "Cleaning keeps the file honest. "
-            f"I removed {facts['cross_dup']} duplicate rows, mostly the same unit appearing in both sources. "
-            f"I flagged non-asking rents and missing bedrooms—{facts['left_out']} scraped rows stay in the file "
+            f"I removed {facts['dup_total']} duplicate rows: {facts['dup_cross']} across sources and "
+            f"{facts['dup_within']} within a source. "
+            f"I flagged non-asking rents and missing bedrooms, so {facts['left_out']} scraped rows stay in the file "
             f"but leave the main model, which has {facts['main_model']} rows. "
-            "Twelve zero-bath units stay in; eight implausible high bathroom counts are checked only in a "
-            "sensitivity refit. I flag outlier rents; I do not drop them automatically. "
-            "Methods: medians within studio, one-bedroom, and two-bedroom cells; "
-            f"Kruskal-Wallis for one-bedrooms with epsilon-squared {facts['epsilon_sq']}; "
-            "and OLS on log monthly rent with area, bedroom group, bathrooms, and source, "
-            "Manhattan and FirstMover as baselines, building-clustered standard errors, with HC3 saved beside them. "
-            f"Highest VIF is {facts['max_vif']}. Breusch-Pagan is significant, so I do not lean on ordinary SEs."
+            f"{facts['bath_zero']} units with zero baths stay in, and {facts['bath_high']} implausible high bathroom counts "
+            "are checked only in a sensitivity refit. Outlier rents are flagged, not dropped. "
+            "For methods, I use medians within unit-size cells, "
+            f"a Kruskal-Wallis test for one-bedrooms with epsilon-squared {facts['epsilon_sq']}, "
+            "and OLS on log monthly rent with area, bedroom group, bathrooms, and source as controls. "
+            "Standard errors are clustered by building, with HC3 beside them. "
+            f"The highest VIF is {facts['max_vif']}. Breusch-Pagan is significant, so I rely on the robust errors."
         ),
     )
 
@@ -917,29 +939,34 @@ def build(facts: dict) -> Presentation:
         Inches(3.7),
         Inches(1.1),
         Inches(9.3),
-        Inches(5.85),
+        Inches(5.15),
+    )
+    _takeaway(
+        s,
+        Inches(3.7),
+        Inches(6.3),
+        Inches(9.3),
+        "Manhattan is the most expensive area for every unit size.",
     )
     _footer(s, 5)
     _set_notes(
         s,
         (
-            f"Start with sticker price. Manhattan's one-bedroom median is ${facts['man_1br_rent']} a month "
-            f"on {facts['man_1br_n']} listings—High confidence. "
-            f"Brooklyn's one-bedroom median is ${facts['bk_1br_rent']}. "
-            f"Hoboken matches that dollar median at ${facts['hob_1br_rent']}, but the cell is only "
-            f"{facts['hob_1br_conf']} confidence with n equals {facts['hob_1br_n']}. "
-            f"Jersey City sits at ${facts['jc_1br_rent']}, and Queens at ${facts['qn_1br_rent']}. "
-            "I label confidence simply: High at one hundred or more, Medium thirty to ninety-nine, "
-            "Low under thirty. "
-            "When I show the chart, use the area-by-bedroom median figure or the one-bedroom box plot—"
-            "Manhattan sits highest with the widest spread."
+            f"Start with sticker price. The Manhattan one-bedroom median is ${facts['man_1br_rent']} a month "
+            f"on {facts['man_1br_n']} listings, with High confidence. "
+            f"The Brooklyn one-bedroom median is ${facts['bk_1br_rent']}. "
+            f"Hoboken matches that at ${facts['hob_1br_rent']}, but its cell has only "
+            f"{facts['hob_1br_conf']} confidence with n equal to {facts['hob_1br_n']}. "
+            f"Jersey City is ${facts['jc_1br_rent']} and Queens is ${facts['qn_1br_rent']}. "
+            "Confidence is High at 100 or more listings, Medium at 30 to 99, and Low under 30. "
+            "Manhattan is the most expensive area for every unit size."
         ),
     )
 
     # Slide 6 — OLS gaps
     s = prs.slides.add_slide(blank)
     _accent_bar(s)
-    _title(s, "Same apartment, 26-57% less outside Manhattan.")
+    _title(s, "Similar apartments cost 26-57% less outside Manhattan.")
     pct_rows = [
         ("Brooklyn", f"{facts['bk_adj']}%"),
         ("Hoboken", f"{facts['hob_adj']}%"),
@@ -978,23 +1005,30 @@ def build(facts: dict) -> Presentation:
         Inches(5.45),
         Inches(1.15),
         Inches(7.63),
-        Inches(5.85),
+        Inches(5.1),
+    )
+    _takeaway(
+        s,
+        Inches(5.45),
+        Inches(6.3),
+        Inches(7.63),
+        "Every area is cheaper than Manhattan for a comparable unit.",
     )
     _footer(s, 6)
     _set_notes(
         s,
         (
-            "Medians mix different buildings. The regression asks a cleaner question: same bedroom group, "
-            "baths, and source, how much cheaper is each area than Manhattan? "
+            "Medians mix different buildings, so the regression asks a cleaner question: with the same "
+            "bedroom group, baths, and source, how much cheaper is each area than Manhattan? "
             f"Brooklyn is about {facts['bk_adj']} percent lower, Hoboken {facts['hob_adj']}, "
-            f"Queens {facts['qn_adj']}, and Jersey City {facts['jc_adj']}—"
-            f"with a ninety-five percent CI from {facts['jc_ci_lo']} to {facts['jc_ci_hi']}. "
-            f"The Bronx is {facts['bx_adj']} percent lower. Bayonne is {facts['bay_adj']} percent lower, "
-            f"and that figure comes from {facts['bay_model_n']} listings in the model. "
+            f"Queens {facts['qn_adj']}, and Jersey City {facts['jc_adj']}, "
+            f"with a 95 percent confidence interval from {facts['jc_ci_lo']} to {facts['jc_ci_hi']}. "
+            f"The Bronx is {facts['bx_adj']} percent lower. Bayonne is {facts['bay_adj']} percent lower "
+            f"on {facts['bay_model_n']} listings in the model. "
             f"R-squared is {facts['r_squared']}. On FirstMover alone the pattern holds for "
             f"{facts['fm_holds']} of {facts['fm_areas']} key areas. "
             f"One caveat: scraped building listings ask about {facts['scrape_prem']} percent more than the "
-            "broad import after controls—so my scrape is a premium segment, not the whole market."
+            "broad import after controls, so my scrape is a premium segment and not the whole market."
         ),
     )
 
@@ -1026,23 +1060,29 @@ def build(facts: dict) -> Presentation:
         Inches(4.95),
         Inches(1.15),
         Inches(8.0),
-        Inches(5.7),
+        Inches(5.1),
+    )
+    _takeaway(
+        s,
+        Inches(4.95),
+        Inches(6.3),
+        Inches(8.0),
+        "Leaving Manhattan saves about $19,000 a year on a one-bedroom.",
     )
     _footer(s, 7)
     _set_notes(
         s,
         (
-            "Translate the percent gaps into money a renter can feel. "
-            f"Versus a Manhattan one-bedroom median, Jersey City saves about ${facts['jc_annual']} a year, "
-            f"Brooklyn about ${facts['bk_annual']}, and Queens about ${facts['qn_annual']}. "
-            "Those are median-to-median differences, not a promise for every lease. "
-            f"Under the forty-times screening convention—not a law—a Manhattan one-bedroom median "
-            f"implies about ${facts['man_40x']} in annual income. "
+            f"Versus the Manhattan one-bedroom median, Jersey City saves about ${facts['jc_annual']} a year, "
+            f"Brooklyn ${facts['bk_annual']}, and Queens ${facts['qn_annual']}. "
+            "These are median-to-median differences, not a promise for every lease. "
+            f"Under the 40x screening convention, a Manhattan one-bedroom median implies about "
+            f"${facts['man_40x']} in annual income. "
             "On the size sample, where the same HTML page printed both rent and square feet, "
-            f"Queens offers about {facts['qn_sqft_per_1k']} square feet per thousand dollars of rent "
-            f"versus {facts['man_sqft_per_1k']} in Manhattan, at similar median sizes near "
+            f"Queens offers about {facts['qn_sqft_per_1k']} square feet per $1,000 of rent "
+            f"versus {facts['man_sqft_per_1k']} in Manhattan, at median sizes near "
             f"{facts['qn_sqft']} and {facts['man_sqft']} square feet. "
-            "So Queens is the space play; Jersey City and Brooklyn are the cash-flow play."
+            "Queens is the space choice. Jersey City and Brooklyn are the cash-flow choice."
         ),
     )
 
@@ -1069,16 +1109,15 @@ def build(facts: dict) -> Presentation:
     _set_notes(
         s,
         (
-            "Putting it together for the Manhattan worker: if you want a balance of savings and a short path "
-            "into the city, start in Jersey City or Brooklyn. "
-            "If maximizing space per rent dollar matters most, lean toward Queens on the sized sample. "
-            f"For High-confidence one-bedrooms under three thousand dollars, Queens at ${facts['qn_1br_rent']} "
+            "For the Manhattan worker who wants savings and a short path into the city, "
+            "start in Jersey City or Brooklyn. "
+            "If space per rent dollar matters most, lean toward Queens on the sized sample. "
+            f"For High-confidence one-bedrooms under $3,000, Queens at ${facts['qn_1br_rent']} "
             f"and the Bronx at ${facts['bx_1br_rent_rounded']} are the clear cells. "
-            "What this file cannot say: it is one snapshot, not a trend; "
-            f"FirstMover is {facts['firstmover_pct']} percent of the main model; "
-            "small-n areas stay labeled Low confidence; and I did not measure door-to-door commute times. "
-            "The natural next step is to rerun the polite scrape monthly and see whether these gaps move. "
-            "I'm happy to take questions."
+            "The limits: this is one snapshot, not a trend. "
+            f"FirstMover is {facts['firstmover_pct']} percent of the main model. "
+            "Small-n areas stay labeled Low confidence, and I did not measure door-to-door commute times. "
+            "The next step is to repeat the scrape monthly and see whether these gaps move."
         ),
     )
 

@@ -6,7 +6,7 @@ A young professional who works in Manhattan is choosing where to rent. The choic
 
 The question is where that renter gets the most apartment for the money, and what the trade-off is by area and by size. The file is a cross-section collected from November 1 to December 10, 2026. It is not a trend, and it is not the whole market.
 
-The grading standard is [RUBRIC.md](RUBRIC.md). The build plan is [PROJECT_PLAN.md](PROJECT_PLAN.md).
+The grading standard is [RUBRIC.md](RUBRIC.md).
 
 ## Snapshot
 

@@ -1,1 +1,1 @@
-"""Cleaning and location checks. Full cleaning starts in Phase 4."""
+"""Location lookup shared by the cleaning notebook and the tests."""

@@ -148,35 +148,12 @@ These 54 columns are the saved analysis file, in file order. `monthly_rent`, `be
 
 The 54 column names in the combined-file section above match `data/processed/listings_combined.csv` in name and order.
 
-Files whose names start with `_` are helper scripts or inspect notes used while collecting. They are not analysis results. The CSV files are the saved results.
+`_sqft_card_inspect.txt` is an inspect note from a collection check. It is not an analysis result. The CSV files are the saved results.
 
 
 | File | What it holds |
 |---|---|
-| `_broad_source_scan.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_chatgpt_shortlist_scan.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_collect_approved_expansion.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_execute_tier5_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_hudsonpm_recount.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
 | `_sqft_card_inspect.txt` | Inspect note from a collection check. Not an analysis table. |
-| `_sqft_feasibility_check.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_sqft_inspect_bozzuto.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_sqft_inspect_cards.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_sqft_passlist_collect.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_tier1_run_checks.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_tier1_terms_checks.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_tier2_write_notebooks.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_tier3_collect.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_tier3_inspect_cards.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_tier3_inspect_pages.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_tier3_write_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_tier4_clean.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_write_append_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_write_sqft_collection_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_write_sqft_feasibility_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_write_stats_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_write_tier4_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
-| `_write_tier5_notebook.py` | Helper script used while collecting or writing a notebook. Not an analysis table. |
 | `append_collection_summary.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |
 | `append_request_log.csv` | Request log from a collection step: URL, status, and time. Not listing rows. |
 | `broad_source_scan.csv` | Source-check or collection summary from an earlier tier. Not a Phase 3 to 5 result. |

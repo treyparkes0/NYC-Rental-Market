@@ -10,22 +10,31 @@ Do not build the ZIP in the cloud copy. Trey builds `FinalProject_Parkes.zip` on
 | `src/` | Supporting Python used by the tests |
 | `tests/` | Pytest checks |
 | `config/` | Settings, geography, and the source registry |
-| `data/processed/` | `listings_combined.csv`, the final cleaned table that every analysis notebook reads. The folder also holds `listings_cleaned.csv`, an older Tier 4 table that no notebook reads. It ships because the script copies the whole folder |
+| `data/processed/` | `listings_combined.csv`, the final cleaned table that every analysis notebook reads |
 | `data/external/` | StreetEasy November 2026 medians, HUD workbook, and the four-metro extract |
 | `outputs/` | Figures and tables |
-| `docs/` | Scraping walkthrough, sources, this checklist, and the report fact sheet |
+| `presentation/` | The slide builder, the deck, and the exported PDF |
+| `docs/` | Scraping walkthrough and sources |
 | `documentation/` | Data dictionary and collection notes |
 | `README.md` | How to run the project |
 | `requirements.txt` | Package list |
-| `RUBRIC.md` and `PROJECT_PLAN.md` | The assignment and the question |
+| `RUBRIC.md` | The assignment |
 | `data/raw/` | From Trey's laptop only. Copy it into the ZIP staging folder, then strip session tokens from that copy |
 
 ## Exclude
 
+The script removes these from the staging folder before it zips:
+
+- `outputs/tables/_*.py` and any self-check script
+- `PROJECT_PLAN.md` and `AGENTS.md`
+- `.cursor`
+- `docs/report_inputs.md` and `docs/zip_checklist.md`
+- `data/processed/listings_cleaned.csv`
+- `~$*.pptx` (PowerPoint lock files)
 - `.venv`, `venv`, and `env`
 - `.env` (`.env.example` may stay; it has no secrets)
 - `.git`
-- `__pycache__`, `.ipynb_checkpoints`, `.pytest_cache`
+- `__pycache__`, `.ipynb_checkpoints`, `.pytest_cache`, and other caches
 - Class notes (`OneDrive/Python Notes` is not in this repo)
 - Any BAN271 or Power BI file
 - `submission/*.zip` and `submission/*.pdf` if those folders get created later
@@ -38,14 +47,13 @@ Nothing in the project is over 10 MB. The largest files, measured on December 13
 |---|---:|
 | `data/raw/supplemental/firstmover_nyc_2026_11_raw.csv` | 9.8 MB |
 | `data/processed/listings_combined.csv` | 7.7 MB |
-| `data/processed/listings_cleaned.csv` (older table) | 5.4 MB |
 | `notebooks/exploratory_analysis.ipynb` | 2.0 MB |
 
 `data/raw` is gitignored, so it is not in git, but the files are on this machine (18 CSV files under `data/raw/scraped` and `data/raw/supplemental`). If a raw file grows past 10 MB, leave it in the ZIP and be ready to say so.
 
 ## PowerShell: stage, strip the copy, zip
 
-Run this from the project folder. It copies into a temp folder. It does not edit the original raw files.
+Run this from the project folder. It copies into a temp folder. It does not edit the original raw files or any other original file.
 
 ```powershell
 $root = Get-Location
@@ -56,8 +64,8 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 $include = @(
     "notebooks", "src", "tests", "config",
     "data\processed", "data\external", "outputs",
-    "docs", "documentation",
-    "README.md", "requirements.txt", "RUBRIC.md", "PROJECT_PLAN.md"
+    "presentation", "docs", "documentation",
+    "README.md", "requirements.txt", "RUBRIC.md"
 )
 foreach ($item in $include) {
     if (-not (Test-Path $item)) {
@@ -75,17 +83,40 @@ $rawParent = Split-Path $rawDest -Parent
 if (-not (Test-Path $rawParent)) { New-Item -ItemType Directory -Path $rawParent -Force | Out-Null }
 Copy-Item -Path "data\raw" -Destination $rawDest -Recurse -Force
 
+# Strip the session marker from the raw copy. Only files that contain it are rewritten,
+# and they are written as UTF-8 without a BOM.
+$utf8 = New-Object System.Text.UTF8Encoding($false)
 $marker = ";" + "j" + "sessionid="
+$pattern = [regex]::Escape($marker) + "[^?&\s""]*"
 Get-ChildItem -Path $rawDest -Recurse -File | Where-Object {
     $_.Extension -eq ".csv" -or $_.Extension -eq ".html" -or $_.Extension -eq ".txt"
 } | ForEach-Object {
-    $text = Get-Content -Path $_.FullName -Raw
-    $text = [regex]::Replace($text, [regex]::Escape($marker) + "[^?&\s""]*", "")
-    Set-Content -Path $_.FullName -Value $text -NoNewline
+    $text = [System.IO.File]::ReadAllText($_.FullName, $utf8)
+    if ($text.Contains($marker)) {
+        $text = [regex]::Replace($text, $pattern, "")
+        [System.IO.File]::WriteAllText($_.FullName, $text, $utf8)
+    }
 }
 
-Get-ChildItem -Path $stage -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
-Get-ChildItem -Path $stage -Recurse -Directory -Filter .ipynb_checkpoints | Remove-Item -Recurse -Force
+# Remove everything on the exclude list from the staging copy.
+$dropDirs = @(".venv", "venv", "env", ".git", ".cursor", "__pycache__", ".ipynb_checkpoints", ".pytest_cache", ".mypy_cache")
+Get-ChildItem -Path $stage -Recurse -Force -Directory | Where-Object { $dropDirs -contains $_.Name } |
+    Sort-Object { $_.FullName.Length } -Descending |
+    ForEach-Object { if (Test-Path $_.FullName) { Remove-Item $_.FullName -Recurse -Force } }
+
+$dropFiles = @(
+    "PROJECT_PLAN.md", "AGENTS.md", ".env",
+    "docs\report_inputs.md", "docs\zip_checklist.md",
+    "data\processed\listings_cleaned.csv"
+)
+foreach ($file in $dropFiles) {
+    $path = Join-Path $stage $file
+    if (Test-Path $path) { Remove-Item $path -Force }
+}
+Get-ChildItem -Path (Join-Path $stage "outputs\tables") -Filter "_*.py" -File -ErrorAction SilentlyContinue | Remove-Item -Force
+Get-ChildItem -Path $stage -Recurse -Force -File | Where-Object {
+    $_.Name -like '*selfcheck*.py' -or $_.Name -like '~$*.pptx'
+} | Remove-Item -Force
 
 $markerHits = @(Get-ChildItem -Path $stage -Recurse -File | Select-String -Pattern $marker -SimpleMatch)
 Write-Output ("Session marker count: " + $markerHits.Count)
@@ -96,4 +127,4 @@ Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip
 Write-Output $zip
 ```
 
-The originals under `data\raw` are only read by `Copy-Item`. The replace runs on the temp copy.
+The originals under `data\raw` are only read by `Copy-Item`. The marker strip and the exclusions run on the temp copy.
