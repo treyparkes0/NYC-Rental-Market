@@ -1,408 +1,363 @@
 """
-Build Presentation_Parkes.pptx (16:9) from docs/report_inputs.md and outputs/tables/*.csv.
+Build Presentation_Parkes.pptx (16:9, 8 slides) about the analysis.
 
-Do not invent numbers. Missing values become [CHECK].
-Run:  .venv\\Scripts\\python.exe presentation\\build_slides.py
+Every number comes from outputs/tables/*.csv or docs/report_inputs.md.
+Charts are drawn here from those tables at 200 dpi and saved in presentation/charts/.
+
+Run:   .venv\\Scripts\\python.exe presentation\\build_slides.py
+Export (PDF + one PNG per slide + overflow check, needs PowerPoint on Windows):
+       .venv\\Scripts\\python.exe presentation\\build_slides.py --export
 """
 
 from __future__ import annotations
 
 import csv
+import json
 import re
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
-from pptx import Presentation
-from pptx.dml.color import RGBColor
-from pptx.enum.dml import MSO_LINE_DASH_STYLE
-from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
-from pptx.oxml.ns import qn
-from pptx.oxml.xmlchemy import OxmlElement
-from pptx.util import Inches, Pt
+import matplotlib
 
-ROOT = Path(__file__).resolve().parents[1]
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
+from matplotlib.ticker import FuncFormatter  # noqa: E402
+from pptx import Presentation  # noqa: E402
+from pptx.dml.color import RGBColor  # noqa: E402
+from pptx.enum.shapes import MSO_SHAPE  # noqa: E402
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
+from pptx.oxml.ns import qn  # noqa: E402
+from pptx.oxml.xmlchemy import OxmlElement  # noqa: E402
+from pptx.util import Emu, Inches, Pt  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 TABLES = ROOT / "outputs" / "tables"
-FIGURES = ROOT / "outputs" / "figures"
 REPORT_INPUTS = ROOT / "docs" / "report_inputs.md"
-OUT_PPTX = Path(__file__).resolve().parent / "Presentation_Parkes.pptx"
+CHARTS = HERE / "charts"
+OUT_PPTX = HERE / "Presentation_Parkes.pptx"
+OUT_PDF = HERE / "Presentation_Parkes.pdf"
+PREVIEW = Path(tempfile.gettempdir()) / "parkes_deck_preview"
 
+# --- palette (navy / orange) --------------------------------------------------
+NAVY_HEX, ORANGE_HEX, TINT_HEX, GRAY_HEX = "#1F3A5F", "#E07A1F", "#8FA3BF", "#555555"
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 ORANGE = RGBColor(0xE0, 0x7A, 0x1F)
 GRAY = RGBColor(0x55, 0x55, 0x55)
-LIGHT_GRAY = RGBColor(0xF0, 0xF0, 0xF0)
-BORDER_GRAY = RGBColor(0x99, 0x99, 0x99)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 BLACK = RGBColor(0x22, 0x22, 0x22)
+PALE = RGBColor(0xEE, 0xF2, 0xF7)
 
-SLIDE_W = Inches(13.333)
-SLIDE_H = Inches(7.5)
+# --- layout grid (inches) -----------------------------------------------------
+SLIDE_W, SLIDE_H = Inches(13.333), Inches(7.5)
+MARGIN = 0.6
+CONTENT_W = 13.333 - 2 * MARGIN  # 12.133
+TITLE_TOP, TITLE_H, TITLE_PT = 0.3, 0.85, 32
+CONTENT_TOP = 1.3
+FOOTER_TOP = 7.02
 FOOTER = "Trey Parkes | NYC Rental Market Intelligence"
+MIN_PT = 14
 
-# Accumulates (display_label, value, source) for the audit printout.
 NUMBER_AUDIT: list[tuple[str, str, str]] = []
-CHECK_MARKERS: list[str] = []
-
-
-def _check(label: str) -> str:
-    CHECK_MARKERS.append(label)
-    return "[CHECK]"
 
 
 def _record(label: str, value, source: str) -> str:
-    text = str(value)
-    NUMBER_AUDIT.append((label, text, source))
-    return text
+    NUMBER_AUDIT.append((label, str(value), source))
+    return str(value)
+
+
+# --- facts --------------------------------------------------------------------
 
 
 def _read_csv(name: str) -> list[dict[str, str]]:
-    path = TABLES / name
-    with path.open(newline="", encoding="utf-8") as f:
+    with (TABLES / name).open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
 def _metric_map(name: str) -> dict[str, str]:
-    rows = _read_csv(name)
-    return {r["metric"]: r["value"] for r in rows}
+    return {r["metric"]: r["value"] for r in _read_csv(name)}
 
 
-def _report_text() -> str:
+def _report() -> str:
     return REPORT_INPUTS.read_text(encoding="utf-8")
 
 
 def _from_report(pattern: str, label: str) -> str:
-    text = _report_text()
-    m = re.search(pattern, text)
+    m = re.search(pattern, _report(), re.S)
     if not m:
-        return _check(label)
+        raise SystemExit(f"Report pattern not found for {label}: {pattern}")
     return _record(label, m.group(1), "docs/report_inputs.md")
 
 
+def money(x: float) -> str:
+    """$4,845 for whole dollars, $2,572.50 when the table has cents."""
+    x = float(x)
+    return f"${x:,.0f}" if abs(x - round(x)) < 1e-9 else f"${x:,.2f}"
+
+
 def load_facts() -> dict:
-    """Load every slide figure from report_inputs.md or outputs/tables CSVs."""
     f: dict = {}
     sample = _metric_map("phase3_sample_counts.csv")
-    phase4 = _metric_map("phase4_sample_counts.csv")
+    src = "outputs/tables/phase3_sample_counts.csv"
+    f["rows_total"] = _record("combined rows", f"{int(float(sample['rows_total'])):,}", src)
+    f["firstmover"] = _record("FirstMover rows", f"{int(float(sample['full_file_import'])):,}", src)
+    f["scrape"] = _record("scraped rows", f"{int(float(sample['full_file_scrape'])):,}", src)
+    f["main_model"] = _record("main-model rows", f"{int(float(sample['in_main_model_yes'])):,}", src)
+    f["left_out"] = _record("flagged / left out", f"{int(float(sample['in_main_model_no'])):,}", src)
+    share = 100.0 * float(sample["analysis_import"]) / float(sample["in_main_model_yes"])
+    f["firstmover_pct"] = _record("FirstMover share of model", f"{share:.1f}", src + " (13,836 / 14,356)")
 
-    def _int_comma(raw: str, label: str, source: str) -> str:
-        return _record(label, f"{int(float(raw)):,}", source)
-
-    f["rows_total"] = _int_comma(
-        sample["rows_total"], "combined rows", "outputs/tables/phase3_sample_counts.csv"
-    )
-    f["firstmover"] = _int_comma(
-        sample["full_file_import"],
-        "FirstMover rows",
-        "outputs/tables/phase3_sample_counts.csv",
-    )
-    f["scrape"] = _int_comma(
-        sample["full_file_scrape"],
-        "HTML scrape rows",
-        "outputs/tables/phase3_sample_counts.csv",
-    )
-    f["main_model"] = _int_comma(
-        sample["in_main_model_yes"],
-        "main-model rows",
-        "outputs/tables/phase3_sample_counts.csv",
-    )
-    f["analysis_scrape"] = _int_comma(
-        sample["analysis_scrape"],
-        "main-model scrape rows",
-        "outputs/tables/phase3_sample_counts.csv",
-    )
-    f["analysis_import"] = _int_comma(
-        sample["analysis_import"],
-        "main-model import rows",
-        "outputs/tables/phase3_sample_counts.csv",
-    )
-
-    # FirstMover share of main model (report_inputs + sample counts).
-    import_n = int(float(sample["analysis_import"]))
-    main_n = int(float(sample["in_main_model_yes"]))
-    share = 100.0 * import_n / main_n
-    f["firstmover_pct"] = _record(
-        "FirstMover share of main model",
-        f"{share:.1f}",
-        "outputs/tables/phase3_sample_counts.csv (13,836 / 14,356)",
-    )
-
-    nybits_m = re.search(r"\|\s*NYBits\s*\|\s*(\d+)\s+rows", _report_text())
-    if nybits_m:
-        f["nybits"] = _record("NYBits rows", int(nybits_m.group(1)), "docs/report_inputs.md")
-    else:
-        f["nybits"] = _check("NYBits rows")
-
-    # Glenwood + other building sites from phase25_missing_by_source.csv
-    by_source: dict[str, int] = {}
-    for row in _read_csv("phase25_missing_by_source.csv"):
-        if row["column"] == "listing_id":
-            by_source[row["source_name"]] = int(row["rows"])
-    glenwood = by_source.get("Glenwood")
-    if glenwood is None:
-        f["glenwood"] = _check("Glenwood rows")
-    else:
-        f["glenwood"] = _record("Glenwood rows", glenwood, "outputs/tables/phase25_missing_by_source.csv")
-
-    scrape_sources = {
-        k: v for k, v in by_source.items() if "FirstMover" not in k
+    f["nybits"] = _from_report(r"\|\s*NYBits\s*\|\s*(\d+)\s+rows", "NYBits rows")
+    by_source = {
+        r["source_name"]: int(r["rows"])
+        for r in _read_csv("phase25_missing_by_source.csv")
+        if r["column"] == "listing_id"
     }
-    other = {
-        k: v for k, v in scrape_sources.items() if k not in {"NYBits", "Glenwood"}
-    }
-    f["other_building_sites"] = _record(
-        "other building-site count",
-        len(other),
-        "outputs/tables/phase25_missing_by_source.csv",
-    )
-    f["other_building_rows"] = _record(
-        "other building-site rows",
-        sum(other.values()),
-        "outputs/tables/phase25_missing_by_source.csv",
-    )
+    sites = {k: v for k, v in by_source.items() if k not in {"NYBits"} and "FirstMover" not in k}
+    f["building_sites"] = _record("building sites scraped", len(sites), "outputs/tables/phase25_missing_by_source.csv")
+    f["building_rows"] = _record("building-site rows", sum(sites.values()), "outputs/tables/phase25_missing_by_source.csv")
+    if int(f["nybits"]) + sum(sites.values()) != int(f["scrape"].replace(",", "")):
+        raise SystemExit("NYBits + building rows do not add up to the scraped total")
 
-    dup_path = TABLES / "cross_source_duplicates_removed.csv"
-    with dup_path.open(newline="", encoding="utf-8") as fh:
-        dup_rows = list(csv.DictReader(fh))
-    # Rows removed inside one source: exact same-unit repeats and repeats inside the NYBits New Jersey file.
-    within_reasons = {"exact_duplicate_same_unit", "within_nybits_nj"}
-    dup_within = sum(1 for r in dup_rows if r["reason"] in within_reasons)
-    dup_total = len(dup_rows)
     f["dup_total"] = _record(
-        "duplicate rows removed",
-        f"{dup_total:,}",
+        "duplicate rows removed", f"{len(_read_csv('cross_source_duplicates_removed.csv')):,}",
         "outputs/tables/cross_source_duplicates_removed.csv",
     )
-    f["dup_cross"] = _record(
-        "duplicates removed across sources",
-        f"{dup_total - dup_within:,}",
-        "outputs/tables/cross_source_duplicates_removed.csv",
+    f["basis_out"] = _from_report(r"Reason `rent_basis_not_asking`\s*\|\s*(\d+)", "rent_basis_not_asking")
+    f["beds_out"] = _from_report(r"Reason `bedrooms_missing`\s*\|\s*(\d+)", "bedrooms_missing")
+    p4 = _metric_map("phase4_sample_counts.csv")
+    f["bath_zero"] = _record("zero-bath rows kept", int(float(p4["bathrooms_zero"])), "outputs/tables/phase4_sample_counts.csv")
+    f["bath_high"] = _record("implausible bath rows", int(float(p4["bathrooms_5_or_more"])), "outputs/tables/phase4_sample_counts.csv")
+    f["max_vif"] = _record(
+        "highest VIF", f"{max(float(r['vif']) for r in _read_csv('phase4_vif.csv')):.2f}", "outputs/tables/phase4_vif.csv"
     )
-    f["dup_within"] = _record(
-        "duplicates removed within a source",
-        f"{dup_within:,}",
-        "outputs/tables/cross_source_duplicates_removed.csv",
-    )
-
-    f["rent_basis_not_asking"] = _from_report(
-        r"Reason `rent_basis_not_asking`\s*\|\s*(\d+)",
-        "rent_basis_not_asking",
-    )
-    f["bedrooms_missing"] = _from_report(
-        r"Reason `bedrooms_missing`\s*\|\s*(\d+)",
-        "bedrooms_missing",
-    )
-    f["bath_zero"] = _record(
-        "zero bathrooms kept",
-        int(float(phase4["bathrooms_zero"])),
-        "outputs/tables/phase4_sample_counts.csv",
-    )
-    f["bath_high"] = _record(
-        "implausible high bathrooms",
-        int(float(phase4["bathrooms_5_or_more"])),
-        "outputs/tables/phase4_sample_counts.csv",
+    f["r2"] = _from_report(r"agrees at p < 0\.05\.\s*R-squared\s+(0\.\d+)", "OLS R-squared")
+    f["size_n"] = _from_report(r"log square feet\.\s*([\d,]+) rows", "size-sample rows")
+    f["pool_si"] = _from_report(r"Staten Island \((\d+)\) and Fort Lee", "Staten Island n")
+    f["pool_fl"] = _from_report(r"Staten Island \(\d+\) and Fort Lee \((\d+)\)", "Fort Lee n")
+    m = re.search(r"collected\s+([A-Za-z]+)\s+(\d+)\s+to\s+([A-Za-z]+)\s+(\d+),\s+(\d{4})", _report())
+    if not m:
+        raise SystemExit("snapshot dates not found in report_inputs.md")
+    f["snapshot"] = _record(
+        "snapshot", f"Nov {m.group(2)}\u2013Dec {m.group(4)}, {m.group(5)}", "docs/report_inputs.md"
     )
 
-    kw = _read_csv("phase4_kruskal_wallis.csv")
-    one_br_kw = next(r for r in kw if r["bedroom_name"] == "1BR")
-    eps = float(one_br_kw["epsilon_squared"])
-    f["epsilon_sq"] = _record(
-        "1BR Kruskal epsilon-squared",
-        f"{eps:.3f}",
-        "outputs/tables/phase4_kruskal_wallis.csv",
-    )
-    f["epsilon_sq_raw"] = _record(
-        "1BR Kruskal epsilon-squared (raw)",
-        one_br_kw["epsilon_squared"],
-        "outputs/tables/phase4_kruskal_wallis.csv",
-    )
-
-    f["r_squared"] = _from_report(r"R-squared\s+(0\.\d+)", "OLS R-squared")
-
-    vif_rows = _read_csv("phase4_vif.csv")
-    max_vif = max(float(r["vif"]) for r in vif_rows)
-    f["max_vif"] = _record("highest VIF", f"{max_vif:.2f}", "outputs/tables/phase4_vif.csv")
-
-    bp = _read_csv("phase4_breusch_pagan.csv")
-    # report_inputs states p < 0.001; confirm from table
-    bp_p = float(bp[0]["p_value"])
-    f["bp_p"] = _record(
-        "Breusch-Pagan p-value",
-        f"{bp_p:.3e}",
-        "outputs/tables/phase4_breusch_pagan.csv",
-    )
-
-    # 1BR decision rows
-    decision = _read_csv("decision_table.csv")
-    one_br = {
-        r["area"]: r
-        for r in decision
-        if r["bedroom_name"] == "1BR" or r.get("bedrooms_label") == "1"
-    }
-
-    def br(area: str, field: str, label: str, fmt: str = "g") -> str:
-        row = one_br.get(area)
-        if not row or row.get(field) in (None, ""):
-            return _check(label)
-        raw = row[field]
-        if fmt == "money0":
-            val = f"{int(float(raw)):,}"
-        elif fmt == "money1":
-            val = f"{float(raw):,.1f}"
-        elif fmt == "pct1":
-            val = f"{float(raw):.1f}"
-        elif fmt == "int":
-            val = f"{int(float(raw)):,}"
-        else:
-            val = raw
-        return _record(label, val, "outputs/tables/decision_table.csv")
-
-    f["man_1br_rent"] = br("Manhattan", "median_rent", "Manhattan 1BR median", "money0")
-    f["man_1br_n"] = br("Manhattan", "n", "Manhattan 1BR n", "int")
-    f["bk_1br_rent"] = br("Brooklyn", "median_rent", "Brooklyn 1BR median", "money0")
-    f["bk_1br_n"] = br("Brooklyn", "n", "Brooklyn 1BR n", "int")
-    f["bk_1br_conf"] = br("Brooklyn", "confidence", "Brooklyn 1BR confidence")
-    f["hob_1br_rent"] = br("Hoboken", "median_rent", "Hoboken 1BR median", "money0")
-    f["hob_1br_n"] = br("Hoboken", "n", "Hoboken 1BR n", "int")
-    f["hob_1br_conf"] = br("Hoboken", "confidence", "Hoboken 1BR confidence")
-    f["jc_1br_rent"] = br("Jersey City", "median_rent", "Jersey City 1BR median", "money0")
-    f["jc_1br_n"] = br("Jersey City", "n", "Jersey City 1BR n", "int")
-    f["qn_1br_rent"] = br("Queens", "median_rent", "Queens 1BR median", "money0")
-    f["qn_1br_n"] = br("Queens", "n", "Queens 1BR n", "int")
-    f["bx_1br_rent"] = br("Bronx", "median_rent", "Bronx 1BR median", "money1")
-    # Half-up so 2572.5 -> 2,573 (Python round() would banker's-round to 2572).
-    bx_raw = float(one_br["Bronx"]["median_rent"])
-    f["bx_1br_rent_rounded"] = _record(
-        "Bronx 1BR median (rounded for slides)",
-        f"{int(bx_raw + 0.5):,}",
-        "outputs/tables/decision_table.csv (rounded from 2572.5)",
-    )
-    f["bx_1br_n"] = br("Bronx", "n", "Bronx 1BR n", "int")
-
-    f["bk_adj"] = br("Brooklyn", "adjusted_percent", "Brooklyn OLS % vs Manhattan", "pct1")
-    f["hob_adj"] = br("Hoboken", "adjusted_percent", "Hoboken OLS % vs Manhattan", "pct1")
-    f["qn_adj"] = br("Queens", "adjusted_percent", "Queens OLS % vs Manhattan", "pct1")
-    f["jc_adj"] = br("Jersey City", "adjusted_percent", "Jersey City OLS % vs Manhattan", "pct1")
-    f["jc_ci_lo"] = br("Jersey City", "adjusted_percent_ci_low", "JC 95% CI low", "pct1")
-    f["jc_ci_hi"] = br("Jersey City", "adjusted_percent_ci_high", "JC 95% CI high", "pct1")
-    f["bx_adj"] = br("Bronx", "adjusted_percent", "Bronx OLS % vs Manhattan", "pct1")
-    f["bay_adj"] = br("Bayonne", "adjusted_percent", "Bayonne OLS % vs Manhattan", "pct1")
-    f["bay_1br_conf"] = br("Bayonne", "confidence", "Bayonne 1BR confidence")
-    f["bay_1br_n"] = br("Bayonne", "n", "Bayonne 1BR n", "int")
-
-    f["jc_annual"] = br("Jersey City", "annual_savings_vs_manhattan", "JC annual savings", "money0")
-    f["bk_annual"] = br("Brooklyn", "annual_savings_vs_manhattan", "Brooklyn annual savings", "money0")
-    f["qn_annual"] = br("Queens", "annual_savings_vs_manhattan", "Queens annual savings", "money0")
-
-    # Scraped premium from percent effects
-    pe = _read_csv("phase4_percent_effects.csv")
-    scrape_row = next(r for r in pe if r["label"] == "scrape")
-    f["scrape_prem"] = _record(
-        "scraped segment premium %",
-        f"{float(scrape_row['percent']):.1f}",
-        "outputs/tables/phase4_percent_effects.csv",
-    )
-    f["scrape_ci_lo"] = _record(
-        "scraped premium CI low",
-        f"{float(scrape_row['percent_ci_low']):.1f}",
-        "outputs/tables/phase4_percent_effects.csv",
-    )
-    f["scrape_ci_hi"] = _record(
-        "scraped premium CI high",
-        f"{float(scrape_row['percent_ci_high']):.1f}",
-        "outputs/tables/phase4_percent_effects.csv",
-    )
-
-    # Robustness: FirstMover-only holds count
-    rob = _read_csv("phase4_robustness.csv")
-    holds = [r for r in rob if r.get("firstmover_verdict") == "holds"]
-    bay_rob = next(r for r in rob if r["area"] == "Bayonne")
-    f["bay_model_n"] = _record(
-        "Bayonne listings in the model",
-        int(bay_rob["combined_n"]),
-        "outputs/tables/phase4_robustness.csv",
-    )
-    f["fm_holds"] = _record(
-        "FirstMover-only areas that hold",
-        len(holds),
-        "outputs/tables/phase4_robustness.csv",
-    )
-    f["fm_areas"] = _record(
-        "FirstMover-only area count",
-        len(rob),
-        "outputs/tables/phase4_robustness.csv",
-    )
-
-    # 40x income
-    income = _read_csv("phase5_income_40x.csv")
-    man_inc = next(
-        r for r in income if r["area"] == "Manhattan" and r["bedroom_name"] == "1BR"
-    )
-    f["man_40x"] = _record(
-        "Manhattan 1BR 40x income",
-        f"{int(float(man_inc['income_40x_median_rent'])):,}",
-        "outputs/tables/phase5_income_40x.csv",
-    )
-
-    # Space per $1000
-    value = _read_csv("phase5_value_ranking_1br.csv")
-    qn_val = next(r for r in value if r["area"] == "Queens")
-    man_val = next(r for r in value if r["area"] == "Manhattan")
-    f["qn_sqft_per_1k"] = _record(
-        "Queens sq ft per $1,000",
-        f"{float(qn_val['median_sqft_per_1000']):.1f}",
-        "outputs/tables/phase5_value_ranking_1br.csv",
-    )
-    f["man_sqft_per_1k"] = _record(
-        "Manhattan sq ft per $1,000",
-        f"{float(man_val['median_sqft_per_1000']):.1f}",
-        "outputs/tables/phase5_value_ranking_1br.csv",
-    )
-    f["qn_sqft"] = _record(
-        "Queens median sq ft (sized 1BR)",
-        f"{int(float(qn_val['median_sqft']))}",
-        "outputs/tables/phase5_value_ranking_1br.csv",
-    )
-    f["man_sqft"] = _record(
-        "Manhattan median sq ft (sized 1BR)",
-        f"{int(float(man_val['median_sqft']))}",
-        "outputs/tables/phase5_value_ranking_1br.csv",
-    )
-
-    f["snapshot"] = _from_report(
-        r"snapshot collected\s+([A-Za-z]+\s+\d+\s+to\s+[A-Za-z]+\s+\d+,\s+\d{4})",
-        "snapshot dates",
-    )
-    if f["snapshot"] == "[CHECK]":
-        # Fallback phrasing used in suggested slides section
-        alt = re.search(
-            r"Nov 1 to Dec 10,\s*2026",
-            _report_text(),
+    # 1BR rows from the decision table
+    one_br = {r["area"]: r for r in _read_csv("decision_table.csv") if r["bedroom_name"] == "1BR"}
+    f["one_br"] = one_br
+    for key, area in [("man", "Manhattan"), ("bk", "Brooklyn"), ("jc", "Jersey City"), ("qn", "Queens"), ("bx", "Bronx")]:
+        r = one_br[area]
+        f[f"{key}_rent"] = _record(f"{area} 1BR median", money(r["median_rent"]), "outputs/tables/decision_table.csv")
+        f[f"{key}_n"] = _record(f"{area} 1BR n", f"{int(r['n']):,}", "outputs/tables/decision_table.csv")
+        f[f"{key}_save"] = _record(
+            f"{area} annual savings", money(r["annual_savings_vs_manhattan"]), "outputs/tables/decision_table.csv"
         )
-        if alt:
-            f["snapshot"] = _record(
-                "snapshot dates",
-                "November 1 to December 10, 2026",
-                "docs/report_inputs.md",
-            )
+        f[f"{key}_adj"] = _record(f"{area} adjusted %", f"{abs(float(r['adjusted_percent'])):.1f}", "outputs/tables/decision_table.csv")
+    f["jc_ci_lo"] = _record("JC CI low", f"{abs(float(one_br['Jersey City']['adjusted_percent_ci_low'])):.1f}", "outputs/tables/decision_table.csv")
+    f["jc_ci_hi"] = _record("JC CI high", f"{abs(float(one_br['Jersey City']['adjusted_percent_ci_high'])):.1f}", "outputs/tables/decision_table.csv")
+    f["hob_rent"] = money(one_br["Hoboken"]["median_rent"])
 
-    # Left out of model
-    f["left_out"] = _from_report(
-        r"Left out of the model\s*\|\s*(\d+)\s+rows",
-        "left out of model",
+    income = next(
+        r for r in _read_csv("phase5_income_40x.csv") if r["area"] == "Manhattan" and r["bedroom_name"] == "1BR"
     )
+    f["man_40x"] = _record("Manhattan 40x income", money(income["income_40x_median_rent"]), "outputs/tables/phase5_income_40x.csv")
 
+    value = {r["area"]: r for r in _read_csv("phase5_value_ranking_1br.csv")}
+    f["value"] = value
+    for key, area in [("qn", "Queens"), ("man", "Manhattan"), ("jc", "Jersey City"), ("bk", "Brooklyn")]:
+        f[f"{key}_sqft1k"] = _record(
+            f"{area} sq ft per $1,000", f"{float(value[area]['median_sqft_per_1000']):.1f}", "outputs/tables/phase5_value_ranking_1br.csv"
+        )
+        f[f"{key}_sqft"] = _record(
+            f"{area} median sq ft", f"{int(float(value[area]['median_sqft']))}", "outputs/tables/phase5_value_ranking_1br.csv"
+        )
+        f[f"{key}_sqft_n"] = _record(f"{area} sized n", value[area]["n"], "outputs/tables/phase5_value_ranking_1br.csv")
+
+    # Percent effects (area rows) and robustness
+    pe = [r for r in _read_csv("phase4_percent_effects.csv") if r["term_group"] == "area"]
+    f["area_effects"] = pe
+    named = [abs(float(r["percent"])) for r in pe]
+    f["gap_lo"] = _record("smallest area gap (rounded)", f"{round(min(named))}", "outputs/tables/phase4_percent_effects.csv")
+    f["gap_hi"] = _record("largest area gap (rounded)", f"{round(max(named))}", "outputs/tables/phase4_percent_effects.csv")
+    rob = _read_csv("phase4_robustness.csv")
+    f["robust"] = rob
+    f["fm_holds"] = _record("FirstMover-only holds", sum(r["firstmover_verdict"] == "holds" for r in rob), "outputs/tables/phase4_robustness.csv")
+    f["fm_areas"] = _record("key areas", len(rob), "outputs/tables/phase4_robustness.csv")
     return f
+
+
+# --- charts (200 dpi, drawn at the exact size they are placed) ----------------
+
+
+def _setup_fonts() -> None:
+    names = {f.name for f in font_manager.fontManager.ttflist}
+    plt.rcParams["font.family"] = "Calibri" if "Calibri" in names else "DejaVu Sans"
+    plt.rcParams["axes.unicode_minus"] = False
+
+
+def _wrap(area: str) -> str:
+    if area == "West New York":
+        return "West New\nYork"
+    return area.replace(" ", "\n", 1)
+
+
+def _clean_axes(ax, keep_y: bool = False, keep_x: bool = False) -> None:
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    if not keep_y:
+        ax.spines["left"].set_visible(False)
+    if not keep_x:
+        ax.spines["bottom"].set_color("#999999")
+
+
+def _hatch_note(ax, x, y, ha="right", va="top") -> None:
+    ax.text(x, y, "Hatched bars: n under 30 (Low confidence)", transform=ax.transAxes,
+            ha=ha, va=va, fontsize=12, color=GRAY_HEX)
+
+
+def chart_rent_by_area(f: dict, w: float, h: float) -> Path:
+    rows = sorted(f["one_br"].values(), key=lambda r: -float(r["median_rent"]))
+    fig, ax = plt.subplots(figsize=(w, h))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.93, bottom=0.2)
+    for i, r in enumerate(rows):
+        v = float(r["median_rent"])
+        low = r["confidence"] == "Low"
+        color = ORANGE_HEX if r["area"] == "Manhattan" else NAVY_HEX
+        ax.bar(i, v, width=0.72, color=color, hatch="///" if low else None, edgecolor="white", linewidth=0)
+        ax.text(i, v + 80, money(v), ha="center", va="bottom", fontsize=13, fontweight="bold",
+                color=ORANGE_HEX if r["area"] == "Manhattan" else NAVY_HEX)
+    ax.set_xticks(range(len(rows)))
+    ax.set_xticklabels([f"{_wrap(r['area'])}\nn={int(r['n']):,}" for r in rows], fontsize=12)
+    ax.set_yticks([])
+    ax.set_ylim(0, max(float(r["median_rent"]) for r in rows) * 1.12)
+    ax.set_xlim(-0.6, len(rows) - 0.4)
+    ax.tick_params(axis="x", length=0)
+    _clean_axes(ax)
+    _hatch_note(ax, 0.995, 0.97)
+    path = CHARTS / "slide4_1br_median_rent.png"
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+    return path
+
+
+def chart_forest(f: dict, w: float, h: float) -> Path:
+    n_by_area = {r["area"]: int(r["combined_n"]) for r in f["robust"]}
+    pooled_n = int(f["pool_si"]) + int(f["pool_fl"])
+    rows = [r for r in f["area_effects"] if not r["label"].startswith("Small sample")]
+    rows.sort(key=lambda r: -float(r["percent"]))  # smallest discount on top
+    pooled = next(r for r in f["area_effects"] if r["label"].startswith("Small sample"))
+    fig, ax = plt.subplots(figsize=(w, h))
+    fig.subplots_adjust(left=0.2, right=0.985, top=0.99, bottom=0.17)
+    labels = []
+    for i, r in enumerate(rows + [pooled]):
+        is_pool = r is pooled
+        color = "#8C8C8C" if is_pool else NAVY_HEX
+        p, lo, hi = float(r["percent"]), float(r["percent_ci_low"]), float(r["percent_ci_high"])
+        ax.errorbar(p, i, xerr=[[p - lo], [hi - p]], fmt="o", color=color, ecolor=color,
+                    capsize=4, markersize=9, elinewidth=2.2)
+        ax.text(lo - 1.0, i, f"{p:.1f}%", ha="right", va="center", fontsize=14, fontweight="bold", color=color)
+        if is_pool:
+            labels.append(f"Staten Island + Fort Lee  n={pooled_n}")
+        else:
+            labels.append(f"{r['label']}  n={n_by_area[r['label']]:,}")
+    ax.set_yticks(range(len(labels)))
+    ax.set_yticklabels(labels, fontsize=14)
+    ax.invert_yaxis()
+    ax.axvline(0, color="#333333", linewidth=1)
+    ax.set_xlim(min(float(r["percent_ci_low"]) for r in rows + [pooled]) - 12, 3)
+    ax.set_xlabel("Percent difference versus Manhattan (95% CI)", fontsize=14)
+    ax.tick_params(axis="x", labelsize=12)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    ax.grid(axis="x", color="#E3E3E3")
+    ax.set_axisbelow(True)
+    _clean_axes(ax, keep_y=True)
+    path = CHARTS / "slide5_adjusted_gap_forest.png"
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+    return path
+
+
+def chart_savings(f: dict, w: float, h: float) -> Path:
+    rows = [r for a, r in f["one_br"].items() if a != "Manhattan"]
+    rows.sort(key=lambda r: -float(r["annual_savings_vs_manhattan"]))
+    highlight = {"Jersey City", "Brooklyn", "Queens"}
+    fig, ax = plt.subplots(figsize=(w, h))
+    fig.subplots_adjust(left=0.27, right=0.99, top=0.99, bottom=0.04)
+    top = max(float(r["annual_savings_vs_manhattan"]) for r in rows)
+    for i, r in enumerate(rows):
+        v = float(r["annual_savings_vs_manhattan"])
+        color = NAVY_HEX if r["area"] in highlight else TINT_HEX
+        ax.barh(i, v, height=0.7, color=color, hatch="///" if r["confidence"] == "Low" else None,
+                edgecolor="white", linewidth=0)
+        ax.text(v + top * 0.015, i, f"${v:,.0f}", va="center", ha="left", fontsize=14,
+                fontweight="bold" if r["area"] in highlight else "normal", color=NAVY_HEX)
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([f"{r['area']}  n={int(r['n']):,}" for r in rows], fontsize=13)
+    for lab, r in zip(ax.get_yticklabels(), rows):
+        if r["area"] in highlight:
+            lab.set_fontweight("bold")
+    ax.invert_yaxis()
+    ax.set_xticks([])
+    ax.set_xlim(0, top * 1.16)
+    ax.tick_params(axis="y", length=0)
+    _clean_axes(ax, keep_y=True)
+    ax.spines["left"].set_color("#999999")
+    ax.text(0.99, 0.03, "Hatched bars: n under 30 (Low confidence)", transform=ax.transAxes,
+            ha="right", va="bottom", fontsize=12, color=GRAY_HEX)
+    path = CHARTS / "slide6_annual_savings.png"
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+    return path
+
+
+def chart_space(f: dict, w: float, h: float) -> Path:
+    rows = sorted(f["value"].values(), key=lambda r: -float(r["median_sqft_per_1000"]))
+    fig, ax = plt.subplots(figsize=(w, h))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.93, bottom=0.21)
+    for i, r in enumerate(rows):
+        v = float(r["median_sqft_per_1000"])
+        if r["area"] == "Manhattan":
+            color = ORANGE_HEX
+        elif r["area"] == "Queens":
+            color = NAVY_HEX
+        else:
+            color = TINT_HEX
+        ax.bar(i, v, width=0.72, color=color, hatch="///" if r["confidence"] == "Low" else None,
+               edgecolor="white", linewidth=0)
+        ax.text(i, v + 6, f"{v:.1f}", ha="center", va="bottom", fontsize=14,
+                fontweight="bold" if r["area"] in {"Queens", "Manhattan"} else "normal",
+                color=ORANGE_HEX if r["area"] == "Manhattan" else NAVY_HEX)
+    ax.set_xticks(range(len(rows)))
+    ax.set_xticklabels([f"{_wrap(r['area'])}\nn={int(r['n']):,}" for r in rows], fontsize=12)
+    for lab, r in zip(ax.get_xticklabels(), rows):
+        if r["area"] in {"Queens", "Manhattan"}:
+            lab.set_fontweight("bold")
+    ax.set_yticks([])
+    ax.set_ylim(0, max(float(r["median_sqft_per_1000"]) for r in rows) * 1.12)
+    ax.set_xlim(-0.6, len(rows) - 0.4)
+    ax.tick_params(axis="x", length=0)
+    _clean_axes(ax)
+    _hatch_note(ax, 0.995, 0.97)
+    ax.text(0.995, 0.88, "Square feet per $1,000 of monthly rent, sized 1BR listings", transform=ax.transAxes,
+            ha="right", va="top", fontsize=12, color=GRAY_HEX)
+    path = CHARTS / "slide7_sqft_per_1000.png"
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+    return path
 
 
 # --- pptx helpers -------------------------------------------------------------
 
 
-def _set_run(run, text: str, size_pt: int, bold: bool = False, color=BLACK, font_name: str = "Calibri"):
+def _set_run(run, text: str, size_pt: float, bold: bool = False, color=BLACK, font_name: str = "Calibri"):
     run.text = text
     run.font.name = font_name
     run.font.size = Pt(size_pt)
     run.font.bold = bold
     run.font.color.rgb = color
-    # Force East Asian / Latin font for Calibri on Windows export
     rPr = run._r.get_or_add_rPr()
     for tag in ("latin", "ea", "cs"):
         el = rPr.find(qn(f"a:{tag}"))
@@ -412,792 +367,374 @@ def _set_run(run, text: str, size_pt: int, bold: bool = False, color=BLACK, font
         el.set("typeface", font_name)
 
 
-def _add_textbox(slide, left, top, width, height, word_wrap: bool = True):
-    box = slide.shapes.add_textbox(left, top, width, height)
-    tf = box.text_frame
-    tf.word_wrap = word_wrap
-    return box, tf
-
-
-def _clear_paragraphs(tf):
-    p = tf.paragraphs[0]
-    p.clear()
-    return p
-
-
-def _add_para(tf, text: str, size_pt: int, bold: bool = False, color=BLACK, space_before: int = 0, space_after: int = 6, align=PP_ALIGN.LEFT):
-    if tf.paragraphs[0].text == "" and len(tf.paragraphs) == 1 and not tf.paragraphs[0].runs:
-        p = tf.paragraphs[0]
-    else:
-        p = tf.add_paragraph()
-    p.alignment = align
-    p.space_before = Pt(space_before)
-    p.space_after = Pt(space_after)
-    run = p.add_run()
-    _set_run(run, text, size_pt, bold=bold, color=color)
-    return p
-
-
-def _add_bullet(tf, text: str, size_pt: int = 18, color=BLACK, level: int = 0):
-    p = _add_para(tf, text, size_pt, color=color, space_before=2, space_after=4)
-    p.level = level
-    pPr = p._p.get_or_add_pPr()
-    buFont = OxmlElement("a:buFont")
-    buFont.set("typeface", "Calibri")
-    buChar = OxmlElement("a:buChar")
-    buChar.set("char", "•")
-    # Hanging indent: the bullet sits at the margin and the text starts one gap after it.
-    pPr.set("marL", str(285750 + 285750 * level))
-    pPr.set("indent", "-285750")
-    for child in list(pPr):
-        if child.tag in (qn("a:buFont"), qn("a:buChar"), qn("a:buNone"), qn("a:buAutoNum")):
-            pPr.remove(child)
-    pPr.append(buFont)
-    pPr.append(buChar)
-    return p
-
-
-def _accent_bar(slide):
-    shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), SLIDE_W, Inches(0.08))
-    shape.fill.solid()
-    shape.fill.fore_color.rgb = NAVY
-    shape.line.fill.background()
-
-
-def _takeaway(slide, left, top, width, text: str):
-    """One bold takeaway line under a chart."""
-    box, tf = _add_textbox(slide, left, top, width, Inches(0.75))
-    p = _clear_paragraphs(tf)
-    p.alignment = PP_ALIGN.CENTER
-    run = p.add_run()
-    _set_run(run, text, 18, bold=True, color=NAVY)
-    return box
-
-
-def _footer(slide, number: int):
-    box, tf = _add_textbox(slide, Inches(0.4), Inches(7.1), Inches(10.5), Inches(0.3))
-    p = _clear_paragraphs(tf)
-    run = p.add_run()
-    _set_run(run, FOOTER, 12, color=GRAY)
-    box2, tf2 = _add_textbox(slide, Inches(11.5), Inches(7.1), Inches(1.4), Inches(0.3))
-    p2 = _clear_paragraphs(tf2)
-    p2.alignment = PP_ALIGN.RIGHT
-    run2 = p2.add_run()
-    _set_run(run2, str(number), 12, color=GRAY)
-
-
-def _title(slide, text: str, size: int = 32):
-    box, tf = _add_textbox(slide, Inches(0.45), Inches(0.25), Inches(12.4), Inches(0.95))
-    p = _clear_paragraphs(tf)
-    run = p.add_run()
-    _set_run(run, text, size, bold=True, color=NAVY)
-    return box
-
-
-def _placeholder(slide, left, top, width, height, filename: str, caption: str):
-    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
-    shape.fill.solid()
-    shape.fill.fore_color.rgb = LIGHT_GRAY
-    shape.line.color.rgb = BORDER_GRAY
-    shape.line.width = Pt(1.5)
-    shape.line.dash_style = MSO_LINE_DASH_STYLE.DASH
-    tf = shape.text_frame
+def _frame(tf, inset: float = 0.0, anchor=MSO_ANCHOR.TOP) -> None:
     tf.word_wrap = True
     tf.auto_size = None
-    shape.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
-    try:
-        shape.text_frame._txBody.bodyPr.set("anchor", "ctr")
-    except Exception:
-        pass
-    p = _clear_paragraphs(tf)
-    p.alignment = PP_ALIGN.CENTER
-    run = p.add_run()
-    _set_run(run, f"PLACEHOLDER - insert {filename}", 16, bold=True, color=NAVY)
-    p2 = tf.add_paragraph()
-    p2.alignment = PP_ALIGN.CENTER
-    p2.space_before = Pt(8)
-    run2 = p2.add_run()
-    _set_run(run2, caption, 14, color=GRAY)
-    return shape
+    tf.margin_left = tf.margin_right = Inches(inset)
+    tf.margin_top = tf.margin_bottom = Inches(inset)
+    tf.vertical_anchor = anchor
 
 
-def _add_picture_fit(slide, image_path: Path, left, top, width, height):
-    """Place an image inside the given box, keeping aspect ratio and centering."""
-    from PIL import Image
-
-    path = Path(image_path)
-    with Image.open(path) as im:
-        iw, ih = im.size
-    img_aspect = iw / float(ih)
-    box_w = float(width)
-    box_h = float(height)
-    box_aspect = box_w / box_h
-    if img_aspect > box_aspect:
-        new_w = width
-        new_h = int(width / img_aspect)
-    else:
-        new_h = height
-        new_w = int(height * img_aspect)
-    left_adj = left + (width - new_w) // 2
-    top_adj = top + (height - new_h) // 2
-    return slide.shapes.add_picture(str(path), left_adj, top_adj, new_w, new_h)
+def _para(tf, text: str, size: float, bold=False, color=BLACK, align=PP_ALIGN.LEFT, before=0, after=0):
+    p = tf.paragraphs[0] if (len(tf.paragraphs) == 1 and not tf.paragraphs[0].runs) else tf.add_paragraph()
+    p.alignment = align
+    p.space_before = Pt(before)
+    p.space_after = Pt(after)
+    _set_run(p.add_run(), text, size, bold=bold, color=color)
+    return p
 
 
-def _navy_label_box(slide, left, top, width, height, text: str, font_size: int = 14):
-    """Navy rounded rectangle with centered white Calibri text."""
-    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
-    shape.fill.solid()
-    shape.fill.fore_color.rgb = NAVY
-    shape.line.fill.background()
-    tf = shape.text_frame
-    tf.word_wrap = True
-    try:
-        shape.text_frame._txBody.bodyPr.set("anchor", "ctr")
-    except Exception:
-        pass
-    p = _clear_paragraphs(tf)
-    p.alignment = PP_ALIGN.CENTER
-    run = p.add_run()
-    _set_run(run, text, font_size, bold=True, color=WHITE)
-    return shape
+def _text(slide, x, y, w, h, text, size, bold=False, color=BLACK, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
+    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    _frame(box.text_frame, 0.0, anchor)
+    _para(box.text_frame, text, size, bold, color, align)
+    return box
 
 
-def _orange_arrow(slide, left, top, width, height, *, down: bool = True):
-    """Filled orange arrow pointing down (default) or right."""
-    shape_type = MSO_SHAPE.DOWN_ARROW if down else MSO_SHAPE.RIGHT_ARROW
-    shape = slide.shapes.add_shape(shape_type, left, top, width, height)
-    shape.fill.solid()
-    shape.fill.fore_color.rgb = ORANGE
-    shape.line.fill.background()
-    return shape
+def _card(slide, x, y, w, h, lines, fill=NAVY, shape=MSO_SHAPE.ROUNDED_RECTANGLE, align=PP_ALIGN.CENTER, inset=0.15, inset_y=None):
+    """lines = [(text, size, bold, color, space_before_pt), ...] inside one filled shape."""
+    s = slide.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h))
+    if shape == MSO_SHAPE.ROUNDED_RECTANGLE:
+        s.adjustments[0] = 0.08
+    s.fill.solid()
+    s.fill.fore_color.rgb = fill
+    s.line.fill.background()
+    s.shadow.inherit = False
+    _frame(s.text_frame, inset, MSO_ANCHOR.MIDDLE)
+    if inset_y is not None:
+        s.text_frame.margin_top = s.text_frame.margin_bottom = Inches(inset_y)
+    for text, size, bold, color, before in lines:
+        _para(s.text_frame, text, size, bold, color, align, before=before)
+    return s
 
 
-def _methods_flow(slide, left, top, width, height):
-    """Vertical scrape → combine flow for slide 3 (replaces gray placeholder)."""
-    labels = [
-        "NYBits + 14 building sites (600 scraped rows)",
-        "Python scraper (urllib + BeautifulSoup)",
-        "FirstMover open data (13,836 rows)",
-        "14,436 combined listings",
-    ]
-    n_boxes = len(labels)
-    n_arrows = n_boxes - 1
-    pad_x = Inches(0.15)
-    box_w = width - 2 * pad_x
-    arrow_h = Inches(0.28)
-    arrow_w = Inches(0.32)
-    gap = Inches(0.06)
-    usable = height - n_arrows * (arrow_h + 2 * gap)
-    box_h = usable / n_boxes
-    y = top
-    for i, label in enumerate(labels):
-        _navy_label_box(slide, left + pad_x, y, box_w, box_h, label, font_size=13)
-        y = y + box_h
-        if i < n_arrows:
-            y = y + gap
-            _orange_arrow(
-                slide,
-                left + (width - arrow_w) // 2,
-                y,
-                arrow_w,
-                arrow_h,
-                down=True,
-            )
-            y = y + arrow_h + gap
+def _arrow(slide, x, y, w, h):
+    s = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x), Inches(y), Inches(w), Inches(h))
+    s.fill.solid()
+    s.fill.fore_color.rgb = ORANGE
+    s.line.fill.background()
+    s.shadow.inherit = False
+    return s
 
 
-def _cleaning_funnel(slide, left, top, width, height, facts: dict):
-    """Horizontal 3-step cleaning funnel for the empty lower area of slide 4."""
-    labels = [
-        f"{facts['rows_total']} combined",
-        f"{facts['left_out']} flagged out",
-        f"{facts['main_model']} in model",
-    ]
-    n_boxes = len(labels)
-    n_arrows = n_boxes - 1
-    arrow_w = Inches(0.38)
-    arrow_h = Inches(0.28)
-    gap = Inches(0.1)
-    usable_w = width - n_arrows * (arrow_w + 2 * gap)
-    box_w = usable_w / n_boxes
-    box_h = height
-    x = left
-    for i, label in enumerate(labels):
-        _navy_label_box(slide, x, top, box_w, box_h, label, font_size=16)
-        x = x + box_w
-        if i < n_arrows:
-            x = x + gap
-            _orange_arrow(
-                slide,
-                x,
-                top + (box_h - arrow_h) // 2,
-                arrow_w,
-                arrow_h,
-                down=False,
-            )
-            x = x + arrow_w + gap
+def _accent_bar(slide) -> None:
+    s = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, SLIDE_W, Inches(0.08))
+    s.fill.solid()
+    s.fill.fore_color.rgb = NAVY
+    s.line.fill.background()
+    s.shadow.inherit = False
 
 
-def _set_notes(slide, text: str):
-    notes = slide.notes_slide
-    tf = notes.notes_text_frame
-    tf.text = text.strip()
+def _title(slide, text: str) -> None:
+    _text(slide, MARGIN, TITLE_TOP, CONTENT_W, TITLE_H, text, TITLE_PT, bold=True, color=NAVY, anchor=MSO_ANCHOR.MIDDLE)
 
 
-def _highlight_number(slide, left, top, width, height, number_text: str, subtitle: str):
-    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
-    shape.fill.solid()
-    shape.fill.fore_color.rgb = NAVY
-    shape.line.fill.background()
-    tf = shape.text_frame
-    tf.word_wrap = True
-    try:
-        shape.text_frame._txBody.bodyPr.set("anchor", "ctr")
-    except Exception:
-        pass
-    p = _clear_paragraphs(tf)
-    p.alignment = PP_ALIGN.CENTER
-    run = p.add_run()
-    _set_run(run, number_text, 36, bold=True, color=ORANGE)
-    p2 = tf.add_paragraph()
-    p2.alignment = PP_ALIGN.CENTER
-    p2.space_before = Pt(4)
-    run2 = p2.add_run()
-    _set_run(run2, subtitle, 16, color=WHITE)
-    return shape
+def _footer(slide, number: int) -> None:
+    _text(slide, MARGIN, FOOTER_TOP, 9.0, 0.32, FOOTER, MIN_PT, color=GRAY)
+    _text(slide, 13.333 - MARGIN - 1.0, FOOTER_TOP, 1.0, 0.32, str(number), MIN_PT, color=GRAY, align=PP_ALIGN.RIGHT)
 
 
-def _question_card(slide, left, top, width, height, number: str, lines: list[str]):
-    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
-    shape.fill.solid()
-    shape.fill.fore_color.rgb = LIGHT_GRAY
-    shape.line.color.rgb = NAVY
-    shape.line.width = Pt(1.25)
-    tf = shape.text_frame
-    tf.word_wrap = True
-    try:
-        shape.text_frame._txBody.bodyPr.set("anchor", "ctr")
-    except Exception:
-        pass
-    p = _clear_paragraphs(tf)
-    p.alignment = PP_ALIGN.CENTER
-    run = p.add_run()
-    _set_run(run, number, 28, bold=True, color=ORANGE)
-    for i, line in enumerate(lines):
-        p2 = tf.add_paragraph()
-        p2.alignment = PP_ALIGN.CENTER
-        p2.space_before = Pt(10 if i == 0 else 2)
-        run2 = p2.add_run()
-        _set_run(run2, line, 18, color=BLACK)
-    return shape
+def _takeaway(slide, y: float, text: str, h: float = 0.5) -> None:
+    _text(slide, MARGIN, y, CONTENT_W, h, text, 20, bold=True, color=NAVY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 
-def _pct_table(slide, left, top, width, height, rows: list[tuple[str, str]]):
-    """Compact Area | % vs Manhattan table."""
-    table_shape = slide.shapes.add_table(len(rows) + 1, 2, left, top, width, height)
-    table = table_shape.table
-    table.columns[0].width = int(width * 0.38)
-    table.columns[1].width = int(width * 0.62)
+def _picture(slide, path: Path, x, y, w, h) -> None:
+    slide.shapes.add_picture(str(path), Inches(x), Inches(y), Inches(w), Inches(h))
 
-    def _cell(r: int, c: int, text: str, bold: bool = False, header: bool = False):
-        cell = table.cell(r, c)
-        cell.text = ""
-        p = cell.text_frame.paragraphs[0]
-        p.alignment = PP_ALIGN.LEFT if c == 0 else PP_ALIGN.LEFT
-        run = p.add_run()
-        _set_run(run, text, 16 if not header else 16, bold=bold or header, color=WHITE if header else BLACK)
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = NAVY if header else (LIGHT_GRAY if r % 2 else WHITE)
 
-    _cell(0, 0, "Area", header=True)
-    _cell(0, 1, "% vs Manhattan", header=True)
-    for i, (area, pct) in enumerate(rows, start=1):
-        _cell(i, 0, area, bold=True)
-        _cell(i, 1, pct)
-    return table_shape
+def _notes(slide, text: str) -> None:
+    slide.notes_slide.notes_text_frame.text = re.sub(r"\s+", " ", text).strip()
+
+
+def _new_slide(prs, number: int | None, title: str | None):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    _accent_bar(s)
+    if title:
+        _title(s, title)
+    if number:
+        _footer(s, number)
+    return s
 
 
 # --- slides -------------------------------------------------------------------
 
 
-def build(facts: dict) -> Presentation:
+def build(f: dict) -> Presentation:
+    CHARTS.mkdir(exist_ok=True)
+    _setup_fonts()
     prs = Presentation()
-    prs.slide_width = SLIDE_W
-    prs.slide_height = SLIDE_H
-    blank = prs.slide_layouts[6]
+    prs.slide_width, prs.slide_height = SLIDE_W, SLIDE_H
 
-    # Slide 1 — Title
-    s = prs.slides.add_slide(blank)
-    _accent_bar(s)
-    # Thin navy band under the top accent so the title slide is not empty
-    band = s.shapes.add_shape(
-        MSO_SHAPE.RECTANGLE, Inches(4.2), Inches(1.55), Inches(4.9), Inches(0.06)
-    )
+    # 1. Title ---------------------------------------------------------------
+    s = _new_slide(prs, None, None)
+    band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(4.2), Inches(1.55), Inches(4.9), Inches(0.06))
     band.fill.solid()
     band.fill.fore_color.rgb = NAVY
     band.line.fill.background()
+    band.shadow.inherit = False
+    _text(s, 0.7, 1.85, 11.93, 1.2, "NYC Rental Market Intelligence", 42, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+    _text(s, 0.7, 3.35, 11.93, 0.9,
+          f"Where should a Manhattan worker rent? Evidence from {f['rows_total']} listings",
+          20, False, BLACK, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+    box = s.shapes.add_textbox(Inches(0.7), Inches(4.5), Inches(11.93), Inches(1.2))
+    _frame(box.text_frame)
+    _para(box.text_frame, "Trey Parkes", 18, color=GRAY, align=PP_ALIGN.CENTER, after=4)
+    _para(box.text_frame, "Python Web Scraping Final Project | Hofstra University | December 2026", 18,
+          color=GRAY, align=PP_ALIGN.CENTER)
+    _notes(s, f"""
+        Hi, I'm Trey Parkes. If you work in Manhattan, where should you rent: one of the five boroughs, or nearby
+        New Jersey? I answer that with {f['rows_total']} listings from one snapshot, {f['snapshot']}.
+        I'll give the answer first, show where the data came from, and then walk through four results: price,
+        the gap after controls, yearly savings, and space per dollar. About seven minutes.""")
 
-    box, tf = _add_textbox(s, Inches(0.7), Inches(1.85), Inches(11.9), Inches(1.35))
-    p = _clear_paragraphs(tf)
-    p.alignment = PP_ALIGN.CENTER
-    run = p.add_run()
-    _set_run(run, "NYC Rental Market Intelligence", 42, bold=True, color=NAVY)
-
-    box, tf = _add_textbox(s, Inches(0.7), Inches(3.35), Inches(11.9), Inches(0.9))
-    p = _clear_paragraphs(tf)
-    p.alignment = PP_ALIGN.CENTER
-    run = p.add_run()
-    _set_run(
-        run,
-        f"Where should a Manhattan worker rent? Evidence from {facts['rows_total']} listings",
-        20,
-        color=BLACK,
-    )
-
-    box, tf = _add_textbox(s, Inches(0.7), Inches(4.5), Inches(11.9), Inches(1.2))
-    for line in [
-        "Trey Parkes",
-        "Python Web Scraping Final Project | Hofstra University | December 2026",
-    ]:
-        p = _add_para(tf, line, 18, color=GRAY, align=PP_ALIGN.CENTER, space_after=4)
-    _set_notes(
-        s,
-        (
-            "Hi, I'm Trey Parkes. This project asks a practical question: if you work in Manhattan, "
-            "where should you rent, in one of the five boroughs or in nearby New Jersey? "
-            f"I assembled {facts['rows_total']} listings from a November 1 through December 10, 2026 snapshot. "
-            "In about seven minutes I will cover the scrape, the cleaning, the rent gaps, "
-            "and a starting recommendation."
-        ),
-    )
-
-    # Slide 2 — Problem
-    s = prs.slides.add_slide(blank)
-    _accent_bar(s)
-    _title(s, "Renting near the office in Manhattan has a steep cost.")
-    box, tf = _add_textbox(s, Inches(0.55), Inches(1.2), Inches(12.2), Inches(1.5))
-    _add_para(
-        tf,
-        "Persona: young professional in Manhattan choosing studio / 1BR / 2BR.",
-        18,
-        color=BLACK,
-        space_after=8,
-    )
-    _add_para(tf, "Scope", 20, bold=True, color=NAVY, space_after=4)
-    _add_bullet(tf, "Five boroughs + Hudson County NJ (+ Fort Lee).")
-    _add_bullet(tf, f"Snapshot {facts['snapshot']}; not a trend.")
-    # Three numbered question cards across the width (fills the lower half cleanly)
-    card_w = Inches(3.9)
-    card_h = Inches(2.6)
-    card_top = Inches(3.9)
-    gap = Inches(0.25)
-    left0 = Inches(0.55)
-    questions = [
-        ("1", ["How much do rents", "differ by area and size?"]),
-        ("2", ["Gap vs Manhattan when", "the unit is held constant?"]),
-        ("3", ["What that means for", "savings, space, and income?"]),
+    # 2. Answer first --------------------------------------------------------
+    s = _new_slide(prs, 2, "Where should a Manhattan worker rent?")
+    _text(s, MARGIN, 1.3, CONTENT_W, 0.7, "Jersey City or Brooklyn for savings. Queens for space.", 28, True, ORANGE,
+          PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+    gap, cw = 0.3, (CONTENT_W - 0.6) / 3
+    top, ch = 2.35, 3.55
+    cards = [
+        (f["man_rent"], 54, "Manhattan 1BR median rent per month", f"n={f['man_n']} listings"),
+        (f["jc_save"], 54, "saved per year in Jersey City", "versus the Manhattan 1BR median"),
+        (f"{f['qn_sqft1k']} vs {f['man_sqft1k']}", 38, "sq ft per $1,000 of rent", "Queens vs Manhattan, sized 1BRs"),
     ]
-    for i, (num, lines) in enumerate(questions):
-        _question_card(s, left0 + i * (card_w + gap), card_top, card_w, card_h, num, lines)
-    _footer(s, 2)
-    _set_notes(
-        s,
-        (
-            "The renter is a young professional who works in Manhattan and is choosing a studio, "
-            "a one-bedroom, or a two-bedroom. I ask three things. How much do asking rents differ "
-            "by area and size? Once bedrooms, baths, and source are held constant, how large is "
-            "the discount versus Manhattan? And what does that gap mean for yearly savings, space per "
-            "dollar, and the 40x income screen, a landlord convention and not a law? "
-            "The geography is the five boroughs plus Hudson County, New Jersey, including Fort Lee. "
-            "Nassau and Suffolk are out, and Staten Island stays in the question even though the scrape is thin. "
-            "This is one November to December snapshot, not a trend."
-        ),
-    )
+    for i, (big, size, label, sub) in enumerate(cards):
+        _card(s, MARGIN + i * (cw + gap), top, cw, ch, [
+            (big, size, True, ORANGE, 0), (label, 20, True, WHITE, 10), (sub, 16, False, WHITE, 6)])
+    _text(s, MARGIN, 6.15, CONTENT_W, 0.6,
+          f"Median asking rents, one snapshot ({f['snapshot']}), {f['main_model']} listings in the model.",
+          18, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    _notes(s, f"""
+        Here is the answer first. For savings, look at Jersey City or Brooklyn. For space, look at Queens.
+        Three numbers carry it. A Manhattan one-bedroom has a median asking rent of {f['man_rent']} a month, on
+        {f['man_n']} listings. Moving to Jersey City saves {f['jc_save']} a year at the median. And on the listings
+        where the page printed both rent and square feet, Queens gives {f['qn_sqft1k']} square feet per thousand
+        dollars of rent, against {f['man_sqft1k']} in Manhattan. The rest of the talk supports these three cards.""")
 
-    # Slide 3 — Methods / scrape
-    s = prs.slides.add_slide(blank)
-    _accent_bar(s)
-    _title(s, "I built a polite scraper, then added an open dataset for coverage.", size=30)
-    box, tf = _add_textbox(s, Inches(0.45), Inches(1.2), Inches(7.0), Inches(5.5))
-    _add_bullet(tf, "Jupyter: urllib Request/urlopen + student User-Agent.")
-    _add_bullet(tf, "BeautifulSoup on list and floor-plan cards only.")
-    _add_bullet(tf, "4s delay; robots.txt; stop on 403/429/CAPTCHA.")
-    _add_bullet(tf, "No listing pages; RUN_SCRAPE=False reuses raw CSVs.")
-    _add_bullet(
-        tf,
-        f"{facts['scrape']} scraped + {facts['firstmover']} FirstMover = {facts['rows_total']}.",
-    )
-    _add_para(
-        tf,
-        f"Scrape mix: NYBits {facts['nybits']}; Glenwood {facts['glenwood']}; "
-        f"{facts['other_building_sites']} other sites {facts['other_building_rows']}.",
-        18,
-        color=GRAY,
-        space_before=6,
-    )
-    _methods_flow(s, Inches(7.6), Inches(1.5), Inches(5.2), Inches(4.8))
-    _footer(s, 3)
-    _set_notes(
-        s,
-        (
-            "I only scraped sources I had checked first, including their terms of use and robots.txt. "
-            "In Jupyter I send each request with urllib.request and my student User-Agent, "
-            "then parse the HTML with BeautifulSoup. "
-            "I loop over the repeated cards on the NYBits borough list pages and on building floor-plan "
-            "pages. I never open an individual listing page, and I never take a price "
-            "or size that appears only after JavaScript runs. I wait 4 seconds between requests "
-            "and stop on HTTP 403, HTTP 429, a CAPTCHA, or a login wall. "
-            "RUN_SCRAPE stays False, so a re-run reads the saved CSV files. "
-            f"The scrape produced {facts['scrape']} rows: {facts['nybits']} from NYBits, "
-            f"{facts['glenwood']} from Glenwood, and {facts['other_building_rows']} from "
-            f"{facts['other_building_sites']} other building sites. "
-            f"I then imported {facts['firstmover']} FirstMover rows, a published CSV that came from StreetEasy, "
-            "without opening any StreetEasy listing URL. "
-            f"Together that is {facts['rows_total']} listings."
-        ),
-    )
+    # 3. Data ----------------------------------------------------------------
+    s = _new_slide(prs, 3, "The data behind the analysis")
+    ytop, hh = 1.45, 4.1
+    colA, colB, colC, arr = 4.2, 2.9, 2.9, 0.5
+    gapx = (CONTENT_W - colA - colB - colC - 2 * arr) / 4
+    xA = MARGIN
+    stack_h = (hh - 0.2) / 2
+    _card(s, xA, ytop, colA, stack_h, [
+        (f"{f['scrape']} scraped listings", 26, True, ORANGE, 0),
+        (f"NYBits + {f['building_sites']} building sites", 18, False, WHITE, 6),
+        ("Python, urllib + BeautifulSoup", 16, False, WHITE, 2)])
+    _card(s, xA, ytop + stack_h + 0.2, colA, stack_h, [
+        (f"{f['firstmover']} imported rows", 26, True, ORANGE, 0),
+        ("FirstMover open data", 18, False, WHITE, 6),
+        ("a published CSV, not a scrape", 16, False, WHITE, 2)])
+    xArrow1 = xA + colA + gapx
+    _arrow(s, xArrow1, ytop + hh / 2 - 0.25, arr, 0.5)
+    xB = xArrow1 + arr + gapx
+    _card(s, xB, ytop, colB, hh, [
+        (f["rows_total"], 44, True, ORANGE, 0), ("combined listings", 20, True, WHITE, 4),
+        (f"{f['dup_total']} duplicates removed", 18, False, WHITE, 18)])
+    xArrow2 = xB + colB + gapx
+    _arrow(s, xArrow2, ytop + hh / 2 - 0.25, arr, 0.5)
+    xC = xArrow2 + arr + gapx
+    _card(s, xC, ytop, colC, hh, [
+        (f["main_model"], 44, True, WHITE, 0), ("listings in the model", 20, True, WHITE, 4),
+        (f"{f['left_out']} flagged and left out", 18, False, WHITE, 18)], fill=ORANGE)
+    _text(s, MARGIN, 5.9, CONTENT_W, 0.6, f"Snapshot: {f['snapshot']}", 24, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+    _notes(s, f"""
+        Two sources feed the analysis. First, I scraped {f['scrape']} listings: {f['nybits']} from the NYBits borough
+        list pages and {f['building_rows']} from {f['building_sites']} building websites. In Jupyter, every request
+        goes out through urllib.request with a student User-Agent and a four-second pause, and BeautifulSoup loops over
+        the repeated listing cards. I checked each site's terms and robots.txt first, I never opened an individual
+        listing page, and I never took a price that only appears after JavaScript runs. The loop stops on an HTTP 403
+        or 429, a CAPTCHA, or a login wall. Second, I imported {f['firstmover']} rows from the FirstMover open
+        dataset, a published CSV. I did not open any StreetEasy listing. Together that is {f['rows_total']} listings,
+        after removing {f['dup_total']} duplicates. {f['left_out']} scraped rows were flagged, {f['basis_out']}
+        without an asking rent and {f['beds_out']} with no bedroom count, so the model uses {f['main_model']}.
+        Bathroom rule: {f['bath_zero']} zero-bath units stay in, and {f['bath_high']} implausible bathroom counts
+        are dropped only in a sensitivity refit. Model checks: the highest VIF is {f['max_vif']}, so no collinearity
+        problem, and Breusch-Pagan shows unequal variance, so I use standard errors clustered by building.""")
 
-    # Slide 4 — Cleaning + methods
-    s = prs.slides.add_slide(blank)
-    _accent_bar(s)
-    _title(s, f"Cleaning turned {facts['rows_total']} combined rows into a model-ready snapshot.", size=30)
-    # Two side-by-side columns (shortened so the funnel has clear lower space)
-    left_box, left_tf = _add_textbox(s, Inches(0.5), Inches(1.25), Inches(5.9), Inches(3.7))
-    _add_para(left_tf, "Cleaning", 22, bold=True, color=NAVY, space_after=12)
-    _add_bullet(
-        left_tf,
-        f"Removed {facts['dup_total']} duplicate rows ({facts['dup_cross']} across sources, "
-        f"{facts['dup_within']} within a source)",
-    )
-    _add_bullet(
-        left_tf,
-        f"Main model: {facts['main_model']} rows "
-        f"({facts['left_out']} out: basis {facts['rent_basis_not_asking']}, beds {facts['bedrooms_missing']}).",
-    )
-    _add_bullet(
-        left_tf,
-        f"Bathrooms: {facts['bath_zero']} zeros kept; {facts['bath_high']} high-bath sensitivity.",
-    )
-    _add_bullet(left_tf, "Flagged outlier rents; did not drop them automatically.")
+    # 4. Manhattan price -----------------------------------------------------
+    s = _new_slide(prs, 4, f"A Manhattan 1BR costs {f['man_rent']} a month")
+    ch_h = 4.65
+    _picture(s, chart_rent_by_area(f, CONTENT_W, ch_h), MARGIN, 1.3, CONTENT_W, ch_h)
+    _takeaway(s, 6.1, f"Manhattan is the most expensive area: Brooklyn is {f['bk_rent']}, Queens {f['qn_rent']}.")
+    _notes(s, f"""
+        Start with the sticker price. The Manhattan one-bedroom median is {f['man_rent']} a month on {f['man_n']}
+        listings, the highest of any area. Brooklyn is {f['bk_rent']}, Jersey City {f['jc_rent']}, and Queens
+        {f['qn_rent']}. Hatched bars have fewer than 30 listings, so treat those as descriptive only. A median mixes
+        different buildings and sizes, so next I ask the fairer question.""")
 
-    right_box, right_tf = _add_textbox(s, Inches(6.8), Inches(1.25), Inches(5.9), Inches(3.7))
-    _add_para(right_tf, "Methods", 22, bold=True, color=NAVY, space_after=12)
-    _add_bullet(
-        right_tf,
-        f"Medians; Kruskal 1BR ε²={facts['epsilon_sq']}.",
-    )
-    _add_bullet(right_tf, "OLS on log rent; clustered SEs + HC3.")
-    _add_bullet(right_tf, f"VIF max {facts['max_vif']}; source as a control.")
-    _add_bullet(
-        right_tf,
-        "Breusch-Pagan: unequal variance -> robust (HC3) and clustered SEs.",
-    )
-    _cleaning_funnel(s, Inches(0.55), Inches(5.35), Inches(12.2), Inches(1.15), facts)
-    _footer(s, 4)
-    _set_notes(
-        s,
-        (
-            f"I removed {facts['dup_total']} duplicate rows: {facts['dup_cross']} across sources and "
-            f"{facts['dup_within']} within a source. "
-            f"I flagged non-asking rents and missing bedrooms, so {facts['left_out']} scraped rows stay in the file "
-            f"but leave the main model, which has {facts['main_model']} rows. "
-            f"{facts['bath_zero']} units with zero baths stay in, and {facts['bath_high']} implausible high bathroom counts "
-            "are checked only in a sensitivity refit. Outlier rents are flagged, not dropped. "
-            "For methods, I use medians within unit-size cells, "
-            f"a Kruskal-Wallis test for one-bedrooms with epsilon-squared {facts['epsilon_sq']}, "
-            "and OLS on log monthly rent with area, bedroom group, bathrooms, and source as controls. "
-            "Standard errors are clustered by building, with HC3 beside them. "
-            f"The highest VIF is {facts['max_vif']}. Breusch-Pagan is significant, so I rely on the robust errors."
-        ),
-    )
+    # 5. Adjusted gap --------------------------------------------------------
+    s = _new_slide(prs, 5, f"Similar apartments cost {f['gap_lo']}\u2013{f['gap_hi']}% less outside Manhattan")
+    ch_h = 4.4
+    _picture(s, chart_forest(f, CONTENT_W, ch_h), MARGIN, 1.3, CONTENT_W, ch_h)
+    _takeaway(s, 5.8, f"Adjusted gap versus Manhattan: Brooklyn {f['bk_adj']}%, Queens {f['qn_adj']}%, Jersey City {f['jc_adj']}% lower.")
+    _text(s, MARGIN, 6.45, CONTENT_W, 0.4,
+          f"OLS on log rent, clustered SEs; R\u00b2 {f['r2']}; holds in {f['fm_holds']} of {f['fm_areas']} areas with FirstMover only.",
+          14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    _notes(s, f"""
+        Here is the fairer comparison. A regression on log rent holds bedroom group, bathrooms, and source constant,
+        with errors clustered by building. Similar apartments cost {f['gap_lo']} to {f['gap_hi']} percent less outside
+        Manhattan. Brooklyn is {f['bk_adj']} percent lower, Queens {f['qn_adj']}, and Jersey City {f['jc_adj']}, with
+        an interval from {f['jc_ci_hi']} to {f['jc_ci_lo']}. R-squared is {f['r2']}. If I drop the scraped rows and
+        use FirstMover only, the gap holds in {f['fm_holds']} of {f['fm_areas']} key areas. The gray row pools
+        Staten Island and Fort Lee, because each has under 30 listings.""")
 
-    # Slide 5 — Manhattan cost + medians
-    s = prs.slides.add_slide(blank)
-    _accent_bar(s)
-    _title(s, f"A Manhattan one-bedroom costs about ${facts['man_1br_rent']} a month.")
-    _highlight_number(
-        s,
-        Inches(0.3),
-        Inches(1.2),
-        Inches(3.25),
-        Inches(1.45),
-        f"${facts['man_1br_rent']}",
-        f"Manhattan 1BR (n={facts['man_1br_n']}, High)",
-    )
-    box, tf = _add_textbox(s, Inches(0.3), Inches(2.85), Inches(3.25), Inches(3.9))
-    _add_para(tf, "1BR medians", 18, bold=True, color=NAVY, space_after=6)
-    _add_bullet(tf, f"Brooklyn ${facts['bk_1br_rent']} (High)")
-    _add_bullet(
-        tf,
-        f"Hoboken ${facts['hob_1br_rent']} ({facts['hob_1br_conf']})",
-    )
-    _add_bullet(tf, f"Jersey City ${facts['jc_1br_rent']} (High)")
-    _add_bullet(tf, f"Queens ${facts['qn_1br_rent']} (High)")
-    _add_picture_fit(
-        s,
-        FIGURES / "phase3_median_rent_by_area_bedroom.png",
-        Inches(3.7),
-        Inches(1.1),
-        Inches(9.3),
-        Inches(5.15),
-    )
-    _takeaway(
-        s,
-        Inches(3.7),
-        Inches(6.3),
-        Inches(9.3),
-        "Manhattan is the most expensive area for every unit size.",
-    )
-    _footer(s, 5)
-    _set_notes(
-        s,
-        (
-            f"Start with sticker price. The Manhattan one-bedroom median is ${facts['man_1br_rent']} a month "
-            f"on {facts['man_1br_n']} listings, with High confidence. "
-            f"The Brooklyn one-bedroom median is ${facts['bk_1br_rent']}. "
-            f"Hoboken matches that at ${facts['hob_1br_rent']}, but its cell has only "
-            f"{facts['hob_1br_conf']} confidence with n equal to {facts['hob_1br_n']}. "
-            f"Jersey City is ${facts['jc_1br_rent']} and Queens is ${facts['qn_1br_rent']}. "
-            "Confidence is High at 100 or more listings, Medium at 30 to 99, and Low under 30. "
-            "Manhattan is the most expensive area for every unit size."
-        ),
-    )
+    # 6. Yearly savings ------------------------------------------------------
+    s = _new_slide(prs, 6, "Yearly savings versus a Manhattan 1BR")
+    chart_w, chart_h = 7.75, 4.75
+    _picture(s, chart_savings(f, chart_w, chart_h), MARGIN, 1.3, chart_w, chart_h)
+    cx = MARGIN + chart_w + 0.3
+    cwid = 13.333 - MARGIN - cx
+    small_h, big_h, g = 0.95, 1.6, 0.1
+    y = 1.3
+    for key, area in [("jc", "Jersey City"), ("bk", "Brooklyn"), ("qn", "Queens")]:
+        _card(s, cx, y, cwid, small_h, [(f[f"{key}_save"], 28, True, ORANGE, 0), (f"saved per year in {area}", 16, False, WHITE, 0)], inset=0.1)
+        y += small_h + g
+    _card(s, cx, y, cwid, big_h, [
+        (f["man_40x"], 28, True, ORANGE, 0),
+        ("income per year needed for a Manhattan 1BR at 40x rent", 16, False, WHITE, 0),
+        ("40x is a landlord convention, not law", 14, False, WHITE, 4)], inset=0.1)
+    _takeaway(s, 6.2, f"Median to median, these three areas save {f['bk_save']} to {f['qn_save']} a year.")
+    _notes(s, f"""
+        Versus the Manhattan one-bedroom median, Jersey City saves {f['jc_save']} a year, Brooklyn {f['bk_save']},
+        and Queens {f['qn_save']}. These are median-to-median differences, not a promise for any one lease. Some
+        small-sample areas show bigger savings, but they are hatched and have few listings. For scale, the common
+        40-times-rent screen implies about {f['man_40x']} in yearly income for a Manhattan one-bedroom. That 40x rule
+        is a landlord convention, not a law.""")
 
-    # Slide 6 — OLS gaps
-    s = prs.slides.add_slide(blank)
-    _accent_bar(s)
-    _title(s, "Similar apartments cost 26-57% less outside Manhattan.")
-    pct_rows = [
-        ("Brooklyn", f"{facts['bk_adj']}%"),
-        ("Hoboken", f"{facts['hob_adj']}%"),
-        ("Queens", f"{facts['qn_adj']}%"),
-        (
-            "Jersey City",
-            f"{facts['jc_adj']}% (95% CI {facts['jc_ci_lo']} to {facts['jc_ci_hi']})",
-        ),
-        ("Bronx", f"{facts['bx_adj']}%"),
-        ("Bayonne", f"{facts['bay_adj']}%"),
+    # 7. Space per dollar ----------------------------------------------------
+    s = _new_slide(prs, 7, "More space per dollar outside Manhattan")
+    ch_h = 4.3
+    _picture(s, chart_space(f, CONTENT_W, ch_h), MARGIN, 1.3, CONTENT_W, ch_h)
+    _takeaway(s, 5.75, f"Queens: {f['qn_sqft1k']} sq ft per $1,000 of rent vs {f['man_sqft1k']} in Manhattan.")
+    _text(s, MARGIN, 6.35, CONTENT_W, 0.5,
+          f"Sized listings only (size sample {f['size_n']} rows). Queens n={f['qn_sqft_n']}, Manhattan n={f['man_sqft_n']}; hatched areas are small samples.",
+          14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    _notes(s, f"""
+        Space per dollar uses only the size sample, listings whose own page printed both rent and square feet. Queens
+        gives {f['qn_sqft1k']} square feet per thousand dollars of rent against {f['man_sqft1k']} in Manhattan. Median
+        sizes are close, {f['qn_sqft']} versus {f['man_sqft']} square feet, so the Queens advantage comes from lower
+        rent, not bigger units. Be careful with the hatched bars on the left: Staten Island, Bayonne, and the other
+        small samples look strong but rest on a handful of listings. Among the well-sampled areas, Queens is highest,
+        then Jersey City at {f['jc_sqft1k']} and Brooklyn at {f['bk_sqft1k']}.""")
+
+    # 8. Recommendation and limits ------------------------------------------
+    s = _new_slide(prs, 8, "Recommendation and limits")
+    top, hh = 1.3, 4.55
+    lw, rw, gx = 7.3, 12.133 - 7.3 - 0.3, 0.3
+    col_gap = 0.15
+    rec_h = (hh - 0.5 - 2 * col_gap) / 3
+    _text(s, MARGIN, top, lw, 0.4, "Recommendation", 20, True, ORANGE, anchor=MSO_ANCHOR.MIDDLE)
+    recs = [
+        ("Savings", f"Start in Jersey City ({f['jc_save']}/yr) or Brooklyn ({f['bk_save']}/yr)."),
+        ("Space", f"Choose Queens: {f['qn_sqft1k']} sq ft per $1,000 vs {f['man_sqft1k']} in Manhattan."),
+        ("Tight budget", f"Under $3,000, the High-confidence 1BR markets are Queens ({f['qn_rent']}) and the Bronx ({f['bx_rent']})."),
     ]
-    # Slightly narrower left column so the chart can grow on the right.
-    slide6_left_w = Inches(4.95)
-    _pct_table(s, Inches(0.35), Inches(1.2), slide6_left_w, Inches(4.0), pct_rows)
-    box, tf = _add_textbox(s, Inches(0.35), Inches(5.35), slide6_left_w, Inches(1.4))
-    _add_para(
-        tf,
-        f"R² {facts['r_squared']} | holds in {facts['fm_holds']} of {facts['fm_areas']} "
-        "areas using FirstMover only",
-        16,
-        color=BLACK,
-        space_after=6,
-    )
-    _add_para(
-        tf,
-        f"Scraped building listings: +{facts['scrape_prem']}% "
-        f"(CI {facts['scrape_ci_lo']}-{facts['scrape_ci_hi']})",
-        16,
-        color=GRAY,
-        space_after=4,
-    )
-    # Chart box: under title (~1.15) to above footer (~7.0); left of gap after table.
-    _add_picture_fit(
-        s,
-        FIGURES / "phase4_area_percent_vs_manhattan.png",
-        Inches(5.45),
-        Inches(1.15),
-        Inches(7.63),
-        Inches(5.1),
-    )
-    _takeaway(
-        s,
-        Inches(5.45),
-        Inches(6.3),
-        Inches(7.63),
-        "Every area is cheaper than Manhattan for a comparable unit.",
-    )
-    _footer(s, 6)
-    _set_notes(
-        s,
-        (
-            "Medians mix different buildings, so the regression asks a cleaner question: with the same "
-            "bedroom group, baths, and source, how much cheaper is each area than Manhattan? "
-            f"Brooklyn is about {facts['bk_adj']} percent lower, Hoboken {facts['hob_adj']}, "
-            f"Queens {facts['qn_adj']}, and Jersey City {facts['jc_adj']}, "
-            f"with a 95 percent confidence interval from {facts['jc_ci_lo']} to {facts['jc_ci_hi']}. "
-            f"The Bronx is {facts['bx_adj']} percent lower. Bayonne is {facts['bay_adj']} percent lower "
-            f"on {facts['bay_model_n']} listings in the model. "
-            f"R-squared is {facts['r_squared']}. On FirstMover alone the pattern holds for "
-            f"{facts['fm_holds']} of {facts['fm_areas']} key areas. "
-            f"One caveat: scraped building listings ask about {facts['scrape_prem']} percent more than the "
-            "broad import after controls, so my scrape is a premium segment and not the whole market."
-        ),
-    )
-
-    # Slide 7 — Renter impact
-    s = prs.slides.add_slide(blank)
-    _accent_bar(s)
-    _title(s, "For the renter, the gap is worth about $19,000 a year.")
-    _highlight_number(
-        s,
-        Inches(0.3),
-        Inches(1.2),
-        Inches(4.4),
-        Inches(1.35),
-        f"${facts['jc_annual']}",
-        "JC annual savings vs Manhattan 1BR",
-    )
-    box, tf = _add_textbox(s, Inches(0.3), Inches(2.7), Inches(4.4), Inches(4.0))
-    _add_bullet(tf, f"Brooklyn saves ${facts['bk_annual']}/yr.")
-    _add_bullet(tf, f"Queens saves ${facts['qn_annual']}/yr.")
-    _add_bullet(tf, f"40x: Manhattan needs ${facts['man_40x']}/yr.")
-    _add_bullet(
-        tf,
-        f"Space: Queens {facts['qn_sqft_per_1k']} sq ft per $1,000 of rent vs Manhattan {facts['man_sqft_per_1k']}.",
-    )
-    _add_para(tf, "40x is a landlord convention, not a law.", 16, color=GRAY, space_before=6)
-    _add_picture_fit(
-        s,
-        FIGURES / "phase5_summary_1br.png",
-        Inches(4.95),
-        Inches(1.15),
-        Inches(8.0),
-        Inches(5.1),
-    )
-    _takeaway(
-        s,
-        Inches(4.95),
-        Inches(6.3),
-        Inches(8.0),
-        "Leaving Manhattan saves about $19,000 a year on a one-bedroom.",
-    )
-    _footer(s, 7)
-    _set_notes(
-        s,
-        (
-            f"Versus the Manhattan one-bedroom median, Jersey City saves about ${facts['jc_annual']} a year, "
-            f"Brooklyn ${facts['bk_annual']}, and Queens ${facts['qn_annual']}. "
-            "These are median-to-median differences, not a promise for every lease. "
-            f"Under the 40x screening convention, a Manhattan one-bedroom median implies about "
-            f"${facts['man_40x']} in annual income. "
-            "On the size sample, where the same HTML page printed both rent and square feet, "
-            f"Queens offers about {facts['qn_sqft_per_1k']} square feet per $1,000 of rent "
-            f"versus {facts['man_sqft_per_1k']} in Manhattan, at median sizes near "
-            f"{facts['qn_sqft']} and {facts['man_sqft']} square feet. "
-            "Queens is the space choice. Jersey City and Brooklyn are the cash-flow choice."
-        ),
-    )
-
-    # Slide 8 — Recommendation
-    s = prs.slides.add_slide(blank)
-    _accent_bar(s)
-    _title(s, "Start in Jersey City or Brooklyn; choose Queens for the most space.", size=30)
-    box, tf = _add_textbox(s, Inches(0.55), Inches(1.25), Inches(12.2), Inches(5.5))
-    _add_para(tf, "Recommendation by priority", 20, bold=True, color=NAVY, space_after=4)
-    _add_bullet(tf, "Commute + savings: start in Jersey City or Brooklyn.")
-    _add_bullet(tf, "Most space per dollar: prioritize Queens (size sample).")
-    _add_bullet(
-        tf,
-        f"Under $3k High 1BR: Queens ${facts['qn_1br_rent']}; Bronx ${facts['bx_1br_rent_rounded']}.",
-    )
-    _add_para(tf, "Limits", 20, bold=True, color=NAVY, space_before=8, space_after=4)
-    _add_bullet(
-        tf,
-        f"One snapshot; FirstMover {facts['firstmover_pct']}% of model; Low-n flagged.",
-    )
-    _add_bullet(tf, "Next: repeat the scrape monthly to track change.")
-    _add_para(tf, "Questions?", 28, bold=True, color=ORANGE, space_before=14, align=PP_ALIGN.CENTER)
-    _footer(s, 8)
-    _set_notes(
-        s,
-        (
-            "For the Manhattan worker who wants savings and a short path into the city, "
-            "start in Jersey City or Brooklyn. "
-            "If space per rent dollar matters most, lean toward Queens on the sized sample. "
-            f"For High-confidence one-bedrooms under $3,000, Queens at ${facts['qn_1br_rent']} "
-            f"and the Bronx at ${facts['bx_1br_rent_rounded']} are the clear cells. "
-            "The limits: this is one snapshot, not a trend. "
-            f"FirstMover is {facts['firstmover_pct']} percent of the main model. "
-            "Small-n areas stay labeled Low confidence, and I did not measure door-to-door commute times. "
-            "The next step is to repeat the scrape monthly and see whether these gaps move."
-        ),
-    )
-
+    for i, (head, body) in enumerate(recs):
+        _card(s, MARGIN, top + 0.5 + i * (rec_h + col_gap), lw, rec_h,
+              [(head, 18, True, ORANGE, 0), (body, 18, False, WHITE, 2)], align=PP_ALIGN.LEFT, inset=0.25, inset_y=0.08)
+    xr = MARGIN + lw + gx
+    _text(s, xr, top, rw, 0.4, "Limits", 20, True, ORANGE, anchor=MSO_ANCHOR.MIDDLE)
+    lim_h = (hh - 0.5 - col_gap) / 2
+    limits = [
+        ("One snapshot", f"{f['snapshot']}. Asking rents, no trend."),
+        ("Mostly one source", f"FirstMover is {f['firstmover_pct']}% of the model data."),
+    ]
+    for i, (head, body) in enumerate(limits):
+        _card(s, xr, top + 0.5 + i * (lim_h + col_gap), rw, lim_h,
+              [(head, 18, True, NAVY, 0), (body, 18, False, BLACK, 2)], fill=PALE, align=PP_ALIGN.LEFT, inset=0.25, inset_y=0.08)
+    _card(s, MARGIN, 6.05, CONTENT_W, 0.7, [("Questions?", 32, True, WHITE, 0)], fill=ORANGE, inset_y=0.03)
+    _notes(s, f"""
+        So what should a Manhattan worker do? If you want savings, start in Jersey City or Brooklyn: {f['jc_save']}
+        and {f['bk_save']} a year at the median. If you want space, choose Queens. If your ceiling is $3,000, the two
+        High-confidence one-bedroom markets are Queens at {f['qn_rent']} and the Bronx at {f['bx_rent']}. Two limits
+        matter. This is one snapshot of asking rents, so it shows levels, not trends, and I did not measure commute
+        times. And FirstMover is {f['firstmover_pct']} percent of the model data, so the scraped buildings are a
+        small slice. Thank you. Questions?""")
     return prs
 
 
-def _notes_word_count(prs: Presentation) -> int:
-    words = 0
-    for slide in prs.slides:
-        text = slide.notes_slide.notes_text_frame.text
-        words += len(re.findall(r"\b[\w']+\b", text))
-    return words
+# --- checks -------------------------------------------------------------------
 
 
-def _verify(prs: Presentation, facts: dict) -> None:
-    print("=== Slide titles ===")
+def _notes_words(prs) -> list[int]:
+    return [len(re.findall(r"\b[\w']+\b", s.notes_slide.notes_text_frame.text)) for s in prs.slides]
+
+
+def _verify(prs: Presentation) -> None:
+    print(f"Slides: {len(prs.slides)} (max 8)")
+    words = _notes_words(prs)
+    print(f"Notes words per slide: {words}  total {sum(words)} (~6.5 min at ~125 wpm = {sum(words) / 125:.1f} min)")
+    bad = []
     for i, slide in enumerate(prs.slides, 1):
-        # first text-ish shape often holds title
-        title = ""
-        for shape in slide.shapes:
-            if shape.has_text_frame:
-                t = shape.text_frame.text.strip().split("\n")[0]
-                if t and "PLACEHOLDER" not in t and "Trey Parkes |" not in t:
-                    title = t
-                    break
-        print(f"{i}. {title}")
-    print(f"\nSlide count: {len(prs.slides)} (expect 8)")
-    wc = _notes_word_count(prs)
-    print(f"Speaker notes word count: {wc}")
-
-    # Font size scan (approximate via runs)
-    under = []
-    for si, slide in enumerate(prs.slides, 1):
-        for shape in slide.shapes:
-            if not shape.has_text_frame:
-                continue
-            for p in shape.text_frame.paragraphs:
-                for run in p.runs:
-                    if run.font.size is None:
-                        continue
-                    pt = run.font.size.pt
-                    text = run.text.strip()
-                    if not text:
-                        continue
-                    # footer / placeholder caption / side note can be 12–16
-                    if pt < 18 and text not in {str(si)} and "Trey Parkes |" not in text:
-                        if "PLACEHOLDER" in text or text.startswith("list pages") or "Studio /" in text or "Adjusted percent" in text:
-                            continue
-                        if "40x is a landlord" in text or "Side note" in text or "OLS % vs" in text:
-                            continue
-                        if "insert " in text or "confidence" in text.lower() and pt >= 14:
-                            continue
-                        if pt < 14:
-                            under.append((si, pt, text[:60]))
-                        elif pt < 18 and si > 1 and "PLACEHOLDER" not in text and FOOTER not in text:
-                            # body under 18
-                            if len(text) > 20 and pt < 18:
-                                under.append((si, pt, text[:60]))
-    if under:
-        print("Possible small fonts:")
-        for row in under:
-            print(" ", row)
-    else:
-        print("No obvious body fonts under 18 pt (footer/placeholder captions excluded).")
-
-    print("\n=== Number → source ===")
-    print(f"{'Label':<45} {'Value':<18} Source")
-    print("-" * 110)
+        boxes = []
+        for sh in slide.shapes:
+            if sh.has_text_frame:
+                for p in sh.text_frame.paragraphs:
+                    for r in p.runs:
+                        if r.text.strip() and r.font.size is not None and r.font.size.pt < MIN_PT:
+                            bad.append((i, r.font.size.pt, r.text[:40]))
+            if sh.shape_type is not None and sh.top > Inches(0.2):
+                boxes.append(sh)
+        for a in range(len(boxes)):
+            for b in range(a + 1, len(boxes)):
+                A, B = boxes[a], boxes[b]
+                if A.left < B.left + B.width and B.left < A.left + A.width and A.top < B.top + B.height and B.top < A.top + A.height:
+                    print(f"  OVERLAP slide {i}: {A.name} / {B.name}")
+                if (A.left + A.width > SLIDE_W) or (A.top + A.height > SLIDE_H):
+                    print(f"  OFF-SLIDE slide {i}: {A.name}")
+    print("Text under 14 pt:", bad or "none")
     seen = set()
+    print("\n=== Number -> source ===")
     for label, value, source in NUMBER_AUDIT:
-        key = (label, value, source)
-        if key in seen:
-            continue
-        seen.add(key)
-        print(f"{label:<45} {value:<18} {source}")
+        if (label, value) not in seen:
+            seen.add((label, value))
+            print(f"{label:<34} {value:<14} {source}")
 
-    if CHECK_MARKERS:
-        print("\n[CHECK] markers:", CHECK_MARKERS)
-    else:
-        print("\nNo [CHECK] markers.")
+
+EXPORT_PS = r"""
+param($pptx, $pdf, $outdir)
+$ppt = New-Object -ComObject PowerPoint.Application
+$pres = $ppt.Presentations.Open($pptx, -1, 0, 0)
+$pres.SaveCopyAs($pdf, 32)
+New-Item -ItemType Directory -Force -Path $outdir | Out-Null
+$report = @()
+$i = 0
+foreach ($s in $pres.Slides) {
+  $i++
+  $s.Export((Join-Path $outdir ("slide{0}.png" -f $i)), "PNG", 1920, 1080)
+  foreach ($sh in $s.Shapes) {
+    if ($sh.HasTextFrame -and $sh.TextFrame.HasText) {
+      $tf = $sh.TextFrame
+      $availH = $sh.Height - $tf.MarginTop - $tf.MarginBottom
+      $availW = $sh.Width - $tf.MarginLeft - $tf.MarginRight
+      $report += [pscustomobject]@{slide=$i; shape=$sh.Name; textH=[math]::Round($tf.TextRange.BoundHeight,1); availH=[math]::Round($availH,1); textW=[math]::Round($tf.TextRange.BoundWidth,1); availW=[math]::Round($availW,1)}
+    }
+  }
+}
+$pres.Close()
+$ppt.Quit()
+$report | ConvertTo-Json -Compress
+"""
+
+
+def export() -> None:
+    ps = Path(tempfile.gettempdir()) / "parkes_export.ps1"
+    ps.write_text(EXPORT_PS, encoding="utf-8")
+    PREVIEW.mkdir(parents=True, exist_ok=True)
+    out = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps),
+         str(OUT_PPTX), str(OUT_PDF), str(PREVIEW)],
+        capture_output=True, text=True,
+    )
+    if out.returncode != 0:
+        print(out.stdout, out.stderr)
+        raise SystemExit("PowerPoint export failed")
+    report = json.loads(out.stdout.strip().splitlines()[-1])
+    over = [r for r in report if r["textH"] > r["availH"] + 1 or r["textW"] > r["availW"] + 1]
+    print(f"Wrote {OUT_PDF}\nPNG previews: {PREVIEW}")
+    print("Shapes where text is larger than its box:", over or "none")
 
 
 def main() -> None:
@@ -1205,8 +742,11 @@ def main() -> None:
     prs = build(facts)
     prs.save(OUT_PPTX)
     print(f"Wrote {OUT_PPTX}")
-    _verify(prs, facts)
+    _verify(prs)
+    if "--export" in sys.argv:
+        export()
 
 
 if __name__ == "__main__":
     main()
+
