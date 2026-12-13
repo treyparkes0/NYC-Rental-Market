@@ -25,7 +25,8 @@ Do not build the ZIP in the cloud copy. Trey builds `FinalProject_Parkes.zip` on
 
 The script removes these from the staging folder before it zips:
 
-- `outputs/tables/_*.py` and any self-check script
+- `outputs/tables/_*` (any extension) and any self-check script
+- `documentation/tier0_discovery.md`
 - `PROJECT_PLAN.md` and `AGENTS.md`
 - `.cursor`
 - `docs/report_inputs.md` and `docs/zip_checklist.md`
@@ -107,13 +108,14 @@ Get-ChildItem -Path $stage -Recurse -Force -Directory | Where-Object { $dropDirs
 $dropFiles = @(
     "PROJECT_PLAN.md", "AGENTS.md", ".env",
     "docs\report_inputs.md", "docs\zip_checklist.md",
-    "data\processed\listings_cleaned.csv"
+    "data\processed\listings_cleaned.csv",
+    "documentation\tier0_discovery.md"
 )
 foreach ($file in $dropFiles) {
     $path = Join-Path $stage $file
     if (Test-Path $path) { Remove-Item $path -Force }
 }
-Get-ChildItem -Path (Join-Path $stage "outputs\tables") -Filter "_*.py" -File -ErrorAction SilentlyContinue | Remove-Item -Force
+Get-ChildItem -Path (Join-Path $stage "outputs\tables") -Filter "_*" -File -ErrorAction SilentlyContinue | Remove-Item -Force
 Get-ChildItem -Path $stage -Recurse -Force -File | Where-Object {
     $_.Name -like '*selfcheck*.py' -or $_.Name -like '~$*.pptx'
 } | Remove-Item -Force
