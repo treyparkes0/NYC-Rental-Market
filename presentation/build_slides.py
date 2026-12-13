@@ -2,7 +2,7 @@
 Build Presentation_Parkes.pptx (16:9, 8 slides) about the analysis.
 
 Every number comes from outputs/tables/*.csv or docs/report_inputs.md.
-Charts are drawn here from those tables at 200 dpi and saved in presentation/charts/.
+Charts on slides 4-7 are the notebook figures in outputs/figures/, inserted as they are (not redrawn).
 
 Run:   .venv\\Scripts\\python.exe presentation\\build_slides.py
 Export (PDF + one PNG per slide + overflow check, needs PowerPoint on Windows):
@@ -19,12 +19,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib import font_manager  # noqa: E402
-from matplotlib.ticker import FuncFormatter  # noqa: E402
+from PIL import Image  # noqa: E402
 from pptx import Presentation  # noqa: E402
 from pptx.dml.color import RGBColor  # noqa: E402
 from pptx.enum.shapes import MSO_SHAPE  # noqa: E402
@@ -37,13 +32,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TABLES = ROOT / "outputs" / "tables"
 REPORT_INPUTS = ROOT / "docs" / "report_inputs.md"
-CHARTS = HERE / "charts"
+FIGURES = ROOT / "outputs" / "figures"
 OUT_PPTX = HERE / "Presentation_Parkes.pptx"
 OUT_PDF = HERE / "Presentation_Parkes.pdf"
 PREVIEW = Path(tempfile.gettempdir()) / "parkes_deck_preview"
 
 # --- palette (navy / orange) --------------------------------------------------
-NAVY_HEX, ORANGE_HEX, TINT_HEX, GRAY_HEX = "#1F3A5F", "#E07A1F", "#8FA3BF", "#555555"
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 ORANGE = RGBColor(0xE0, 0x7A, 0x1F)
 GRAY = RGBColor(0x55, 0x55, 0x55)
@@ -189,165 +183,6 @@ def load_facts() -> dict:
     return f
 
 
-# --- charts (200 dpi, drawn at the exact size they are placed) ----------------
-
-
-def _setup_fonts() -> None:
-    names = {f.name for f in font_manager.fontManager.ttflist}
-    plt.rcParams["font.family"] = "Calibri" if "Calibri" in names else "DejaVu Sans"
-    plt.rcParams["axes.unicode_minus"] = False
-
-
-def _wrap(area: str) -> str:
-    if area == "West New York":
-        return "West New\nYork"
-    return area.replace(" ", "\n", 1)
-
-
-def _clean_axes(ax, keep_y: bool = False, keep_x: bool = False) -> None:
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    if not keep_y:
-        ax.spines["left"].set_visible(False)
-    if not keep_x:
-        ax.spines["bottom"].set_color("#999999")
-
-
-def _hatch_note(ax, x, y, ha="right", va="top") -> None:
-    ax.text(x, y, "Hatched bars: n under 30 (Low confidence)", transform=ax.transAxes,
-            ha=ha, va=va, fontsize=12, color=GRAY_HEX)
-
-
-def chart_rent_by_area(f: dict, w: float, h: float) -> Path:
-    rows = sorted(f["one_br"].values(), key=lambda r: -float(r["median_rent"]))
-    fig, ax = plt.subplots(figsize=(w, h))
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.93, bottom=0.2)
-    for i, r in enumerate(rows):
-        v = float(r["median_rent"])
-        low = r["confidence"] == "Low"
-        color = ORANGE_HEX if r["area"] == "Manhattan" else NAVY_HEX
-        ax.bar(i, v, width=0.72, color=color, hatch="///" if low else None, edgecolor="white", linewidth=0)
-        ax.text(i, v + 80, money(v), ha="center", va="bottom", fontsize=13, fontweight="bold",
-                color=ORANGE_HEX if r["area"] == "Manhattan" else NAVY_HEX)
-    ax.set_xticks(range(len(rows)))
-    ax.set_xticklabels([f"{_wrap(r['area'])}\nn={int(r['n']):,}" for r in rows], fontsize=12)
-    ax.set_yticks([])
-    ax.set_ylim(0, max(float(r["median_rent"]) for r in rows) * 1.12)
-    ax.set_xlim(-0.6, len(rows) - 0.4)
-    ax.tick_params(axis="x", length=0)
-    _clean_axes(ax)
-    _hatch_note(ax, 0.995, 0.97)
-    path = CHARTS / "slide4_1br_median_rent.png"
-    fig.savefig(path, dpi=200)
-    plt.close(fig)
-    return path
-
-
-def chart_forest(f: dict, w: float, h: float) -> Path:
-    n_by_area = {r["area"]: int(r["combined_n"]) for r in f["robust"]}
-    pooled_n = int(f["pool_si"]) + int(f["pool_fl"])
-    rows = [r for r in f["area_effects"] if not r["label"].startswith("Small sample")]
-    rows.sort(key=lambda r: -float(r["percent"]))  # smallest discount on top
-    pooled = next(r for r in f["area_effects"] if r["label"].startswith("Small sample"))
-    fig, ax = plt.subplots(figsize=(w, h))
-    fig.subplots_adjust(left=0.2, right=0.985, top=0.99, bottom=0.17)
-    labels = []
-    for i, r in enumerate(rows + [pooled]):
-        is_pool = r is pooled
-        color = "#8C8C8C" if is_pool else NAVY_HEX
-        p, lo, hi = float(r["percent"]), float(r["percent_ci_low"]), float(r["percent_ci_high"])
-        ax.errorbar(p, i, xerr=[[p - lo], [hi - p]], fmt="o", color=color, ecolor=color,
-                    capsize=4, markersize=9, elinewidth=2.2)
-        ax.text(lo - 1.0, i, f"{p:.1f}%", ha="right", va="center", fontsize=14, fontweight="bold", color=color)
-        if is_pool:
-            labels.append(f"Staten Island + Fort Lee  n={pooled_n}")
-        else:
-            labels.append(f"{r['label']}  n={n_by_area[r['label']]:,}")
-    ax.set_yticks(range(len(labels)))
-    ax.set_yticklabels(labels, fontsize=14)
-    ax.invert_yaxis()
-    ax.axvline(0, color="#333333", linewidth=1)
-    ax.set_xlim(min(float(r["percent_ci_low"]) for r in rows + [pooled]) - 12, 3)
-    ax.set_xlabel("Percent difference versus Manhattan (95% CI)", fontsize=14)
-    ax.tick_params(axis="x", labelsize=12)
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
-    ax.grid(axis="x", color="#E3E3E3")
-    ax.set_axisbelow(True)
-    _clean_axes(ax, keep_y=True)
-    path = CHARTS / "slide5_adjusted_gap_forest.png"
-    fig.savefig(path, dpi=200)
-    plt.close(fig)
-    return path
-
-
-def chart_savings(f: dict, w: float, h: float) -> Path:
-    # Areas with fewer than 30 one-bedroom listings are omitted (footnote on the slide).
-    rows = [r for a, r in f["one_br"].items() if a != "Manhattan" and int(r["n"]) >= 30]
-    rows.sort(key=lambda r: -float(r["annual_savings_vs_manhattan"]))
-    highlight = {r["area"] for r in rows if r["confidence"] == "High"}
-    fig, ax = plt.subplots(figsize=(w, h))
-    fig.subplots_adjust(left=0.27, right=0.99, top=0.99, bottom=0.04)
-    top = max(float(r["annual_savings_vs_manhattan"]) for r in rows)
-    for i, r in enumerate(rows):
-        v = float(r["annual_savings_vs_manhattan"])
-        color = NAVY_HEX if r["area"] in highlight else TINT_HEX
-        ax.barh(i, v, height=0.7, color=color, hatch="///" if r["confidence"] == "Low" else None,
-                edgecolor="white", linewidth=0)
-        ax.text(v + top * 0.015, i, f"${v:,.0f}", va="center", ha="left", fontsize=14,
-                fontweight="bold" if r["area"] in highlight else "normal", color=NAVY_HEX)
-    ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([f"{r['area']}  n={int(r['n']):,}" for r in rows], fontsize=13)
-    for lab, r in zip(ax.get_yticklabels(), rows):
-        if r["area"] in highlight:
-            lab.set_fontweight("bold")
-    ax.invert_yaxis()
-    ax.set_xticks([])
-    ax.set_xlim(0, top * 1.16)
-    ax.tick_params(axis="y", length=0)
-    _clean_axes(ax, keep_y=True)
-    ax.spines["left"].set_color("#999999")
-    path = CHARTS / "slide6_annual_savings.png"
-    fig.savefig(path, dpi=200)
-    plt.close(fig)
-    return path
-
-
-def chart_space(f: dict, w: float, h: float) -> Path:
-    rows = sorted(f["value"].values(), key=lambda r: -float(r["median_sqft_per_1000"]))
-    fig, ax = plt.subplots(figsize=(w, h))
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.93, bottom=0.21)
-    for i, r in enumerate(rows):
-        v = float(r["median_sqft_per_1000"])
-        if r["area"] == "Manhattan":
-            color = ORANGE_HEX
-        elif r["area"] == "Queens":
-            color = NAVY_HEX
-        else:
-            color = TINT_HEX
-        ax.bar(i, v, width=0.72, color=color, hatch="///" if r["confidence"] == "Low" else None,
-               edgecolor="white", linewidth=0)
-        ax.text(i, v + 6, f"{v:.1f}", ha="center", va="bottom", fontsize=14,
-                fontweight="bold" if r["area"] in {"Queens", "Manhattan"} else "normal",
-                color=ORANGE_HEX if r["area"] == "Manhattan" else NAVY_HEX)
-    ax.set_xticks(range(len(rows)))
-    ax.set_xticklabels([f"{_wrap(r['area'])}\nn={int(r['n']):,}" for r in rows], fontsize=12)
-    for lab, r in zip(ax.get_xticklabels(), rows):
-        if r["area"] in {"Queens", "Manhattan"}:
-            lab.set_fontweight("bold")
-    ax.set_yticks([])
-    ax.set_ylim(0, max(float(r["median_sqft_per_1000"]) for r in rows) * 1.12)
-    ax.set_xlim(-0.6, len(rows) - 0.4)
-    ax.tick_params(axis="x", length=0)
-    _clean_axes(ax)
-    _hatch_note(ax, 0.995, 0.97)
-    ax.text(0.995, 0.88, "Square feet per $1,000 of monthly rent, sized 1BR listings", transform=ax.transAxes,
-            ha="right", va="top", fontsize=12, color=GRAY_HEX)
-    path = CHARTS / "slide7_sqft_per_1000.png"
-    fig.savefig(path, dpi=200)
-    plt.close(fig)
-    return path
-
-
 # --- pptx helpers -------------------------------------------------------------
 
 
@@ -437,8 +272,22 @@ def _takeaway(slide, y: float, text: str, h: float = 0.5) -> None:
     _text(slide, MARGIN, y, CONTENT_W, h, text, 20, bold=True, color=NAVY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 
-def _picture(slide, path: Path, x, y, w, h) -> None:
-    slide.shapes.add_picture(str(path), Inches(x), Inches(y), Inches(w), Inches(h))
+def _picture(slide, name: str, x, y, w, h, align: str = "center") -> tuple[float, float, float, float]:
+    """Insert outputs/figures/<name> as large as fits the box without distortion.
+
+    Returns the (x, y, w, h) the picture actually occupies, in inches.
+    """
+    path = FIGURES / name
+    if not path.exists():
+        raise SystemExit(f"Notebook figure not found: {path}")
+    with Image.open(path) as im:
+        px_w, px_h = im.size
+    scale = min(w / px_w, h / px_h)
+    pw, ph = px_w * scale, px_h * scale
+    px = x if align == "left" else x + (w - pw) / 2
+    py = y + (h - ph) / 2
+    slide.shapes.add_picture(str(path), Inches(px), Inches(py), Inches(pw), Inches(ph))
+    return px, py, pw, ph
 
 
 def _notes(slide, text: str) -> None:
@@ -459,8 +308,6 @@ def _new_slide(prs, number: int | None, title: str | None):
 
 
 def build(f: dict) -> Presentation:
-    CHARTS.mkdir(exist_ok=True)
-    _setup_fonts()
     prs = Presentation()
     prs.slide_width, prs.slide_height = SLIDE_W, SLIDE_H
 
@@ -554,21 +401,20 @@ def build(f: dict) -> Presentation:
 
     # 4. Manhattan price -----------------------------------------------------
     s = _new_slide(prs, 4, f"A Manhattan 1BR costs {f['man_rent']} a month")
-    ch_h = 4.65
-    _picture(s, chart_rent_by_area(f, CONTENT_W, ch_h), MARGIN, 1.3, CONTENT_W, ch_h)
+    _picture(s, "phase3_median_rent_by_area_bedroom.png", MARGIN, 1.3, CONTENT_W, 4.7)
     _takeaway(s, 6.1, f"Manhattan is the most expensive area: Brooklyn is {f['bk_rent']}, Queens {f['qn_rent']}.")
     _notes(s, f"""
         Start with the sticker price. The Manhattan one-bedroom median is {f['man_rent']} a month on {f['man_n']}
         listings, the highest of any area. Brooklyn is {f['bk_rent']}, Jersey City {f['jc_rent']}, and Queens
-        {f['qn_rent']}. Hatched bars have fewer than 30 listings, so treat those as descriptive only. A median mixes
-        different buildings and sizes, so next I ask the fairer question.""")
+        {f['qn_rent']}. The chart is the notebook figure: for each area, the bars are the studio, one-bedroom, and
+        two-bedroom medians, and the faded hatched bars have fewer than 30 listings, so treat those as descriptive
+        only. A median mixes different buildings and sizes, so next I ask the fairer question.""")
 
     # 5. Adjusted gap --------------------------------------------------------
     s = _new_slide(prs, 5, f"Similar apartments cost {f['gap_lo']}\u2013{f['gap_hi']}% less outside Manhattan")
-    ch_h = 4.4
-    _picture(s, chart_forest(f, CONTENT_W, ch_h), MARGIN, 1.3, CONTENT_W, ch_h)
-    _takeaway(s, 5.8, f"Adjusted gap versus Manhattan: Brooklyn {f['bk_adj']}%, Queens {f['qn_adj']}%, Jersey City {f['jc_adj']}% lower.")
-    _text(s, MARGIN, 6.45, CONTENT_W, 0.4,
+    _picture(s, "phase4_area_percent_vs_manhattan.png", MARGIN, 1.25, CONTENT_W, 4.65)
+    _takeaway(s, 5.95, f"Adjusted gap versus Manhattan: Brooklyn {f['bk_adj']}%, Queens {f['qn_adj']}%, Jersey City {f['jc_adj']}% lower.")
+    _text(s, MARGIN, 6.5, CONTENT_W, 0.4,
           f"OLS on log rent, clustered SEs; R\u00b2 {f['r2']}; holds in {f['fm_holds']} of {f['fm_areas']} areas with FirstMover only.",
           14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
@@ -580,13 +426,14 @@ def build(f: dict) -> Presentation:
         Staten Island and Fort Lee, because each has under 30 listings.""")
 
     # 6. Yearly savings ------------------------------------------------------
-    s = _new_slide(prs, 6, "Yearly savings versus a Manhattan 1BR")
-    chart_w, chart_h = 7.75, 4.75
-    _picture(s, chart_savings(f, chart_w, chart_h), MARGIN, 1.3, chart_w, chart_h)
-    cx = MARGIN + chart_w + 0.3
+    s = _new_slide(prs, 6, "Leaving Manhattan saves about $19,000 a year")
+    chart_h = 4.75
+    px, py, pw, ph = _picture(s, "phase5_summary_1br.png", MARGIN, 1.3, CONTENT_W - 4.4, chart_h, align="left")
+    cx = px + pw + 0.3
     cwid = 13.333 - MARGIN - cx
-    small_h, big_h, g = 0.95, 1.6, 0.1
-    y = 1.3
+    small_h, g = 0.95, 0.1
+    big_h = ph - 3 * small_h - 3 * g
+    y = py
     for key, area in [("jc", "Jersey City"), ("bk", "Brooklyn"), ("qn", "Queens")]:
         _card(s, cx, y, cwid, small_h, [(f[f"{key}_save"], 28, True, ORANGE, 0), (f"saved per year in {area}", 16, False, WHITE, 0)], inset=0.1)
         y += small_h + g
@@ -597,32 +444,37 @@ def build(f: dict) -> Presentation:
     high = [float(r["annual_savings_vs_manhattan"]) for r in f["one_br"].values()
             if r["confidence"] == "High" and r["area"] != "Manhattan"]
     hi_lo, hi_hi = money(min(high)), money(max(high))
-    _takeaway(s, 6.12, f"Median to median, High-confidence areas save {hi_lo} to {hi_hi} a year.", h=0.45)
-    _text(s, MARGIN, 6.6, CONTENT_W, 0.33, "Areas with fewer than 30 one-bedroom listings omitted.",
-          14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    _takeaway(s, 6.2, f"High-confidence areas save {hi_lo} to {hi_hi} a year versus a Manhattan 1BR.", h=0.5)
     _notes(s, f"""
-        Versus the Manhattan one-bedroom median, Jersey City saves {f['jc_save']} a year, Brooklyn {f['bk_save']},
-        and Queens {f['qn_save']}, and the Bronx saves {money(f['one_br']['Bronx']['annual_savings_vs_manhattan'])}.
-        The darker bars are the High-confidence areas. These are median-to-median differences, not a promise for any
-        one lease. I left out areas with fewer than 30 one-bedroom listings. For scale, the common
-        40-times-rent screen implies about {f['man_40x']} in yearly income for a Manhattan one-bedroom. That 40x rule
-        is a landlord convention, not a law.""")
+        This chart is the notebook figure for the one-bedroom summary. Each bar is an area's median one-bedroom rent,
+        colored by confidence: blue is High, orange is Medium, gray is Low, and the label on each bar is 40 times that
+        rent, the income a landlord screen would ask for. Manhattan is the top bar at {f['man_rent']}, and its label
+        reads {f['man_40x']} a year. Compared with that Manhattan median, Jersey City saves {f['jc_save']} a year,
+        Brooklyn {f['bk_save']}, and Queens {f['qn_save']}, shown in the boxes on the right. The title says about
+        $19,000 because Jersey City and Brooklyn both land near that. Across the High-confidence areas the savings run
+        from {hi_lo} to {hi_hi} a year. These are median-to-median differences, not a promise for any one lease. The
+        40-times-rent screen is a landlord convention, not a law.""")
 
     # 7. Space per dollar ----------------------------------------------------
-    s = _new_slide(prs, 7, "More space per dollar outside Manhattan")
-    ch_h = 4.3
-    _picture(s, chart_space(f, CONTENT_W, ch_h), MARGIN, 1.3, CONTENT_W, ch_h)
-    _takeaway(s, 5.75, f"Queens: {f['qn_sqft1k']} sq ft per $1,000 of rent vs {f['man_sqft1k']} in Manhattan.")
+    s = _new_slide(prs, 7, "Manhattan costs the most per square foot.")
+    px, py, pw, ph = _picture(s, "phase3_rent_per_sqft_by_area.png", MARGIN, 1.25, 9.0, 4.45, align="left")
+    cx = px + pw + 0.3
+    _card(s, cx, py, 13.333 - MARGIN - cx, ph, [
+        (f"Queens: {f['qn_sqft1k']} sq ft per $1,000 of rent vs {f['man_sqft1k']} in Manhattan (sized 1BR listings).",
+         22, True, WHITE, 0)], align=PP_ALIGN.LEFT, inset=0.25)
+    _takeaway(s, 5.75, "Manhattan has the highest median rent per square foot at every bedroom size.")
     _text(s, MARGIN, 6.35, CONTENT_W, 0.5,
-          f"Sized listings only (size sample {f['size_n']} rows). Queens n={f['qn_sqft_n']}, Manhattan n={f['man_sqft_n']}; hatched areas are small samples.",
+          f"Size sample only: listings whose own page printed rent and square feet. Queens n={f['qn_sqft_n']}, Manhattan n={f['man_sqft_n']} (1BR); hatched bars have n under 30.",
           14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
-        Space per dollar uses only the size sample, listings whose own page printed both rent and square feet. Queens
-        gives {f['qn_sqft1k']} square feet per thousand dollars of rent against {f['man_sqft1k']} in Manhattan. Median
-        sizes are close, {f['qn_sqft']} versus {f['man_sqft']} square feet, so the Queens advantage comes from lower
-        rent, not bigger units. Be careful with the hatched bars on the left: Staten Island, Bayonne, and the other
-        small samples look strong but rest on a handful of listings. Among the well-sampled areas, Queens is highest,
-        then Jersey City at {f['jc_sqft1k']} and Brooklyn at {f['bk_sqft1k']}.""")
+        This chart is the notebook figure for rent per square foot. It uses only the size sample, listings whose own
+        page printed both rent and square feet, and each group of bars is studio, one-bedroom, and two-bedroom for one
+        area. Manhattan is the tallest group at every bedroom size, so it costs the most per square foot. The faded
+        hatched bars have fewer than 30 listings, so I do not lean on them. The callout turns this into space: Queens
+        gives {f['qn_sqft1k']} square feet per thousand dollars of rent against {f['man_sqft1k']} in Manhattan, on sized
+        one-bedroom listings. Median sizes are close, {f['qn_sqft']} versus {f['man_sqft']} square feet, so the Queens
+        advantage comes from lower rent, not bigger units. Among the well-sampled areas, Jersey City is at
+        {f['jc_sqft1k']} and Brooklyn at {f['bk_sqft1k']}.""")
 
     # 8. Recommendation and limits ------------------------------------------
     s = _new_slide(prs, 8, "Recommendation and limits")
