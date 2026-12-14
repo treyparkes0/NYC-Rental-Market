@@ -330,32 +330,36 @@ def build(f: dict) -> Presentation:
     _notes(s, f"""
         Hi, I'm Trey Parkes. If you work in Manhattan, where should you rent: one of the five boroughs, or nearby
         New Jersey? I answer that with {f['rows_total']} listings from one snapshot, {f['snapshot']}.
-        I'll give the answer first, show where the data came from, and then walk through four results: price,
-        the gap after controls, yearly savings, and space per dollar. About seven minutes.""")
+        I'll start with the problem, show where the data came from, walk through four results: price,
+        the gap after controls, yearly savings, and space per dollar, and end with a recommendation.
+        About seven minutes.""")
 
-    # 2. Answer first --------------------------------------------------------
-    s = _new_slide(prs, 2, "Where should a Manhattan worker rent?")
-    _text(s, MARGIN, 1.3, CONTENT_W, 0.7, "Start with Jersey City or Brooklyn. Choose Queens for budget or space.", 28, True, ORANGE,
+    # 2. The problem ---------------------------------------------------------
+    s = _new_slide(prs, 2, "The problem: Manhattan rent is out of reach")
+    _text(s, MARGIN, 1.3, CONTENT_W, 0.7,
+          "If you work in Manhattan, where should you rent: the other boroughs or Jersey City?", 24, True, ORANGE,
           PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
     gap, cw = 0.3, (CONTENT_W - 0.6) / 3
     top, ch = 2.35, 3.55
     cards = [
-        (f["man_rent"], 54, "Manhattan 1BR median rent per month", f"n={f['man_n']} listings"),
-        (f["jc_save"], 54, "saved per year in Jersey City", "versus the Manhattan 1BR median"),
-        (f"{f['qn_sqft1k']} vs {f['man_sqft1k']}", 38, "sq ft per $1,000 of rent", "Queens vs Manhattan, sized 1BRs"),
+        (f["man_rent"], 54, "Manhattan 1BR median rent", [("per month", 16), (f"n={f['man_n']} listings", 16)]),
+        (f["man_40x"], 54, "yearly income needed at 40x rent", [("40x is a landlord convention, not law", 16)]),
+        ("4 questions", 44, "price, similar-apartment gap, yearly savings, space per dollar", []),
     ]
-    for i, (big, size, label, sub) in enumerate(cards):
-        _card(s, MARGIN + i * (cw + gap), top, cw, ch, [
-            (big, size, True, ORANGE, 0), (label, 20, True, WHITE, 10), (sub, 16, False, WHITE, 6)])
+    for i, (big, size, label, subs) in enumerate(cards):
+        lines = [(big, size, True, ORANGE, 0), (label, 20, True, WHITE, 10)]
+        lines += [(txt, sz, False, WHITE, 6) for txt, sz in subs]
+        _card(s, MARGIN + i * (cw + gap), top, cw, ch, lines)
     _text(s, MARGIN, 6.15, CONTENT_W, 0.6,
           f"Median asking rents, one snapshot ({f['snapshot']}), {f['main_model']} listings in the model.",
           18, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
-        Here is the answer first. Start with Jersey City or Brooklyn. Choose Queens for budget or space.
-        Three numbers carry it. A Manhattan one-bedroom has a median asking rent of {f['man_rent']} a month, on
-        {f['man_n']} listings. Moving to Jersey City saves {f['jc_save']} a year at the median. And on the listings
-        where the page printed both rent and square feet, Queens gives {f['qn_sqft1k']} square feet per thousand
-        dollars of rent, against {f['man_sqft1k']} in Manhattan. The rest of the talk supports these three cards.""")
+        Here is the problem. If you work in Manhattan, where should you rent: the other boroughs or Jersey City?
+        A Manhattan one-bedroom has a median asking rent of {f['man_rent']} a month, on {f['man_n']} listings.
+        Landlords commonly ask for an income of 40 times the monthly rent, which is {f['man_40x']} a year for that
+        median. That is a landlord convention, not a law, but it shows why the price is a barrier. I ask four
+        questions of the data: what each area costs, how big the gap is for similar apartments, how much a year
+        you would save, and how much space each dollar buys. The answer comes at the end.""")
 
     # 3. Data ----------------------------------------------------------------
     s = _new_slide(prs, 3, "The data behind the analysis")
@@ -421,35 +425,33 @@ def build(f: dict) -> Presentation:
         Staten Island and Fort Lee, because each has under 30 listings.""")
 
     # 6. Yearly savings ------------------------------------------------------
-    s = _new_slide(prs, 6, "Leaving Manhattan saves about $19,000 a year")
+    high = [float(r["annual_savings_vs_manhattan"]) for r in f["one_br"].values()
+            if r["confidence"] == "High" and r["area"] != "Manhattan"]
+    hi_lo, hi_hi = money(min(high)), money(max(high))
+    # title rounds the High-confidence range: low to the nearest $500, high to the nearest $1,000
+    title_lo, title_hi = money(round(min(high) / 500) * 500), money(round(max(high) / 1000) * 1000)
+    s = _new_slide(prs, 6, f"Leaving Manhattan saves {title_lo}\u2013{title_hi} a year")
     chart_h = 4.75
     px, py, pw, ph = _picture(s, "phase5_summary_1br.png", MARGIN, 1.3, CONTENT_W - 4.4, chart_h, align="left")
     cx = px + pw + 0.3
     cwid = 13.333 - MARGIN - cx
-    small_h, g = 0.95, 0.1
-    big_h = ph - 3 * small_h - 3 * g
+    g = 0.1
+    card_h = (ph - 3 * g) / 4
     y = py
-    for key, area in [("jc", "Jersey City"), ("bk", "Brooklyn"), ("qn", "Queens")]:
-        _card(s, cx, y, cwid, small_h, [(f[f"{key}_save"], 28, True, ORANGE, 0), (f"saved per year in {area}", 16, False, WHITE, 0)], inset=0.1)
-        y += small_h + g
-    _card(s, cx, y, cwid, big_h, [
-        (f["man_40x"], 28, True, ORANGE, 0),
-        ("income per year needed for a Manhattan 1BR at 40x rent", 16, False, WHITE, 0),
-        ("40x is a landlord convention, not law", 14, False, WHITE, 4)], inset=0.1)
-    high = [float(r["annual_savings_vs_manhattan"]) for r in f["one_br"].values()
-            if r["confidence"] == "High" and r["area"] != "Manhattan"]
-    hi_lo, hi_hi = money(min(high)), money(max(high))
+    for key, label in [("jc", "Jersey City"), ("bk", "Brooklyn"), ("qn", "Queens"), ("bx", "the Bronx")]:
+        _card(s, cx, y, cwid, card_h, [(f[f"{key}_save"], 28, True, ORANGE, 0), (f"saved per year in {label}", 16, False, WHITE, 0)], inset=0.1)
+        y += card_h + g
     _takeaway(s, 6.2, f"High-confidence areas save {hi_lo} to {hi_hi} a year versus a Manhattan 1BR.", h=0.5)
     _notes(s, f"""
         This is the notebook's one-bedroom summary. Each bar is an area's median one-bedroom rent, colored by
-        confidence, and the label is 40 times that rent, the income a landlord screen would ask for. Manhattan is the
-        top bar at {f['man_rent']}, which needs {f['man_40x']} a year. Against that median, Jersey City saves
-        {f['jc_save']} a year, Brooklyn {f['bk_save']}, and Queens {f['qn_save']}. Across the High-confidence areas
-        the savings run from {hi_lo} to {hi_hi}. These are median-to-median differences, not a promise for any one
-        lease, and 40x is a landlord convention, not a law.""")
+        confidence. Manhattan is the top bar at {f['man_rent']}. Against that median, Jersey City saves
+        {f['jc_save']} a year, Brooklyn {f['bk_save']}, Queens {f['qn_save']}, and the Bronx {f['bx_save']}.
+        Across the High-confidence areas the savings run from {hi_lo} to {hi_hi}, so leaving Manhattan saves
+        roughly {title_lo} to {title_hi} a year. These are median-to-median differences, not a promise for any one
+        lease.""")
 
     # 7. Space per dollar ----------------------------------------------------
-    s = _new_slide(prs, 7, "Manhattan costs the most per square foot.")
+    s = _new_slide(prs, 7, "Manhattan costs the most per square foot")
     px, py, pw, ph = _picture(s, "phase3_rent_per_sqft_by_area.png", MARGIN, 1.25, 8.4, 4.45, align="left")
     cx = px + pw + 0.3
     _card(s, cx, py, 13.333 - MARGIN - cx, ph, [
@@ -485,25 +487,27 @@ def build(f: dict) -> Presentation:
               [(head, 18, True, ORANGE, 0), (body, 18, False, WHITE, 2)], align=PP_ALIGN.LEFT, inset=0.25, inset_y=0.08)
     xr = MARGIN + lw + gx
     _text(s, xr, top, rw, 0.4, "Limits", 20, True, ORANGE, anchor=MSO_ANCHOR.MIDDLE)
-    lim_h = (hh - 0.5 - col_gap) / 2
+    lim_h = (hh - 0.5 - 2 * col_gap) / 3
     limits = [
         ("One snapshot", f"{f['snapshot']}. Asking rents, no trend."),
         ("Mostly one source", f"FirstMover is {f['firstmover_pct']}% of the model data."),
+        ("No commute data", "Check door-to-door travel time."),
     ]
     for i, (head, body) in enumerate(limits):
         _card(s, xr, top + 0.5 + i * (lim_h + col_gap), rw, lim_h,
               [(head, 18, True, NAVY, 0), (body, 18, False, BLACK, 2)], fill=PALE, align=PP_ALIGN.LEFT, inset=0.25, inset_y=0.08)
     _card(s, MARGIN, 6.05, CONTENT_W, 0.7, [("Questions?", 32, True, WHITE, 0)], fill=ORANGE, inset_y=0.03)
     _notes(s, f"""
-        So what should a Manhattan worker do? Start with Jersey City or Brooklyn: High-confidence markets in the
+        So what should a Manhattan worker do? Here is the answer to the question from the start. Start with Jersey City or Brooklyn: High-confidence markets in the
         $3,000 to $4,000 one-bedroom band, saving {f['jc_save']} and {f['bk_save']} a year at the median. For budget
         or space, choose Queens: {f['qn_rent']} for a one-bedroom, {f['qn_save']} a year saved, and
         {f['qn_sqft1k']} versus {f['man_sqft1k']} square feet per thousand dollars. If your ceiling is $3,000, the two
         High-confidence one-bedroom markets are Queens at {f['qn_rent']} and the Bronx at {f['bx_rent']}.
         Queens and the Bronx save more, but I start with Jersey City and Brooklyn because they are High-confidence
-        mid-band markets; commute was not measured, so check travel time before signing. Two limits
-        matter. This is one snapshot of asking rents, so it shows levels, not trends. And FirstMover is {f['firstmover_pct']} percent of the model data, so the scraped buildings are a
-        small slice. Thank you. Questions?""")
+        mid-band markets. Three limits matter. This is one snapshot of asking rents, so it shows levels, not
+        trends. FirstMover is {f['firstmover_pct']} percent of the model data, so the scraped buildings are a
+        small slice. And commute was not measured, so check door-to-door travel time before signing.
+        Thank you. Questions?""")
     return prs
 
 
@@ -516,6 +520,40 @@ def _notes_words(prs) -> list[int]:
 
 def _verify(prs: Presentation) -> None:
     print(f"Slides: {len(prs.slides)} (max 8)")
+    if len(prs.slides) != 8:
+        raise SystemExit("Deck must have exactly 8 slides")
+
+    def slide_text(n: int) -> str:
+        return " ".join(sh.text_frame.text for sh in prs.slides[n - 1].shapes if sh.has_text_frame)
+
+    facts = load_facts()
+    s2, s6, s7, s8 = slide_text(2), slide_text(6), slide_text(7), slide_text(8)
+    problems = []
+    if "The problem: Manhattan rent is out of reach" not in s2:
+        problems.append("slide 2 title")
+    for need in (facts["man_rent"], facts["man_40x"], "4 questions", "Jersey City?"):
+        if need not in s2:
+            problems.append(f"slide 2 missing {need!r}")
+    for banned in (facts["jc_save"], f"{facts['qn_sqft1k']} vs {facts['man_sqft1k']}", "Start with"):
+        if banned in s2:
+            problems.append(f"slide 2 should not show the answer: {banned!r}")
+    if "Leaving Manhattan saves $18,500\u2013$27,000 a year" not in s6:
+        problems.append("slide 6 title")
+    if facts["bx_save"] != "$27,270" or facts["bx_save"] not in s6:
+        problems.append("slide 6 Bronx savings card")
+    if facts["man_40x"] in s6 or "40x" in s6:
+        problems.append("slide 6 still mentions the 40x income")
+    if "Manhattan costs the most per square foot" not in s7 or "Manhattan costs the most per square foot." in s7:
+        problems.append("slide 7 title has a trailing period")
+    for need in ("One snapshot", "Mostly one source", "No commute data", "Check door-to-door travel time.", "Questions?",
+                 "Recommendation", "Start here", "Budget or space", "Tight budget"):
+        if need not in s8:
+            problems.append(f"slide 8 missing {need!r}")
+    if "40x" in " ".join(s.notes_slide.notes_text_frame.text for s in [prs.slides[5]]):
+        problems.append("slide 6 notes mention 40x")
+    print("Content checks:", problems or "pass")
+    if problems:
+        raise SystemExit("Content checks failed")
     words = _notes_words(prs)
     print(f"Notes words per slide: {words}  total {sum(words)} (~6.5 min at ~125 wpm = {sum(words) / 125:.1f} min)")
     bad = []
