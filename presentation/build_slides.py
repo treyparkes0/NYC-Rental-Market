@@ -180,6 +180,13 @@ def load_facts() -> dict:
     f["robust"] = rob
     f["fm_holds"] = _record("FirstMover-only holds", sum(r["firstmover_verdict"] == "holds" for r in rob), "outputs/tables/phase4_robustness.csv")
     f["fm_areas"] = _record("key areas", len(rob), "outputs/tables/phase4_robustness.csv")
+    rob_by_area = {r["area"]: r for r in rob}
+    for key, area in [("bk", "Brooklyn"), ("qn", "Queens"), ("jc", "Jersey City")]:
+        f[f"{key}_scrape_pct"] = _record(
+            f"{area} scraped-only gap", f"{abs(float(rob_by_area[area]['scrape_percent'])):.1f}",
+            "outputs/tables/phase4_robustness.csv",
+        )
+    f["jc_scrape_n"] = _record("Jersey City scraped rows", int(rob_by_area["Jersey City"]["scrape_n"]), "outputs/tables/phase4_robustness.csv")
     return f
 
 
@@ -362,26 +369,29 @@ def build(f: dict) -> Presentation:
         you would save, and how much space each dollar buys. The answer comes at the end.""")
 
     # 3. Data ----------------------------------------------------------------
-    s = _new_slide(prs, 3, "The data behind the analysis")
+    s = _new_slide(prs, 3, "Scraped data first, checked against a public benchmark")
     ytop, hh = 1.45, 4.1
     colA, colB, colC, arr = 4.2, 2.9, 2.9, 0.5
     gapx = (CONTENT_W - colA - colB - colC - 2 * arr) / 4
     xA = MARGIN
     stack_h = (hh - 0.2) / 2
     _card(s, xA, ytop, colA, stack_h, [
-        (f"{f['scrape']} scraped listings", 26, True, ORANGE, 0),
-        (f"NYBits + {f['building_sites']} building sites", 18, False, WHITE, 6),
+        ("Primary source", 14, False, WHITE, 0),
+        (f"{f['scrape']} scraped listings", 26, True, ORANGE, 2),
+        (f"NYBits + {f['building_sites']} building sites", 18, False, WHITE, 4),
         ("Python, urllib + BeautifulSoup", 16, False, WHITE, 2)])
     _card(s, xA, ytop + stack_h + 0.2, colA, stack_h, [
-        (f"{f['firstmover']} imported rows", 26, True, ORANGE, 0),
-        ("FirstMover open data", 18, False, WHITE, 6),
-        ("a published CSV, not a scrape", 16, False, WHITE, 2)])
+        ("Benchmark", 14, False, WHITE, 0),
+        (f"{f['firstmover']} FirstMover rows", 26, True, ORANGE, 2),
+        ("public CSV, not a scrape", 18, False, WHITE, 4),
+        ("checks the scrape at scale", 16, False, WHITE, 2)])
     xArrow1 = xA + colA + gapx
     _arrow(s, xArrow1, ytop + hh / 2 - 0.25, arr, 0.5)
     xB = xArrow1 + arr + gapx
     _card(s, xB, ytop, colB, hh, [
         (f["rows_total"], 44, True, ORANGE, 0), ("combined listings", 20, True, WHITE, 4),
-        (f"{f['dup_total']} duplicates removed", 18, False, WHITE, 18)])
+        (f"{f['dup_total']} duplicates removed", 18, False, WHITE, 18),
+        ("Final model combines both", 16, False, WHITE, 18)])
     xArrow2 = xB + colB + gapx
     _arrow(s, xArrow2, ytop + hh / 2 - 0.25, arr, 0.5)
     xC = xArrow2 + arr + gapx
@@ -390,12 +400,13 @@ def build(f: dict) -> Presentation:
         (f"{f['left_out']} flagged and left out", 18, False, WHITE, 18)], fill=ORANGE)
     _text(s, MARGIN, 5.9, CONTENT_W, 0.6, f"Snapshot: {f['snapshot']}", 24, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
-        Two sources feed this. I scraped {f['scrape']} listings: {f['nybits']} from the NYBits borough list pages and
-        {f['building_rows']} from {f['building_sites']} building websites. In Jupyter, every request uses urllib.request
-        with a student User-Agent and a four-second pause, and BeautifulSoup loops over the listing cards. I checked
-        each site's terms and robots.txt, never opened an individual listing page, and stop on a 403, 429, CAPTCHA,
-        or login wall. I also imported {f['firstmover']} rows from the FirstMover open dataset, a published CSV, not a
-        scrape. After removing {f['dup_total']} duplicates that is {f['rows_total']} listings. {f['left_out']} scraped
+        My scraped data is the primary source. I scraped {f['scrape']} listings: {f['nybits']} from the NYBits borough
+        list pages and {f['building_rows']} from {f['building_sites']} building websites. In Jupyter, every request
+        uses urllib.request with a student User-Agent and a four-second pause, and BeautifulSoup loops over the
+        listing cards. I checked each site's terms and robots.txt, never opened an individual listing page, and stop
+        on a 403, 429, CAPTCHA, or login wall. FirstMover is the benchmark: {f['firstmover']} rows from a public CSV,
+        not a scrape, which checks my scrape at scale. I combine the two because the scrape alone is thin in some
+        areas. After removing {f['dup_total']} duplicates that is {f['rows_total']} listings. {f['left_out']} scraped
         rows were flagged, so the model uses {f['main_model']}. Standard errors are clustered by building.""")
 
     # 4. Manhattan price -----------------------------------------------------
@@ -413,16 +424,19 @@ def build(f: dict) -> Presentation:
     s = _new_slide(prs, 5, f"Similar apartments cost {f['gap_lo']}\u2013{f['gap_hi']}% less outside Manhattan")
     _picture(s, "phase4_area_percent_vs_manhattan.png", MARGIN, 1.25, CONTENT_W, 4.65)
     _takeaway(s, 5.95, f"Adjusted gap versus Manhattan: Brooklyn {f['bk_adj']}%, Queens {f['qn_adj']}%, Jersey City {f['jc_adj']}% lower.")
-    _text(s, MARGIN, 6.5, CONTENT_W, 0.4,
-          f"OLS on log rent, clustered SEs; R\u00b2 {f['r2']}; holds in {f['fm_holds']} of {f['fm_areas']} areas with FirstMover only.",
-          14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    _text(s, MARGIN, 6.45, CONTENT_W, 0.55,
+          f"Scraped rows alone: Brooklyn {f['bk_scrape_pct']}%, Queens {f['qn_scrape_pct']}%, Jersey City "
+          f"{f['jc_scrape_pct']}% lower. FirstMover alone: same direction in {f['fm_holds']} of {f['fm_areas']} areas.",
+          14, color=GRAY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.TOP)
     _notes(s, f"""
         Here is the fairer comparison. A regression on log rent holds bedroom group, bathrooms, and source constant,
         with errors clustered by building. Similar apartments cost {f['gap_lo']} to {f['gap_hi']} percent less outside
         Manhattan. Brooklyn is {f['bk_adj']} percent lower, Queens {f['qn_adj']}, and Jersey City {f['jc_adj']}, with
         an interval from {f['jc_ci_hi']} to {f['jc_ci_lo']}. R-squared is {f['r2']}. If I drop the scraped rows and
         use FirstMover only, the gap holds in {f['fm_holds']} of {f['fm_areas']} key areas. The gray row pools
-        Staten Island and Fort Lee, because each has under 30 listings.""")
+        Staten Island and Fort Lee, because each has under 30 listings. My scraped rows alone show every area
+        cheaper than Manhattan; Jersey City is thin at {f['jc_scrape_n']} scraped rows, so the combined model gives
+        the precise figures.""")
 
     # 6. Yearly savings ------------------------------------------------------
     high = [float(r["annual_savings_vs_manhattan"]) for r in f["one_br"].values()
@@ -527,8 +541,28 @@ def _verify(prs: Presentation) -> None:
         return " ".join(sh.text_frame.text for sh in prs.slides[n - 1].shapes if sh.has_text_frame)
 
     facts = load_facts()
-    s2, s6, s7, s8 = slide_text(2), slide_text(6), slide_text(7), slide_text(8)
+    s2, s3, s5, s6, s7, s8 = (slide_text(n) for n in (2, 3, 5, 6, 7, 8))
     problems = []
+    if "Scraped data first, checked against a public benchmark" not in s3:
+        problems.append("slide 3 title")
+    for need in ("Primary source", f"{facts['scrape']} scraped listings", f"NYBits + {facts['building_sites']} building sites",
+                 "Python, urllib + BeautifulSoup", "Benchmark", f"{facts['firstmover']} FirstMover rows",
+                 "public CSV, not a scrape", "checks the scrape at scale", f"{facts['rows_total']}",
+                 f"{facts['dup_total']} duplicates removed", "Final model combines both", f"{facts['main_model']}",
+                 f"{facts['left_out']} flagged and left out", f"Snapshot: {facts['snapshot']}"):
+        if need not in s3:
+            problems.append(f"slide 3 missing {need!r}")
+    if "The data behind the analysis" in s3 or "imported rows" in s3:
+        problems.append("slide 3 still has the old framing")
+    s5_line = (f"Scraped rows alone: Brooklyn {facts['bk_scrape_pct']}%, Queens {facts['qn_scrape_pct']}%, Jersey City "
+               f"{facts['jc_scrape_pct']}% lower. FirstMover alone: same direction in {facts['fm_holds']} of {facts['fm_areas']} areas.")
+    if s5_line not in s5:
+        problems.append("slide 5 scraped-vs-FirstMover line")
+    if facts["fm_holds"] != str(len(facts["robust"])) or "OLS on log rent" in s5:
+        problems.append("slide 5 second line should be replaced")
+    if "scraped rows alone show every area cheaper than Manhattan" not in " ".join(
+            prs.slides[4].notes_slide.notes_text_frame.text.split()):
+        problems.append("slide 5 notes")
     if "The problem: Manhattan rent is out of reach" not in s2:
         problems.append("slide 2 title")
     for need in (facts["man_rent"], facts["man_40x"], "4 questions", "Jersey City?"):
