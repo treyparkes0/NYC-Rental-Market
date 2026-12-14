@@ -30,8 +30,6 @@ NYBits New Jersey is a separate registry row. Its 16 kept rows are stored under 
 | Apartments.com | prohibited | missing | 0 | https://www.apartments.com |
 | Craigslist | prohibited | missing | 0 | https://newyork.craigslist.org/search/apa |
 | Zillow | prohibited | missing | 0 |  |
-| Zillow ZORI ZIP | supplemental | recorded | 0 | https://files.zillowstatic.com/research/public_csvs/zori/Zip_zori_uc_sfrcondomfr_sm_month.csv |
-| Zillow ZORI county | supplemental | recorded | 0 | https://files.zillowstatic.com/research/public_csvs/zori/County_zori_uc_sfrcondomfr_sm_month.csv |
 | Trulia | prohibited | missing | 0 |  |
 | HotPads | prohibited | missing | 0 |  |
 | Apartment List | prohibited | missing | 0 |  |
@@ -48,11 +46,6 @@ NYBits New Jersey is a separate registry row. Its 16 kept rows are stored under 
 | Equity Apartments | prohibited | missing | 0 | https://www.equityapartments.com |
 | StuyTown | pending_review | missing | 0 | https://www.stuytown.com/ |
 | Queens apartment community | pending_review | missing | 0 | to be identified |
-| Nassau or Suffolk property manager | out_of_scope | missing | 0 | to be identified |
-| The Lisle | out_of_scope | recorded | 0 | https://thelisle.com/floorplans/  ;  https://thelisle.com/amenities/ |
-| The Langdon | out_of_scope | recorded | 0 | https://www.thelangdonli.com/availability |
-| The Core | out_of_scope | missing | 0 |  |
-| New Village at Patchogue | out_of_scope | missing | 0 |  |
 | Hoboken Point | approved_with_conditions | recorded | 8 | https://hobokenpoint.com/floorplans/ |
 | Harbor 1500 | approved_with_conditions | recorded | 9 | https://harbor1500.com/floorplans/ |
 | The Roxy | approved_with_conditions | missing | 1 | https://www.the-roxy.com/available-units |
@@ -75,5 +68,4 @@ NYBits New Jersey is a separate registry row. Its 16 kept rows are stored under 
 | NYBits New Jersey | approved_with_conditions | recorded | 0 | https://www.nybits.com/search/new_jersey-rentals.html |
 | HUD FY2026 Fair Market Rents | supplemental | recorded | 0 | https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY26_FMRs.xlsx |
 
-Zillow ZORI files are in the registry as old supplemental imports for Nassau and Suffolk. They contributed 0 rows to `listings_combined.csv` and are not inputs to this question.
 

@@ -2,7 +2,6 @@
 
 The five NYC boroughs are market groups. Long Island City is a Queens neighborhood.
 Nearby New Jersey cities inside the project screen are their own market groups.
-Nassau County and Suffolk County are out of scope and return None.
 An unrecognized place returns None so the caller can leave it unmatched.
 """
 
@@ -59,7 +58,6 @@ def classify_market(borough, neighborhood, county):
     """Return the analytical market group, or None when the place is unknown.
 
     A named New Jersey city is checked first. Long Island City maps to Queens.
-    Nassau County and Suffolk County are not market groups.
     """
     neighborhood_key = _clean(neighborhood)
     borough_key = _clean(borough)
@@ -71,6 +69,4 @@ def classify_market(borough, neighborhood, county):
         return "Queens"
     if borough_key in BOROUGH_GROUPS:
         return BOROUGH_GROUPS[borough_key]
-    if county_key in {"nassau", "suffolk"}:
-        return None
     return None

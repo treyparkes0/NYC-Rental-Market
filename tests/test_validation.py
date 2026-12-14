@@ -98,14 +98,6 @@ PENDING_STATUSES = {
 }
 
 
-OUT_OF_SCOPE = {
-    "The Lisle": "out_of_scope",
-    "The Langdon": "out_of_scope",
-    "The Core": "out_of_scope",
-    "New Village at Patchogue": "out_of_scope",
-    "Nassau or Suffolk property manager": "out_of_scope",
-}
-
 PROHIBITED_SITES = [
     "StreetEasy",
     "Apartments.com",
@@ -152,8 +144,6 @@ def test_approved_sources_match_tier1_decision():
     assert approved == APPROVED_SOURCES
     assert "approved" not in {row["permission_status"] for row in rows}
     by_name = {row["website_name"]: row["permission_status"] for row in rows}
-    for name in OUT_OF_SCOPE:
-        assert by_name[name] == OUT_OF_SCOPE[name]
     for name in PROHIBITED_SITES:
         assert by_name[name] == "prohibited"
     for row in rows:
@@ -161,8 +151,6 @@ def test_approved_sources_match_tier1_decision():
             assert row["permission_status"] == "supplemental"
             continue
         if row["website_name"] in APPROVED_SOURCES:
-            continue
-        if row["website_name"] in OUT_OF_SCOPE:
             continue
         status = row["permission_status"]
         assert status == "prohibited" or status in PENDING_STATUSES

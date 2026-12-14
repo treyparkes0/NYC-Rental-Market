@@ -2,7 +2,7 @@
 
 Individual Hofstra project for Trey Parkes. Due Tuesday, December 15, 2026.
 
-A young professional who works in Manhattan is choosing where to rent. The choices are the five New York City boroughs and nearby New Jersey: Jersey City, Hoboken, Weehawken, and the other Hudson County cities in the file, plus Fort Lee. Nassau County and Suffolk County are out of scope.
+A young professional who works in Manhattan is choosing where to rent. The choices are the five New York City boroughs and nearby New Jersey: Jersey City, Hoboken, Weehawken, and the other Hudson County cities in the file, plus Fort Lee.
 
 The question is where that renter gets the most apartment for the money, and what the trade-off is by area and by size. The file is a cross-section collected from November 1 to December 10, 2026. It is not a trend, and it is not the whole market.
 
@@ -113,4 +113,4 @@ From `outputs/tables/headline_findings.csv`.
 - Twelve rows print 0 bathrooms and stay in the model. Eight rows have an implausible high bathroom count. Dropping those eight does not move a key area percent by 1 point.
 - Rows are asking rents and floor plans, not signed leases.
 
-StreetEasy listing pages, Zillow listing pages, and the other prohibited listing sites were not scraped. Nassau and Suffolk, including the old Zillow ZORI files, are not inputs to this question.
+StreetEasy listing pages, Zillow listing pages, and the other prohibited listing sites were not scraped.
