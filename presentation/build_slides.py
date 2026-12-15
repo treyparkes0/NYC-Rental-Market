@@ -99,6 +99,7 @@ def load_facts() -> dict:
     f["rows_total"] = _record("combined rows", f"{int(float(sample['rows_total'])):,}", src)
     f["firstmover"] = _record("FirstMover rows", f"{int(float(sample['full_file_import'])):,}", src)
     f["scrape"] = _record("scraped rows", f"{int(float(sample['full_file_scrape'])):,}", src)
+    f["analysis_scrape"] = _record("scraped rows in the model", f"{int(float(sample['analysis_scrape'])):,}", src)
     f["main_model"] = _record("main-model rows", f"{int(float(sample['in_main_model_yes'])):,}", src)
     f["left_out"] = _record("flagged / left out", f"{int(float(sample['in_main_model_no'])):,}", src)
     share = 100.0 * float(sample["analysis_import"]) / float(sample["in_main_model_yes"])
@@ -381,7 +382,7 @@ def build(f: dict) -> Presentation:
         (f"NYBits + {f['building_sites']} building sites", 18, False, WHITE, 4),
         ("Python, urllib + BeautifulSoup", 16, False, WHITE, 2)])
     _card(s, xA, ytop + stack_h + 0.2, colA, stack_h, [
-        ("Benchmark", 14, False, WHITE, 0),
+        ("Benchmark and coverage", 14, False, WHITE, 0),
         (f"{f['firstmover']} FirstMover rows", 26, True, ORANGE, 2),
         ("public CSV, not a scrape", 18, False, WHITE, 4),
         ("checks the scrape at scale", 16, False, WHITE, 2)])
@@ -398,7 +399,12 @@ def build(f: dict) -> Presentation:
     _card(s, xC, ytop, colC, hh, [
         (f["main_model"], 44, True, WHITE, 0), ("listings in the model", 20, True, WHITE, 4),
         (f"{f['left_out']} flagged and left out", 18, False, WHITE, 18)], fill=ORANGE)
-    _text(s, MARGIN, 5.9, CONTENT_W, 0.6, f"Snapshot: {f['snapshot']}", 24, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+    _text(s, MARGIN, 5.75, CONTENT_W, 0.5,
+          f"Limits: my scrape is only {f['scrape']} listings ({f['analysis_scrape']} in the model), "
+          "so the final model combines both sources.",
+          18, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+    _text(s, MARGIN, 6.3, CONTENT_W, 0.5, f"One snapshot of asking rents, {f['snapshot']}.",
+          20, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
         My scraped data is the primary source. I scraped {f['scrape']} listings: {f['nybits']} from the NYBits borough
         list pages and {f['building_rows']} from {f['building_sites']} building websites. In Jupyter, every request
@@ -407,7 +413,9 @@ def build(f: dict) -> Presentation:
         on a 403, 429, CAPTCHA, or login wall. FirstMover is the benchmark: {f['firstmover']} rows from a public CSV,
         not a scrape, which checks my scrape at scale. I combine the two because the scrape alone is thin in some
         areas. After removing {f['dup_total']} duplicates that is {f['rows_total']} listings. {f['left_out']} scraped
-        rows were flagged, so the model uses {f['main_model']}. Standard errors are clustered by building.""")
+        rows were flagged, so the model uses {f['main_model']}. The main limit is size: my scrape is only
+        {f['scrape']} listings, {f['analysis_scrape']} in the model, so I use FirstMover as a benchmark and to fill
+        coverage. Standard errors are clustered by building.""")
 
     # 4. Manhattan price -----------------------------------------------------
     s = _new_slide(prs, 4, f"A Manhattan 1BR costs {f['man_rent']} a month")
@@ -435,7 +443,7 @@ def build(f: dict) -> Presentation:
         an interval from {f['jc_ci_hi']} to {f['jc_ci_lo']}. R-squared is {f['r2']}. If I drop the scraped rows and
         use FirstMover only, the gap holds in {f['fm_holds']} of {f['fm_areas']} key areas. The gray row pools
         Staten Island and Fort Lee, because each has under 30 listings. My scraped rows alone show every area
-        cheaper than Manhattan; Jersey City is thin at {f['jc_scrape_n']} scraped rows, so the combined model gives
+        I could estimate cheaper than Manhattan; Jersey City is thin at {f['jc_scrape_n']} scraped rows, so the combined model gives
         the precise figures.""")
 
     # 6. Yearly savings ------------------------------------------------------
@@ -501,10 +509,9 @@ def build(f: dict) -> Presentation:
               [(head, 18, True, ORANGE, 0), (body, 18, False, WHITE, 2)], align=PP_ALIGN.LEFT, inset=0.25, inset_y=0.08)
     xr = MARGIN + lw + gx
     _text(s, xr, top, rw, 0.4, "Limits", 20, True, ORANGE, anchor=MSO_ANCHOR.MIDDLE)
-    lim_h = (hh - 0.5 - 2 * col_gap) / 3
+    lim_h = (hh - 0.5 - col_gap) / 2
     limits = [
         ("One snapshot", f"{f['snapshot']}. Asking rents, no trend."),
-        ("Mostly one source", f"FirstMover is {f['firstmover_pct']}% of the model data."),
         ("No commute data", "Check door-to-door travel time."),
     ]
     for i, (head, body) in enumerate(limits):
@@ -518,9 +525,8 @@ def build(f: dict) -> Presentation:
         {f['qn_sqft1k']} versus {f['man_sqft1k']} square feet per thousand dollars. If your ceiling is $3,000, the two
         High-confidence one-bedroom markets are Queens at {f['qn_rent']} and the Bronx at {f['bx_rent']}.
         Queens and the Bronx save more, but I start with Jersey City and Brooklyn because they are High-confidence
-        mid-band markets. Three limits matter. This is one snapshot of asking rents, so it shows levels, not
-        trends. FirstMover is {f['firstmover_pct']} percent of the model data, so the scraped buildings are a
-        small slice. And commute was not measured, so check door-to-door travel time before signing.
+        mid-band markets. Two limits matter. This is one snapshot of asking rents, so it shows levels, not
+        trends. And commute was not measured, so check door-to-door travel time before signing.
         Thank you. Questions?""")
     return prs
 
@@ -546,12 +552,21 @@ def _verify(prs: Presentation) -> None:
     if "Scraped data first, checked against a public benchmark" not in s3:
         problems.append("slide 3 title")
     for need in ("Primary source", f"{facts['scrape']} scraped listings", f"NYBits + {facts['building_sites']} building sites",
-                 "Python, urllib + BeautifulSoup", "Benchmark", f"{facts['firstmover']} FirstMover rows",
+                 "Python, urllib + BeautifulSoup", "Benchmark and coverage", f"{facts['firstmover']} FirstMover rows",
                  "public CSV, not a scrape", "checks the scrape at scale", f"{facts['rows_total']}",
                  f"{facts['dup_total']} duplicates removed", "Final model combines both", f"{facts['main_model']}",
-                 f"{facts['left_out']} flagged and left out", f"Snapshot: {facts['snapshot']}"):
+                 f"{facts['left_out']} flagged and left out",
+                 f"Limits: my scrape is only {facts['scrape']} listings ({facts['analysis_scrape']} in the model), "
+                 "so the final model combines both sources.",
+                 f"One snapshot of asking rents, {facts['snapshot']}."):
         if need not in s3:
             problems.append(f"slide 3 missing {need!r}")
+    if "Snapshot:" in s3:
+        problems.append("slide 3 still has the old snapshot line")
+    notes3 = " ".join(prs.slides[2].notes_slide.notes_text_frame.text.split())
+    if (f"The main limit is size: my scrape is only {facts['scrape']} listings, {facts['analysis_scrape']} in the model, "
+            "so I use FirstMover as a benchmark and to fill coverage.") not in notes3:
+        problems.append("slide 3 notes")
     if "The data behind the analysis" in s3 or "imported rows" in s3:
         problems.append("slide 3 still has the old framing")
     s5_line = (f"Scraped rows alone: Brooklyn {facts['bk_scrape_pct']}%, Queens {facts['qn_scrape_pct']}%, Jersey City "
@@ -560,7 +575,7 @@ def _verify(prs: Presentation) -> None:
         problems.append("slide 5 scraped-vs-FirstMover line")
     if facts["fm_holds"] != str(len(facts["robust"])) or "OLS on log rent" in s5:
         problems.append("slide 5 second line should be replaced")
-    if "scraped rows alone show every area cheaper than Manhattan" not in " ".join(
+    if "scraped rows alone show every area I could estimate cheaper than Manhattan" not in " ".join(
             prs.slides[4].notes_slide.notes_text_frame.text.split()):
         problems.append("slide 5 notes")
     if "The problem: Manhattan rent is out of reach" not in s2:
@@ -579,10 +594,15 @@ def _verify(prs: Presentation) -> None:
         problems.append("slide 6 still mentions the 40x income")
     if "Manhattan costs the most per square foot" not in s7 or "Manhattan costs the most per square foot." in s7:
         problems.append("slide 7 title has a trailing period")
-    for need in ("One snapshot", "Mostly one source", "No commute data", "Check door-to-door travel time.", "Questions?",
+    for need in ("One snapshot", "No commute data", "Check door-to-door travel time.", "Questions?",
                  "Recommendation", "Start here", "Budget or space", "Tight budget"):
         if need not in s8:
             problems.append(f"slide 8 missing {need!r}")
+    if "Mostly one source" in s8 or "%" in s8 or "FirstMover" in s8:
+        problems.append("slide 8 still shows the deleted FirstMover-share card")
+    notes8 = prs.slides[7].notes_slide.notes_text_frame.text
+    if "percent of the model data" in notes8 or "small slice" in notes8:
+        problems.append("slide 8 notes still have the FirstMover share sentence")
     if "40x" in " ".join(s.notes_slide.notes_text_frame.text for s in [prs.slides[5]]):
         problems.append("slide 6 notes mention 40x")
     print("Content checks:", problems or "pass")
