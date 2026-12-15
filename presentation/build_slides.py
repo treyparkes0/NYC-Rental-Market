@@ -371,7 +371,7 @@ def build(f: dict) -> Presentation:
 
     # 3. Data ----------------------------------------------------------------
     s = _new_slide(prs, 3, "Scraped data first, checked against a public benchmark")
-    ytop, hh = 1.45, 4.1
+    ytop, hh = 1.4, 3.6
     colA, colB, colC, arr = 4.2, 2.9, 2.9, 0.5
     gapx = (CONTENT_W - colA - colB - colC - 2 * arr) / 4
     xA = MARGIN
@@ -399,12 +399,13 @@ def build(f: dict) -> Presentation:
     _card(s, xC, ytop, colC, hh, [
         (f["main_model"], 44, True, WHITE, 0), ("listings in the model", 20, True, WHITE, 4),
         (f"{f['left_out']} flagged and left out", 18, False, WHITE, 18)], fill=ORANGE)
-    _text(s, MARGIN, 5.75, CONTENT_W, 0.5,
-          f"Limits: my scrape is only {f['scrape']} listings ({f['analysis_scrape']} in the model), "
-          "so the final model combines both sources.",
-          18, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
-    _text(s, MARGIN, 6.3, CONTENT_W, 0.5, f"One snapshot of asking rents, {f['snapshot']}.",
-          20, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+    for i, line in enumerate([
+        f"Limits: my scrape is only {f['scrape']} listings ({f['analysis_scrape']} in the model), "
+        "so the final model combines both sources.",
+        f"One snapshot of asking rents, {f['snapshot']}: levels, not trends.",
+        "No commute data: check door-to-door travel time.",
+    ]):
+        _text(s, MARGIN, 5.2 + i * 0.52, CONTENT_W, 0.5, line, 18, True, NAVY, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
     _notes(s, f"""
         My scraped data is the primary source. I scraped {f['scrape']} listings: {f['nybits']} from the NYBits borough
         list pages and {f['building_rows']} from {f['building_sites']} building websites. In Jupyter, every request
@@ -415,7 +416,9 @@ def build(f: dict) -> Presentation:
         areas. After removing {f['dup_total']} duplicates that is {f['rows_total']} listings. {f['left_out']} scraped
         rows were flagged, so the model uses {f['main_model']}. The main limit is size: my scrape is only
         {f['scrape']} listings, {f['analysis_scrape']} in the model, so I use FirstMover as a benchmark and to fill
-        coverage. Standard errors are clustered by building.""")
+        coverage. The other limits: this is one snapshot of asking rents, so it shows levels, not trends, and commute
+        was not measured, so check door-to-door travel time before signing. Standard errors are clustered by
+        building.""")
 
     # 4. Manhattan price -----------------------------------------------------
     s = _new_slide(prs, 4, f"A Manhattan 1BR costs {f['man_rent']} a month")
@@ -492,31 +495,19 @@ def build(f: dict) -> Presentation:
         {f['man_sqft1k']} in Manhattan, on sized one-bedrooms. Median sizes are close, so the Queens advantage comes
         from lower rent, not bigger units.""")
 
-    # 8. Recommendation and limits ------------------------------------------
-    s = _new_slide(prs, 8, "Recommendation and limits")
+    # 8. Recommendation ------------------------------------------------------
+    s = _new_slide(prs, 8, "Recommendation")
     top, hh = 1.3, 4.55
-    lw, rw, gx = 7.3, 12.133 - 7.3 - 0.3, 0.3
-    col_gap = 0.15
-    rec_h = (hh - 0.5 - 2 * col_gap) / 3
-    _text(s, MARGIN, top, lw, 0.4, "Recommendation", 20, True, ORANGE, anchor=MSO_ANCHOR.MIDDLE)
+    col_gap = 0.2
+    rec_h = (hh - 2 * col_gap) / 3
     recs = [
         ("Start here", f"Jersey City or Brooklyn: High-confidence, $3,000\u2013$4,000 1BR band, save {f['jc_save']} and {f['bk_save']}/yr."),
         ("Budget or space", f"Queens: {f['qn_rent']} 1BR, saves {f['qn_save']}/yr, {f['qn_sqft1k']} vs {f['man_sqft1k']} sq ft per $1,000."),
         ("Tight budget", f"Under $3,000: Queens ({f['qn_rent']}) or the Bronx ({f['bx_rent']})."),
     ]
     for i, (head, body) in enumerate(recs):
-        _card(s, MARGIN, top + 0.5 + i * (rec_h + col_gap), lw, rec_h,
-              [(head, 18, True, ORANGE, 0), (body, 18, False, WHITE, 2)], align=PP_ALIGN.LEFT, inset=0.25, inset_y=0.08)
-    xr = MARGIN + lw + gx
-    _text(s, xr, top, rw, 0.4, "Limits", 20, True, ORANGE, anchor=MSO_ANCHOR.MIDDLE)
-    lim_h = (hh - 0.5 - col_gap) / 2
-    limits = [
-        ("One snapshot", f"{f['snapshot']}. Asking rents, no trend."),
-        ("No commute data", "Check door-to-door travel time."),
-    ]
-    for i, (head, body) in enumerate(limits):
-        _card(s, xr, top + 0.5 + i * (lim_h + col_gap), rw, lim_h,
-              [(head, 18, True, NAVY, 0), (body, 18, False, BLACK, 2)], fill=PALE, align=PP_ALIGN.LEFT, inset=0.25, inset_y=0.08)
+        _card(s, MARGIN, top + i * (rec_h + col_gap), CONTENT_W, rec_h,
+              [(head, 22, True, ORANGE, 0), (body, 20, False, WHITE, 4)], align=PP_ALIGN.LEFT, inset=0.3, inset_y=0.08)
     _card(s, MARGIN, 6.05, CONTENT_W, 0.7, [("Questions?", 32, True, WHITE, 0)], fill=ORANGE, inset_y=0.03)
     _notes(s, f"""
         So what should a Manhattan worker do? Here is the answer to the question from the start. Start with Jersey City or Brooklyn: High-confidence markets in the
@@ -525,9 +516,7 @@ def build(f: dict) -> Presentation:
         {f['qn_sqft1k']} versus {f['man_sqft1k']} square feet per thousand dollars. If your ceiling is $3,000, the two
         High-confidence one-bedroom markets are Queens at {f['qn_rent']} and the Bronx at {f['bx_rent']}.
         Queens and the Bronx save more, but I start with Jersey City and Brooklyn because they are High-confidence
-        mid-band markets. Two limits matter. This is one snapshot of asking rents, so it shows levels, not
-        trends. And commute was not measured, so check door-to-door travel time before signing.
-        Thank you. Questions?""")
+        mid-band markets. Thank you. Questions?""")
     return prs
 
 
@@ -558,7 +547,8 @@ def _verify(prs: Presentation) -> None:
                  f"{facts['left_out']} flagged and left out",
                  f"Limits: my scrape is only {facts['scrape']} listings ({facts['analysis_scrape']} in the model), "
                  "so the final model combines both sources.",
-                 f"One snapshot of asking rents, {facts['snapshot']}."):
+                 f"One snapshot of asking rents, {facts['snapshot']}: levels, not trends.",
+                 "No commute data: check door-to-door travel time."):
         if need not in s3:
             problems.append(f"slide 3 missing {need!r}")
     if "Snapshot:" in s3:
@@ -594,15 +584,20 @@ def _verify(prs: Presentation) -> None:
         problems.append("slide 6 still mentions the 40x income")
     if "Manhattan costs the most per square foot" not in s7 or "Manhattan costs the most per square foot." in s7:
         problems.append("slide 7 title has a trailing period")
-    for need in ("One snapshot", "No commute data", "Check door-to-door travel time.", "Questions?",
-                 "Recommendation", "Start here", "Budget or space", "Tight budget"):
+    for need in ("Questions?", "Recommendation", "Start here", "Budget or space", "Tight budget"):
         if need not in s8:
             problems.append(f"slide 8 missing {need!r}")
-    if "Mostly one source" in s8 or "%" in s8 or "FirstMover" in s8:
-        problems.append("slide 8 still shows the deleted FirstMover-share card")
+    for banned in ("Limits", "limits", "One snapshot", "No commute", "door-to-door", "Mostly one source", "%", "FirstMover"):
+        if banned in s8:
+            problems.append(f"slide 8 should be recommendations only: {banned!r}")
     notes8 = prs.slides[7].notes_slide.notes_text_frame.text
-    if "percent of the model data" in notes8 or "small slice" in notes8:
-        problems.append("slide 8 notes still have the FirstMover share sentence")
+    for banned in ("percent of the model data", "small slice", "limits matter", "snapshot", "commute"):
+        if banned in notes8:
+            problems.append(f"slide 8 notes should not mention limits: {banned!r}")
+    notes3 = " ".join(prs.slides[2].notes_slide.notes_text_frame.text.split())
+    for need in ("one snapshot of asking rents", "commute was not measured"):
+        if need not in notes3:
+            problems.append(f"slide 3 notes missing {need!r}")
     if "40x" in " ".join(s.notes_slide.notes_text_frame.text for s in [prs.slides[5]]):
         problems.append("slide 6 notes mention 40x")
     print("Content checks:", problems or "pass")
